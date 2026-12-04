@@ -54,6 +54,24 @@ export class OfferRepository {
     });
   }
 
+  /** Mis publicaciones disponibles, con los datos del libro (para "Quién necesita mis libros"). */
+  getMyAvailableWithBooks(userId) {
+    return this.api.select('offers', {
+      select: 'id,book_id,book:books(id,title,author,publisher,estimated_price,language,grade_id,active)',
+      seller_id: `eq.${userId}`,
+      status: `eq.${OfferRepository.STATUS.AVAILABLE}`,
+    });
+  }
+
+  /**
+   * Vendedor → comprador: registra el contacto por estas publicaciones mías (que esa persona busca)
+   * y devuelve { buyer_name, whatsapp }.
+   */
+  async contactBuyer(buyerId, offerIds) {
+    const rows = await this.api.rpc('contact_buyer', { p_buyer: buyerId, p_offers: offerIds });
+    return rows?.[0] ?? null;
+  }
+
   /**
    * "Contactar": registra el contacto por estas publicaciones (todas del mismo vendedor)
    * y devuelve { seller_name, whatsapp }. El WhatsApp es privado: solo se obtiene por acá.

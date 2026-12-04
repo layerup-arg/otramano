@@ -4,6 +4,7 @@ import { SessionModel } from '../models/SessionModel.js';
 
 /**
  * Pantalla de inicio: portada (sin sesión) o panel (con sesión y escuela).
+ * El panel muestra, debajo de Compro / Vendo, las dos secciones de coincidencias.
  * Si la usuaria está logueada pero sin escuela, la manda a #/unirme;
  * si le falta la sede o el WhatsApp, a #/bienvenida.
  */
@@ -12,11 +13,14 @@ export class HomeController extends Controller {
    * @param {object} deps
    * @param {SessionModel} deps.session
    * @param {import('../models/AppStatusModel.js').AppStatusModel} deps.status
+   * @param {{tienen: import('../models/MatchesModel.js').MatchesModel, necesitan: import('../models/MatchesModel.js').MatchesModel}} deps.matches
    */
-  constructor({ session, status }) {
+  constructor({ session, status, matches }) {
     super();
     this.session = session;
     this.status = status;
+    this.matches = matches;
+    this.loadedKey = null;
   }
 
   async mount(container) {
@@ -27,22 +31,51 @@ export class HomeController extends Controller {
     this.view.onAction('search', () => location.hash = '#/compro');
     this.view.onAction('publish', () => location.hash = '#/vendo');
     this.view.onAction('admin', () => location.hash = '#/admin');
+    this.view.onAction('open-match', ({ mode, id }) => {
+      this.matches[mode].requestOpen(id);
+      location.hash = `#/coincidencias/${mode}`;
+    });
 
     this.listen(this.session, 'change', () => this.#render());
     this.listen(this.status, 'change', s => this.view.updateStatus(s));
+    for (const m of Object.values(this.matches)) this.listen(m, 'change', () => this.#render());
     this.#render();
   }
 
   #render() {
     const session = this.session.state;
-    if (session.status === SessionModel.STATUS.NEEDS_SCHOOL) {
-      location.hash = '#/unirme';
-      return;
+    const { STATUS } = SessionModel;
+    if (session.status === STATUS.NEEDS_SCHOOL) { location.hash = '#/unirme'; return; }
+    if (session.status === STATUS.NEEDS_PROFILE) { location.hash = '#/bienvenida'; return; }
+    if (session.status === STATUS.READY) this.#loadMatches(session);
+    this.view.render({
+      session,
+      status: this.status.state,
+      matches: session.status === STATUS.READY ? this.#matchesData() : null,
+    });
+  }
+
+  /** Carga las coincidencias una vez por visita al inicio (y de nuevo si cambia escuela o sede). */
+  #loadMatches({ user, school, campus }) {
+    const key = `${user.id}|${school.id}|${campus?.id ?? ''}`;
+    if (this.loadedKey === key) return;
+    this.loadedKey = key;
+    for (const m of Object.values(this.matches)) {
+      m.load({ userId: user.id, schoolId: school.id, campusId: campus?.id ?? null, campuses: school.campuses });
     }
-    if (session.status === SessionModel.STATUS.NEEDS_PROFILE) {
-      location.hash = '#/bienvenida';
-      return;
+  }
+
+  #matchesData() {
+    const data = {};
+    for (const [mode, m] of Object.entries(this.matches)) {
+      data[mode] = {
+        loading: m.state.loading,
+        error: m.state.error,
+        myCount: m.state.myBooks.length,
+        peopleCount: m.state.people.length,
+        preview: m.preview(2),
+      };
     }
-    this.view.render({ session, status: this.status.state });
+    return data;
   }
 }

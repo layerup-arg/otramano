@@ -7,7 +7,7 @@ import { priceNote } from './priceNote.js';
  * Pantalla "Busco".
  *
  * Acciones que emite:
- *   'grade' {id} · 'want' {id} · 'unwant' {id} · 'want-all' · 'matches'
+ *   'grade' {id} · 'want' {id} · 'unwant' {id} · 'want-all'
  * Cada click se guarda solo (igual que Vendo).
  */
 export class SearchView extends View {
@@ -17,7 +17,7 @@ export class SearchView extends View {
       <div class="page-head">
         <div>
           <h1 class="page-title">Compro</h1>
-          <p class="page-lead">Tocá "Lo quiero" en los libros que necesitás; se guarda solo. Después te mostramos qué usuario tiene más de tu lista.</p>
+          <p class="page-lead">Tocá "Lo quiero" en los libros que necesitás; se guarda solo. En el inicio vas a ver quién los tiene.</p>
         </div>
       </div>
       ${priceNote()}
@@ -84,18 +84,13 @@ export class SearchView extends View {
       </li>`;
   }
 
-  #bar({ selected, busyBookId }) {
+  #bar({ selected }) {
     const n = selected.size;
     return `
       <div class="action-bar">
         <div class="bar-info">
           <strong>${n} ${n === 1 ? 'libro en tu lista' : 'libros en tu lista'}</strong>
           <span class="muted">${n ? 'Se guarda solo' : 'Tocá "Lo quiero" para agregar'}</span>
-        </div>
-        <div class="bar-buttons">
-          <button class="btn btn-primary sm" data-action="matches" ${!n || busyBookId ? 'disabled' : ''}>
-            Ver quién los tiene →
-          </button>
         </div>
       </div>`;
   }

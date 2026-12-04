@@ -23,6 +23,26 @@ export class WantRepository {
     });
   }
 
+  /** Ids de los OTROS usuarios que buscan alguno de estos libros. */
+  async getBuyersOf(bookIds, excludeUserId) {
+    if (!bookIds.length) return [];
+    const rows = await this.api.select('wants', {
+      select: 'user_id',
+      book_id: `in.(${bookIds.join(',')})`,
+      user_id: `neq.${excludeUserId}`,
+    });
+    return [...new Set(rows.map(r => r.user_id))];
+  }
+
+  /** Todo lo que buscan estos usuarios, con su nombre y los datos del libro. */
+  getByUsers(userIds) {
+    if (!userIds.length) return Promise.resolve([]);
+    return this.api.select('wants', {
+      select: 'user_id,book_id,user:profiles(full_name),book:books(id,title,author,publisher,estimated_price,language,grade_id,active)',
+      user_id: `in.(${userIds.join(',')})`,
+    });
+  }
+
   /** Mis búsquedas, con el grado de cada libro: [{ book_id, book: { grade_id } }] */
   getMine(userId) {
     return this.api.select('wants', {

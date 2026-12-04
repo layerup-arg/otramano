@@ -20,7 +20,7 @@ import { modal } from './views/Modal.js';
 import { CatalogAdminModel } from './models/CatalogAdminModel.js';
 import { SellModel } from './models/SellModel.js';
 import { SearchModel } from './models/SearchModel.js';
-import { BuyMatchesModel } from './models/BuyMatchesModel.js';
+import { MatchesModel } from './models/MatchesModel.js';
 import { MembersAdminModel } from './models/MembersAdminModel.js';
 
 import { LayoutView } from './views/LayoutView.js';
@@ -86,12 +86,17 @@ export class App {
         wantRepo: this.repos.wants,
         offerRepo: this.repos.offers,
       }),
-      buyMatches: new BuyMatchesModel({
-        catalogRepo: this.repos.catalog,
-        wantRepo: this.repos.wants,
-        offerRepo: this.repos.offers,
-        schoolRepo: this.repos.schools,
-      }),
+    };
+    // Coincidencias en los dos sentidos (inicio + pantalla completa)
+    const matchDeps = {
+      catalogRepo: this.repos.catalog,
+      wantRepo: this.repos.wants,
+      offerRepo: this.repos.offers,
+      schoolRepo: this.repos.schools,
+    };
+    this.models.matches = {
+      [MatchesModel.MODE.HAVE]: new MatchesModel({ mode: MatchesModel.MODE.HAVE, ...matchDeps }),
+      [MatchesModel.MODE.NEED]: new MatchesModel({ mode: MatchesModel.MODE.NEED, ...matchDeps }),
     };
   }
 
@@ -119,8 +124,12 @@ export class App {
   }
 
   #registerRoutes() {
-    const { session, status, catalogAdmin, membersAdmin, sell, search, buyMatches } = this.models;
-    this.router.add('/', () => new HomeController({ session, status }));
+    const { session, status, catalogAdmin, membersAdmin, sell, search, matches } = this.models;
+    const { HAVE } = MatchesModel.MODE;
+    // Coincidencias: 'tienen' o 'necesitan'; cualquier otra cosa (links viejos) → 'tienen'
+    const matchesOf = mode => new MatchesController({ session, matches: matches[mode] ?? matches[HAVE] });
+
+    this.router.add('/', () => new HomeController({ session, status, matches }));
     this.router.add('/unirme', () => new JoinController({ session }));
     this.router.add('/bienvenida', () => new WelcomeController({ session }));
     this.router.add('/admin', () => new AdminController({ session, catalog: catalogAdmin }));
@@ -128,8 +137,8 @@ export class App {
     this.router.add('/vendo', () => new SellController({ session, sell }));
     this.router.add('/compro', () => new SearchController({ session, search }));
     this.router.add('/busco', () => new SearchController({ session, search })); // link viejo
-    this.router.add('/coincidencias', () => new MatchesController({ session, buyMatches }));
-    this.router.add('/coincidencias/:mode', () => new MatchesController({ session, buyMatches })); // links viejos
+    this.router.add('/coincidencias', () => matchesOf(HAVE));
+    this.router.add('/coincidencias/:mode', ({ mode }) => matchesOf(mode));
   }
 
   #syncLayout(session) {

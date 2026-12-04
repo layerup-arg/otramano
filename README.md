@@ -117,29 +117,33 @@ La mamá elige grado y toca **"Lo quiero"** en los libros que necesita (igual qu
 - Cada click se guarda solo en `wants`; no hay botón Guardar. "Quitar" lo saca de la lista.
 - Muestra cuántos OTROS usuarios tienen cada libro disponible.
 - "Quiero todos" agrega de una todos los libros del grado que faltan (desaparece cuando ya están todos).
-- "Ver quién los tiene →" lleva a `#/coincidencias`.
 
 Archivos: `repositories/WantRepository.js` → `models/SearchModel.js` → `views/SearchView.js` → `controllers/SearchController.js`.
 
-## Coincidencias desde Compro (#/coincidencias)
+## Coincidencias (inicio y #/coincidencias/…)
 
-"Ver quién los tiene →" lleva a la lista de usuarios que tienen disponible algún libro de mi lista,
-ordenados por cuántos tienen (a igualdad, por monto de referencia). Tocar un usuario abre un panel con:
-- ✓ los libros de mi lista que tiene,
-- ✗ los de mi lista que no tiene,
-- otros libros que también vende.
+En el inicio, debajo de Compro y Vendo, hay dos secciones con las **2 primeras personas de mi sede**
+(si en mi sede no hay nadie, de todas las sedes) y un "Ver más" a la pantalla completa:
 
-**Iniciar contacto por WhatsApp** (arriba del panel): llama a `contact_seller(ids)` (SQL `007`), que registra
-un contacto por cada libro y devuelve el WhatsApp privado del vendedor. Se abre `wa.me` con un saludo
-y la lista de libros de mi lista que tiene.
+| Sección | Ruta | Quiénes |
+|---|---|---|
+| 📗 Quién tiene tus libros | `#/coincidencias/tienen` | venden libros que yo busco |
+| 📙 Quién necesita tus libros | `#/coincidencias/necesitan` | buscan libros que yo vendo |
 
-`OfferRepository.getSellersOf/getAvailableBySellers` + `WantRepository.getMineWithBooks` → `models/BuyMatchesModel.js` → `views/BuyMatchesView.js` → `controllers/MatchesController.js`.
+- Ordenadas por cantidad de libros que coinciden (a igualdad, por monto de referencia).
+- La pantalla completa tiene filtro por sede (cada sede + "Todas"). Entra con mi sede; si ahí no hay nadie, con "Todas".
+- Tocar a una persona en el inicio abre la pantalla completa con su panel abierto.
+- El panel muestra los libros que coinciden, los míos que no y sus otros libros, y el botón
+  **Iniciar contacto por WhatsApp**: `contact_seller(ids)` (SQL `007`) cuando le escribo a quien vende,
+  `contact_buyer(persona, ids)` (SQL `010`) cuando le escribo a quien busca. Ambas registran el contacto
+  y recién ahí devuelven el WhatsApp privado.
 
-Las coincidencias existen solo del lado del comprador: es quien inicia el contacto. En Vendo cada libro muestra cuántos usuarios lo quieren.
+Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView.js` y `views/HomeView.js`
+(textos en `views/matchTexts.js`) → `controllers/MatchesController.js` y `controllers/HomeController.js`.
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`.
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`.
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|

@@ -35,13 +35,13 @@ export class SchoolRepository {
     return this.api.rpc('set_my_campus', { p_school: schoolId, p_campus: Number(campusId) });
   }
 
-  /** Sede de cada miembro de la escuela: { userId: 'Pilar' } */
+  /** Sede de cada miembro de la escuela: { userId: { id, name } } */
   async getCampusByMember(schoolId) {
     const rows = await this.api.select('school_members', {
-      select: 'user_id,campus:campuses(name)',
+      select: 'user_id,campus:campuses(id,name)',
       school_id: `eq.${schoolId}`,
     });
-    return Object.fromEntries(rows.filter(r => r.campus).map(r => [r.user_id, r.campus.name]));
+    return Object.fromEntries(rows.filter(r => r.campus).map(r => [r.user_id, r.campus]));
   }
 
   /** Se une con el código de invitación. Devuelve el id de la escuela. */

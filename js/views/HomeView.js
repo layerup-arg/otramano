@@ -2,6 +2,9 @@ import { View } from '../core/View.js';
 import { AppStatusModel } from '../models/AppStatusModel.js';
 import { SessionModel } from '../models/SessionModel.js';
 import { esc } from '../utils/html.js';
+import { MATCH_TEXTS } from './matchTexts.js';
+import { initial } from './MatchesView.js';
+import { ALL } from '../models/MatchesModel.js';
 
 const STEPS = [
   { icon: '📖', css: 'i1', title: 'Publicá', text: 'Elegí de la lista del grado los libros que tu hijo ya usó.' },
@@ -19,13 +22,15 @@ const DB_LABELS = {
 /**
  * Pantalla de inicio.
  * - Sin sesión: portada con "Entrar con Google".
- * - Con sesión y escuela: panel con accesos a Busco / Vendo (y Admin si corresponde).
- * Acciones que emite: 'login', 'search', 'publish', 'admin'.
+ * - Con sesión y escuela: accesos a Compro / Vendo (y Admin si corresponde) y debajo
+ *   las dos secciones de coincidencias ("Quién tiene tus libros" / "Quién necesita tus libros")
+ *   con las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
+ * Acciones que emite: 'login', 'search', 'publish', 'admin', 'open-match' {mode, id}.
  */
 export class HomeView extends View {
-  template({ session, status }) {
+  template({ session, status, matches = null }) {
     const body = session.status === SessionModel.STATUS.READY
-      ? this.#dashboard(session)
+      ? this.#dashboard(session) + (matches ? this.#matches(matches, session) : '')
       : this.#landing(session);
 
     return `
@@ -100,6 +105,58 @@ export class HomeView extends View {
           <small>Grados y lista de libros</small>
         </button>` : ''}
       </div>`;
+  }
+
+  // ---------- Coincidencias ----------
+  /** @param {{tienen: object, necesitan: object}} matches  ver HomeController.#matchesData */
+  #matches(matches, session) {
+    return ['tienen', 'necesitan'].map(mode => this.#matchSection(mode, matches[mode], session)).join('');
+  }
+
+  #matchSection(mode, m, session) {
+    const t = MATCH_TEXTS[mode];
+    const href = `#/coincidencias/${mode}`;
+    let body;
+    if (m.loading) body = '<p class="muted hm-msg">Buscando…</p>';
+    else if (m.error) body = `<p class="muted hm-msg">${esc(m.error)}</p>`;
+    else if (!m.myCount) body = `<p class="muted hm-msg">${t.homeEmptyMine}</p>`;
+    else if (!m.preview.people.length) body = `<p class="muted hm-msg">${t.homeEmptyPeople}</p>`;
+    else body = `
+      ${this.#scope(m.preview, session)}
+      <div class="hm-list">${m.preview.people.map(p => this.#matchCard(mode, p, m.myCount, t)).join('')}</div>`;
+
+    const more = !m.loading && m.peopleCount > 0;
+    return `
+      <section class="home-matches">
+        <div class="hm-head">
+          <h2 class="section-title">${t.icon} ${t.title}</h2>
+          ${more ? `<a class="hm-more" href="${href}">Ver más${m.peopleCount > m.preview.people.length ? ` (${m.peopleCount})` : ''} →</a>` : ''}
+        </div>
+        ${body}
+      </section>`;
+  }
+
+  /** "En tu sede (Pilar)" o "En todas las sedes" (con aclaración si en la mía no hay). */
+  #scope(preview, session) {
+    if (!session.school.campuses.length) return '';
+    if (preview.filter === ALL) {
+      return `<p class="hm-scope">${session.campus ? `No hay en ${esc(session.campus.name)}, mostramos todas las sedes` : 'Todas las sedes'}</p>`;
+    }
+    return `<p class="hm-scope">En tu sede · ${esc(session.campus?.name ?? '')}</p>`;
+  }
+
+  #matchCard(mode, p, total, t) {
+    const n = p.matches.length;
+    return `
+      <button class="hm-card" data-action="open-match" data-mode="${mode}" data-id="${esc(p.id)}">
+        <span class="member-avatar">${esc(initial(p.name))}</span>
+        <span class="match-who">
+          <strong>${esc(p.name)}${p.campus ? ` <span class="match-campus">📍 ${esc(p.campus)}</span>` : ''}</strong>
+          <small>${t.count(n, total)}</small>
+          <span class="match-meter" aria-hidden="true"><span style="width:${Math.round((n / total) * 100)}%"></span></span>
+        </span>
+        <span class="match-count">${n}<small>/${total}</small></span>
+      </button>`;
   }
 
   #step({ icon, css, title, text }, n) {

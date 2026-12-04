@@ -323,3 +323,27 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .center{text-align:center}
 .match-campus{font-size:.78rem;font-weight:700;color:var(--ink2);background:var(--paper2);border-radius:99px;padding:.05rem .5rem;margin-left:.3rem;white-space:nowrap}
 @media(max-width:520px){.school-chip .chip-campus{display:none}}
+
+/* ---------- Inicio: secciones de coincidencias ---------- */
+.home-matches{margin-top:1.6rem}
+.hm-head{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+.hm-head .section-title{margin:0}
+.hm-more{font-weight:800;font-size:.9rem;color:var(--tomato);text-decoration:none;white-space:nowrap}
+.hm-more:hover{text-decoration:underline}
+.hm-scope{font-size:.8rem;color:var(--muted);margin:.25rem 0 .6rem}
+.hm-msg{background:#fff;border:1.5px dashed rgba(31,42,68,.15);border-radius:var(--radius);padding:.9rem 1rem;margin-top:.6rem}
+.hm-msg a{color:var(--tomato);font-weight:700}
+.hm-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem}
+.hm-card{display:flex;align-items:center;gap:.75rem;width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:.85rem 1rem;cursor:pointer;font:inherit;color:inherit;transition:transform .12s,box-shadow .12s}
+.hm-card:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--mustard);transform:translateY(-1px)}
+
+/* ---------- Detalle: filtro por sede ---------- */
+.filter-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.45rem;margin:0 0 .8rem}
+.filter-label{font-size:.8rem;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-right:.2rem}
+.filter-chip{display:inline-flex;align-items:center;gap:.35rem;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:.4rem .8rem;font:inherit;font-size:.88rem;font-weight:700;color:var(--ink2);cursor:pointer}
+.filter-chip:hover{border-color:rgba(31,42,68,.3)}
+.filter-chip.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.filter-chip .fc-n{font-size:.72rem;background:var(--paper2);color:var(--ink2);border-radius:99px;padding:0 .45rem}
+.filter-chip.active .fc-n{background:rgba(255,255,255,.2);color:#fff}
+.filter-chip .fc-mine{font-weight:600;opacity:.7;font-size:.78rem}
+.match-none{background:#fff;border:1.5px dashed rgba(31,42,68,.15);border-radius:var(--radius);padding:1rem;color:var(--ink2)}
