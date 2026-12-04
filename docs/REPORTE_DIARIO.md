@@ -1,15 +1,18 @@
-# Reporte diario por WhatsApp
+# Reporte diario por notificación (ntfy)
 
-Todos los días a las **21 h (Argentina)** Supabase arma un resumen de uso (solo cantidades) y lo manda por
-WhatsApp a quien esté anotado. Lo hace el SQL `supabase/013_reporte_diario.sql`, sin servidores extra:
-**Supabase Cron** (pg_cron) dispara la función y **pg_net** llama a **CallMeBot**, un servicio gratis que
-manda mensajes de WhatsApp a tu propio número.
+Todos los días a las **21 h (Argentina)** Supabase arma un resumen de uso (solo cantidades) y lo manda como
+**notificación push** al celular de quien esté suscripto. Lo hace el SQL `supabase/013_reporte_diario.sql`,
+sin servidores extra: **Supabase Cron** (pg_cron) dispara la función y **pg_net** publica el mensaje en
+**ntfy** (https://ntfy.sh), un servicio gratis y sin cuenta para mandarse notificaciones.
 
-Ejemplo del mensaje (datos inventados):
+ntfy funciona con **temas**: quien publica y quien está suscripto usan el mismo nombre de tema. No hay
+contraseña: el nombre del tema **es** la contraseña, por eso es largo y aleatorio y **no va en este repo**
+(vive en el Vault de Supabase y lo tiene Lucho).
+
+Ejemplo de la notificación (datos inventados):
 
 ```
-📊 *OtraMano* · 04/12
-
+📊 OtraMano · 04/12
 👨‍👩‍👧 Familias: 40 (+12 hoy)
 📱 Con WhatsApp: 28
 🔎 Libros buscados: 139
@@ -22,24 +25,28 @@ Ejemplo del mensaje (datos inventados):
 
 ## Cómo se activa (lo hace Lucho, una sola vez)
 
-1. **Cada persona que quiera recibirlo** (Lucho, Laly) activa CallMeBot desde su WhatsApp: en
-   https://www.callmebot.com, sección WhatsApp, están el número del bot y el mensaje que hay que mandarle.
-   El bot responde con una **apikey** (un número).
-2. **Supabase → SQL Editor:** correr `supabase/013_reporte_diario.sql`. Si pide habilitar las extensiones
+1. **Supabase → SQL Editor:** correr `supabase/013_reporte_diario.sql`. Si pide habilitar las extensiones
    `pg_cron` o `pg_net`, habilitarlas en Database → Extensions y volver a correrlo.
-3. **Cargar cada destinatario en el Vault** (no va en el repo). En el SQL Editor, una vez por persona:
+2. **Cargar el tema en el Vault** (no va en el repo). En el SQL Editor:
    ```sql
-   select vault.create_secret('5491100000000|APIKEY', 'reporte_whatsapp_lucho');
+   select vault.create_secret('NOMBRE-DEL-TEMA', 'reporte_ntfy_tema');
    ```
-   Teléfono con código de país, sin `+` ni espacios (Argentina celular: `549` + área + número).
-   El nombre tiene que empezar con `reporte_whatsapp_`.
-4. **Probar ya:** `select public.enviar_reporte_diario();` devuelve cuántos mensajes mandó y en unos segundos
-   llega el WhatsApp.
+3. **Probar ya:** `select public.enviar_reporte_diario();` devuelve `1` si publicó (`0` si falta el tema)
+   y en unos segundos llega la notificación.
+
+## Cómo recibirlo en el celular (cada persona: Lucho, Laly…)
+
+1. Instalar **ntfy** desde la App Store (o Google Play). Es gratis y no pide cuenta.
+2. Abrirla, aceptar las notificaciones y tocar **+** (suscribirse a un tema).
+3. Pegar el **nombre del tema** (pedírselo a Lucho), dejar el servidor por defecto (`ntfy.sh`) y tocar
+   **Subscribe**.
 
 ## Cambiar algo
 - **Hora:** el cron está en UTC. 21 h Argentina = `0 0 * * *`. Para otra hora, volver a correr
   `select cron.schedule('reporte-diario-otramano', '<min> <hora UTC> * * *', 'select public.enviar_reporte_diario()');`
-- **Sacar a alguien:** borrar su secreto en Project Settings → Vault.
+- **Sumar a alguien:** que instale ntfy y se suscriba al mismo tema.
+- **Si el tema se filtró:** inventar uno nuevo, cambiarlo en Project Settings → Vault
+  (`reporte_ntfy_tema`) y volver a suscribirse con el nuevo.
 - **Apagarlo:** `select cron.unschedule('reporte-diario-otramano');`
 - **Ver si corrió:** `select * from cron.job_run_details order by start_time desc limit 5;`
-  y la respuesta de CallMeBot en `select * from net._http_response order by created desc limit 5;`
+  y la respuesta de ntfy en `select * from net._http_response order by created desc limit 5;`

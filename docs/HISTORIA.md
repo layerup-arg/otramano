@@ -49,3 +49,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 27. **Reporte diario por WhatsApp** a las 21 h con las métricas sumadas (SQL 013, `docs/REPORTE_DIARIO.md`).
 28. **Dominio conectado:** `otramano.com.ar` cargado en GitHub Pages y en las Redirect URLs de Supabase; login
     probado en el dominio nuevo. HTTPS forzado y Site URL de Supabase en el dominio nuevo.
+29. **Reporte diario pasa a ntfy** (notificación push en el celular) en vez de WhatsApp/CallMeBot; SQL 013 y
+    `docs/REPORTE_DIARIO.md` actualizados.

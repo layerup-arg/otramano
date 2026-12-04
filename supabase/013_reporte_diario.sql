@@ -1,10 +1,9 @@
--- 013 · Reporte diario por WhatsApp (solo cantidades)
--- Todos los días a las 21 h de Argentina (00:00 UTC) arma un resumen de uso y lo manda por WhatsApp
--- a cada destinatario cargado en el Vault de Supabase, usando CallMeBot (https://www.callmebot.com).
+-- 013 · Reporte diario por notificación (ntfy, solo cantidades)
+-- Todos los días a las 21 h de Argentina (00:00 UTC) arma un resumen de uso y lo publica en un "tema"
+-- de ntfy (https://ntfy.sh). Lucho y Laly están suscriptos a ese tema en la app ntfy y les llega como push.
 --
--- Los teléfonos y las claves de CallMeBot NO van en este repo: viven en el Vault, un secreto por persona,
--- con nombre que empieza con "reporte_whatsapp_" y valor "telefono|apikey" (ej. "5491100000000|123456").
--- Ver docs/REPORTE_DIARIO.md.
+-- El nombre del tema funciona como contraseña (quien lo sabe, lee el reporte): NO va en este repo.
+-- Vive en el Vault de Supabase, en un secreto llamado "reporte_ntfy_tema". Ver docs/REPORTE_DIARIO.md.
 --
 -- Las funciones son security definer y no se dan a anon ni a authenticated: solo las corre el cron.
 
@@ -23,15 +22,13 @@ language sql stable security definer set search_path = public as $$
     left join campuses c on c.id = m.campus_id
   )
   select format(
-    E'📊 *OtraMano* · %s\n\n'
-    '👨‍👩‍👧 Familias: %s (+%s hoy)\n'
+    E'👨‍👩‍👧 Familias: %s (+%s hoy)\n'
     '📱 Con WhatsApp: %s\n'
     '🔎 Libros buscados: %s\n'
     '📚 Libros en venta: %s\n'
     '💬 Conversaciones: %s (+%s hoy)\n'
     '✅ Libros comprados: %s\n\n'
     '📍 %s',
-    to_char((select d from hoy), 'DD/MM'),
     (select count(*) from school_members),
     (select count(*) from school_members
       where (joined_at at time zone 'America/Argentina/Buenos_Aires')::date = (select d from hoy)),
@@ -46,30 +43,35 @@ language sql stable security definer set search_path = public as $$
   );
 $$;
 
--- Manda el reporte a cada destinatario del Vault
+-- Publica el reporte en el tema de ntfy guardado en el Vault
 create or replace function public.enviar_reporte_diario()
 returns int
 language plpgsql security definer set search_path = public as $$
 declare
-  v_texto text := public.reporte_diario_texto();
-  v_n     int  := 0;
-  r       record;
+  v_tema text;
 begin
-  for r in select decrypted_secret as valor
-             from vault.decrypted_secrets
-            where name like 'reporte_whatsapp_%'
-  loop
-    perform net.http_get(
-      url    := 'https://api.callmebot.com/whatsapp.php',
-      params := jsonb_build_object(
-                  'phone',  split_part(r.valor, '|', 1),
-                  'apikey', split_part(r.valor, '|', 2),
-                  'text',   v_texto)
-    );
-    v_n := v_n + 1;
-  end loop;
-  return v_n;  -- cuántos mensajes se mandaron
+  select decrypted_secret into v_tema
+    from vault.decrypted_secrets
+   where name = 'reporte_ntfy_tema';
+  if v_tema is null then
+    return 0;  -- todavía no se cargó el tema en el Vault
+  end if;
+
+  perform net.http_post(
+    url     := 'https://ntfy.sh/',
+    body    := jsonb_build_object(
+                 'topic',   v_tema,
+                 'title',   format('📊 OtraMano · %s',
+                              to_char(now() at time zone 'America/Argentina/Buenos_Aires', 'DD/MM')),
+                 'message', public.reporte_diario_texto(),
+                 'tags',    jsonb_build_array('books')),
+    headers := '{"Content-Type": "application/json"}'::jsonb
+  );
+  return 1;  -- 1 = publicado, 0 = falta el tema
 end $$;
+
+-- Por si quedó del plan anterior (CallMeBot): ya no se usa
+-- Borrar a mano en Project Settings → Vault los secretos "reporte_whatsapp_*", si se llegaron a cargar.
 
 revoke all on function public.reporte_diario_texto()  from public, anon, authenticated;
 revoke all on function public.enviar_reporte_diario() from public, anon, authenticated;
