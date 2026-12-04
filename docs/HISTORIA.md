@@ -1,0 +1,48 @@
+# Historia del proyecto
+
+Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo abajo.
+(El historial de git empezó de nuevo al renombrar el repo; lo anterior está resumido acá.)
+
+## 2026 — Antes de PasaLibro
+- Lucho ya había hecho con Claude un **Prode del Mundial 2026** con el mismo stack (GitHub Pages en
+  `layerup-arg.github.io` + Supabase). PasaLibro arrancó copiando ese enfoque, con un proyecto de Supabase nuevo.
+
+## Construcción de PasaLibro
+1. Página base con las conexiones a GitHub y Supabase y un "Estado del sistema" (versión publicada + conexión a la base).
+2. Código ordenado en **OOP + MVC** (pedido explícito: poder editarlo a mano, no todo en un `index.html`).
+3. **Login con Google** (Supabase Auth + cliente OAuth en Google Cloud) y **código de invitación** para sumarse a la escuela.
+4. Modelo de datos con RLS: escuelas, perfiles, miembros, grados, libros, ofertas, búsquedas, contactos (SQL 001–002).
+5. Datos de St John's (SQL 003) y **regla de un admin mínimo** (SQL 004).
+6. **Administrar:** catálogo por grado (de a uno o pegando listas), ocultar/mostrar, borrar; **Miembros** con hacer/quitar admin.
+7. Libros con **autor y editorial** (SQL 005) y **listas 2027** cargadas desde los PDF del colegio con precios estimados (SQL 006).
+8. **Vendo** con WhatsApp privado y estados Disponible/Reservado/Vendido.
+9. **Busco** (después "Compro") y la primera pantalla de **coincidencias**, ordenadas para comprarle lo más posible a la misma familia.
+10. **Contactar a la vendedora** registrando el contacto antes de revelar el WhatsApp (SQL 007).
+11. Ajustes de Compro/Vendo: sin confirmaciones, "Lo vendo"/"Vendo otro", "Quitar" sin dejar rastro, contador
+    "N usuarios lo tienen/quieren", "Lo quiero" de un click, "Quiero todos".
+12. Detalle de coincidencias: libros que coinciden, los que no y "también vende" separado; botón de contacto que arma
+    un WhatsApp con saludo + lista de libros. Solo el comprador inicia; en Vendo se sacó "Ver quién los necesita".
+13. **Idioma del libro** con bandera y orden por idioma (SQL 008). Aviso de **precios de referencia**.
+14. Se charló cómo sumar más colegios y el costo de superar los 100 usuarios del modo prueba (sin decidir).
+
+## 3–4 dic 2026 — Rediseño, nuevo nombre y lanzamiento
+15. **Backup** de la app y de la base antes de los cambios grandes (JSON descargado por Lucho; no está en el repo).
+16. **Sedes** por escuela (Pilar, Martínez, Puertos), pantalla de **bienvenida** (sede + WhatsApp), menú de la escuela
+    (cambiar escuela/sede/datos) y **ventanas propias** en lugar de popups (SQL 009).
+17. **Inicio con coincidencias:** "Quién tiene tus libros" y "Quién necesita tus libros", 2 de mi sede + "Ver más" con
+    filtro por sede; contacto también desde el vendedor (SQL 010).
+18. Arreglo de **WhatsApp en celular** (página en blanco) con ventana propia y link "Abrir WhatsApp".
+19. **Nuevo nombre: OtraMano.** Renombre de repo (`pasalibro` → `otramano`), URL, claves internas, tabla `app_config`
+    (SQL 011), Supabase y Google Cloud (nombre visible; los IDs no se pueden cambiar).
+20. Inicio más compacto en celular (Compro y Vendo en una fila; Administrar como ícono). "Quitar todos" / "Vendo todos".
+    Sin nombre de escuela sobre el saludo ni en la portada.
+21. **Conversaciones** comprador-vendedor: iniciadas y finalizadas en el inicio, detalle para marcar comprado/vendido
+    y cerrar (SQL 012). Estado del sistema solo para admins. Nuevos textos de Compro y Vendo.
+22. **Lanzamiento:** se limpiaron ofertas, búsquedas, contactos y conversaciones de prueba (copia en el esquema
+    `backup_prelanzamiento`). Quedaron 9 usuarios, 1 escuela, 3 sedes, 6 grados y 75 libros.
+23. **Política de privacidad** (`privacidad.html`, Ley 25.326) y Google Auth **En producción**.
+24. **Dominio `otramano.com.ar`:** registrado en NIC.ar; Cloudflare con 4 registros A a GitHub Pages
+    (185.199.108–111.153) y CNAME `www` → `layerup-arg.github.io`, todo DNS only. Delegación en NIC.ar a
+    `edward.ns.cloudflare.com` y `meilani.ns.cloudflare.com` (esperando que NIC publique).
+25. **Video "Cómo funciona"** (56 s, vertical, con voz sintética argentina) generado con `herramientas/video/`.
+26. Documentación para trabajar con Claude Code y Proyectos: `CLAUDE.md` y `docs/`.

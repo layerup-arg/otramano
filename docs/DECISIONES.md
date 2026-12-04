@@ -1,0 +1,67 @@
+# Decisiones de producto y técnicas
+
+Qué se decidió y por qué. Lo más nuevo arriba dentro de cada sección. Si una decisión cambia, se tacha o se
+reescribe dejando el motivo.
+
+## Producto
+
+- **Nombre: OtraMano** (dic 2026). "PasaLibro" ya existía. Lema: *"Los libros también pasan de grado."*
+- **Solo el comprador inicia desde "Quién tiene tus libros"**; el vendedor también puede escribir a quien necesita
+  sus libros desde "Quién necesita tus libros" (`contact_buyer`). En Vendo se sacó "Ver quién los necesita":
+  Vendo solo muestra "N usuarios lo quieren".
+- **La coordinación final (precio, entrega) sigue por WhatsApp.** La app solo arma el contacto y el mensaje
+  (saludo + lista de libros + sede).
+- **Precios de referencia:** cada libro tiene un precio estimado que carga el admin. En Compro, Vendo y
+  coincidencias hay un aviso de que son referenciales: el precio final lo acuerdan las familias.
+- **Conversaciones** (registro de cada contacto comprador-vendedor):
+  - Si vuelven a contactarse el mismo comprador y vendedor, los libros nuevos **se suman a la misma** conversación
+    (y si estaba cerrada, se reabre para los dos).
+  - Cada uno marca su lado ("Lo compré" / "Lo vendí"), puede desmarcar mientras esté abierta.
+  - Se ve lo que marcó la otra persona, como información.
+  - Cerrar cierra solo mi lado; lo no marcado queda ignorado.
+  - "Lo compré" saca el libro de Compro; "Lo vendí" pasa la publicación a vendida.
+- **Inicio = coincidencias:** arriba Compro y Vendo (tarjetas en la misma fila en celular), después
+  "Conversaciones iniciadas", "Quién tiene tus libros", "Quién necesita tus libros" (2 primeros de mi sede, "Ver más")
+  y "Conversaciones finalizadas". "Estado del sistema" solo lo ven los admins.
+- **Sedes:** cada escuela tiene sedes; cada familia elige la suya (preferencia, no restricción). Las coincidencias
+  priorizan la propia sede y se pueden filtrar por sede o "Todas".
+- **Bienvenida:** la primera vez se piden sede y WhatsApp (una sola vez). Se editan desde el menú del nombre de la escuela
+  (Cambiar escuela / Cambiar sede / Datos de contacto). Administrar es un ícono 🛠️ al lado de ese menú.
+- **Sin nombre de escuela** arriba del saludo ni en la portada antes de entrar.
+- **Compro y Vendo funcionan igual:** un click en "Lo quiero" / "Lo vendo" guarda al instante, sin botón Guardar y
+  sin confirmaciones. Hay "Quiero todos"/"Vendo todos" y "Quitar todos" por grado.
+  Antes se llamaba "Busco"; se cambió a "Compro". "Lo tengo" pasó a "Lo vendo" y "Tengo otro" a "Vendo otro".
+- **Quitar ≠ vender:** "Quitar" deja el libro como si nunca se hubiera cargado. Solo si se marcó vendido aparece "Vendo otro".
+- **Idioma del libro** (🇬🇧 inglés / 🇦🇷 castellano): bandera antes del título; listados ordenados por idioma y después por título.
+- **Datos del libro:** grado, título, autor, editorial, precio estimado, idioma. El admin los carga de a uno o pegando
+  una lista (`título ; autor ; editorial ; precio`, también con tabs desde una planilla).
+- **Mínimos datos:** no se carga en qué grado están los hijos; cada familia solo marca qué compra y qué vende.
+- **Grupos cerrados por escuela con código de invitación.** Cada familia solo ve las escuelas a las que se sumó.
+  Pensado para crecer a más escuelas sin cambiar el modelo.
+- **La escuela nunca queda sin admin** (lo bloquea la base, SQL 004).
+- **Se probó y se descartó** una columna "Buscados" y el título "Precio de Referencia" como columna en Vendo:
+  a Lucho no le gustó, se revirtió.
+
+## Técnicas
+
+- **Sin frameworks ni build:** módulos ES servidos tal cual por GitHub Pages, para que Lucho pueda editar a mano.
+- **OOP + MVC** con clases base propias (`core/`): Model (EventEmitter), View, Controller, Router por hash.
+- **Supabase** como única base, con RLS en todas las tablas y funciones `security definer` para lo sensible
+  (contactos, conversaciones). Proyecto separado del Prode.
+- **Ventanas propias** (`views/Modal.js`) en lugar de popups del navegador.
+- **WhatsApp en celular:** abrir `wa.me` desde una ventana propia con un link real ("Abrir WhatsApp"), porque abrir
+  una pestaña desde código dejaba una página en blanco en el celular. En compu se pre-abre la pestaña.
+- **Renombre completo a OtraMano:** repo, URL, claves de localStorage y tabla `app_config` (SQL 011). Los usuarios
+  tuvieron que volver a entrar; se aceptó porque era antes del lanzamiento.
+- **Google en producción sin verificación:** solo nombre y email (no sensibles) y sin logo. Agregar un logo obliga
+  a pedir verificación.
+- **Dominio con Cloudflare solo como DNS** (nube gris, "DNS only"), porque GitHub Pages emite el certificado HTTPS
+  y el proxy de Cloudflare lo impediría.
+- **Videos y voz offline:** la voz se genera con sherpa-onnx + voz Piper `es_AR-daniela-high` (desde GitHub
+  releases), sin mandar texto a servicios externos.
+
+## Costos y escala (consultado, sin decidir)
+
+- Se charló el costo de salir del "modo prueba" para más de 100 usuarios y cómo sumar más colegios.
+  Hoy todo corre en planes gratis (GitHub Pages, Supabase free, Cloudflare free). El dominio .com.ar se paga
+  anualmente en NIC.ar.

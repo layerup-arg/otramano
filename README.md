@@ -4,6 +4,8 @@
 > Los identificadores que no se pueden cambiar quedaron igual: el *ref* de Supabase (`ncodklvyclrcshlxeqqp`)
 > y el *ID* del proyecto de Google Cloud (`pasalibro`).
 
+> **Para trabajar con Claude:** empezar por [`CLAUDE.md`](CLAUDE.md). Decisiones, historia, pendientes y marca en [`docs/`](docs/).
+
 App web para que las familias de una escuela compren, vendan e intercambien los libros escolares:
 quien terminó un grado le pasa sus libros a quien empieza ese grado.
 
