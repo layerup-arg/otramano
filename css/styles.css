@@ -86,8 +86,7 @@ a.btn{text-decoration:none}
 .hello-kicker{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tomato)}
 .hello h1{font-family:'Fraunces',serif;font-weight:800;font-size:2rem;letter-spacing:-.02em}
 .hello p{color:var(--ink2)}
-.actions-grid{display:grid;gap:.8rem;margin-top:1.2rem}
-@media(min-width:620px){.actions-grid{grid-template-columns:repeat(3,1fr)}}
+.actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.2rem}
 .action-card{position:relative;text-align:left;font-family:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.2rem;cursor:pointer;transition:transform .12s,border-color .12s}
 .action-card:hover{border-color:rgba(31,42,68,.25)}
 .action-card:active{transform:translateY(2px)}
@@ -347,3 +346,20 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .filter-chip.active .fc-n{background:rgba(255,255,255,.2);color:#fff}
 .filter-chip .fc-mine{font-weight:600;opacity:.7;font-size:.78rem}
 .match-none{background:#fff;border:1.5px dashed rgba(31,42,68,.15);border-radius:var(--radius);padding:1rem;color:var(--ink2)}
+
+/* Inicio en celular: Compro y Vendo en una sola fila, más compactas */
+@media(max-width:620px){
+  .hello{margin-top:.2rem}
+  .hello h1{font-size:1.7rem}
+  .actions-grid{margin-top:.9rem;gap:.6rem}
+  .action-card{padding:.8rem .85rem;gap:.1rem}
+  .action-card .step-ico{width:38px;height:38px;font-size:1.2rem;margin-bottom:.3rem}
+  .action-card strong{font-size:.98rem}
+  .action-card small{font-size:.78rem;line-height:1.3}
+  .home-matches{margin-top:1.2rem}
+}
+
+/* Ícono de Administrar en el encabezado */
+.admin-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--line);text-decoration:none;font-size:1.05rem}
+.admin-btn:hover{border-color:var(--ink)}
+.admin-btn[hidden]{display:none}

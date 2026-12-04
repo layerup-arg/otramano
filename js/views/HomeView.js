@@ -25,7 +25,8 @@ const DB_LABELS = {
  * - Con sesión y escuela: accesos a Compro / Vendo (y Admin si corresponde) y debajo
  *   las dos secciones de coincidencias ("Quién tiene tus libros" / "Quién necesita tus libros")
  *   con las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
- * Acciones que emite: 'login', 'search', 'publish', 'admin', 'open-match' {mode, id}.
+ * Acciones que emite: 'login', 'search', 'publish', 'open-match' {mode, id}.
+ * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
 export class HomeView extends View {
   template({ session, status, matches = null }) {
@@ -78,7 +79,7 @@ export class HomeView extends View {
       <div class="steps">${STEPS.map((s, i) => this.#step(s, i + 1)).join('')}</div>`;
   }
 
-  #dashboard({ fullName, school, isAdmin }) {
+  #dashboard({ fullName, school }) {
     const firstName = esc(String(fullName || '').split(' ')[0]);
     return `
       <section class="hello">
@@ -98,12 +99,6 @@ export class HomeView extends View {
           <strong>Vendo libros</strong>
           <small>Publicá los que ya usaron</small>
         </button>
-        ${isAdmin ? `
-        <button class="action-card admin" data-action="admin">
-          <span class="step-ico i3">🛠️</span>
-          <strong>Administrar</strong>
-          <small>Grados y lista de libros</small>
-        </button>` : ''}
       </div>`;
   }
 

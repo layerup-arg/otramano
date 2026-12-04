@@ -30,7 +30,6 @@ export class HomeController extends Controller {
     this.view.onAction('login', () => this.session.loginWithGoogle());
     this.view.onAction('search', () => location.hash = '#/compro');
     this.view.onAction('publish', () => location.hash = '#/vendo');
-    this.view.onAction('admin', () => location.hash = '#/admin');
     this.view.onAction('open-match', ({ mode, id }) => {
       this.matches[mode].requestOpen(id);
       location.hash = `#/coincidencias/${mode}`;

@@ -15,6 +15,7 @@ export class LayoutView extends View {
           <div class="brand-name">Otra<span>Mano</span></div>
         </a>
         <div class="top-right">
+          <a class="admin-btn" id="admin-btn" href="#/admin" title="Administrar grados, libros y miembros" aria-label="Administrar" hidden>🛠️</a>
           <div id="school-area"><div class="school-chip">Tu escuela</div></div>
           <div id="user-area"></div>
         </div>
@@ -43,6 +44,11 @@ export class LayoutView extends View {
       ? `<button class="school-chip" type="button" data-action="school-menu" aria-haspopup="dialog"
                  title="Cambiar escuela, sede y datos de contacto">${label} <span aria-hidden="true">▾</span></button>`
       : `<div class="school-chip">${label}</div>`;
+  }
+
+  /** Muestra el ícono de Administrar solo a los admins. */
+  setAdmin(isAdmin) {
+    this.root.querySelector('#admin-btn').hidden = !isAdmin;
   }
 
   /** @param {{fullName: string}|null} user */
