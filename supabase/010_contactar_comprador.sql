@@ -1,4 +1,4 @@
--- PasaLibro · 010 · "Quién necesita mis libros": el vendedor inicia contacto con alguien que busca sus libros.
+-- OtraMano · 010 · "Quién necesita mis libros": el vendedor inicia contacto con alguien que busca sus libros.
 -- Valida que las publicaciones sean mías y estén disponibles, y que esa persona busque esos libros.
 -- Registra un contacto por libro y devuelve el nombre y el WhatsApp de quien busca.
 -- Se puede volver a correr.

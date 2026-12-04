@@ -1,4 +1,4 @@
--- PasaLibro · 006 · Listas oficiales 2027 de St John's Pilar (1° a 6°)
+-- OtraMano · 006 · Listas oficiales 2027 de St John's Pilar (1° a 6°)
 -- Completa autor y editorial de cada libro, ordena los títulos y carga
 -- precio de referencia SOLO donde no había (coalesce: no pisa los precios ya cargados).
 -- Se actualiza por id para no romper ofertas ni búsquedas existentes.

@@ -1,4 +1,4 @@
--- PasaLibro · 007 · "Contactar": un comprador inicia contacto con un vendedor por varios libros a la vez.
+-- OtraMano · 007 · "Contactar": un comprador inicia contacto con un vendedor por varios libros a la vez.
 -- Registra un contacto por cada publicación y devuelve el nombre y el WhatsApp del vendedor
 -- (el WhatsApp es privado: solo se entrega por acá).
 -- Se puede volver a correr.

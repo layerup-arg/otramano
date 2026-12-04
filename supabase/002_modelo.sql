@@ -1,5 +1,5 @@
 -- =====================================================================
--- PasaLibro · 002 · Modelo de datos
+-- OtraMano · 002 · Modelo de datos
 -- Grupos cerrados por escuela, catálogo cargado por admins,
 -- "vendo" (offers) y "busco" (wants), contacto por WhatsApp.
 -- =====================================================================
@@ -265,4 +265,4 @@ create policy "contactos: ver" on public.contacts
 -- (Table Editor → schools → invite_code). Este valor es solo de ejemplo.
 insert into public.schools (name, invite_code) values ('St John''s Pilar', 'CAMBIAR-ESTE-CODIGO');
 
-update public.pasalibro_config set value = 'St John''s Pilar', updated_at = now() where key = 'school_name';
+update public.app_config set value = 'St John''s Pilar', updated_at = now() where key = 'school_name';

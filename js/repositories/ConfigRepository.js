@@ -1,9 +1,9 @@
 /**
- * Acceso a la tabla `pasalibro_config` (pares clave/valor).
+ * Acceso a la tabla `app_config` (pares clave/valor).
  * Los repositorios son la ÚNICA capa que conoce nombres de tablas y columnas.
  */
 export class ConfigRepository {
-  static TABLE = 'pasalibro_config';
+  static TABLE = 'app_config';
 
   /** @param {import('../core/ApiClient.js').ApiClient} api */
   constructor(api) {

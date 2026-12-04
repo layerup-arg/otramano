@@ -1,4 +1,4 @@
--- PasaLibro · 004 · Cada escuela tiene que tener siempre al menos un admin.
+-- OtraMano · 004 · Cada escuela tiene que tener siempre al menos un admin.
 -- Bloquea quitarle el rol (o sacar de la escuela) al último admin.
 -- Si se borra la escuela entera, no molesta (los miembros se borran en cascada).
 

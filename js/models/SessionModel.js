@@ -1,7 +1,7 @@
 import { Model } from '../core/Model.js';
 import { normalizeArPhone } from '../utils/phone.js';
 
-const SCHOOL_KEY = 'pasalibro.school';   // última escuela elegida (si pertenece a varias)
+const SCHOOL_KEY = 'otramano.school';   // última escuela elegida (si pertenece a varias)
 
 /**
  * Quién está usando la app, en qué escuela está y sus datos de contacto.

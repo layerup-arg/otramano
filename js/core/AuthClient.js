@@ -12,7 +12,7 @@ import { EventEmitter } from './EventEmitter.js';
  * Emite 'change' cuando la sesión empieza o termina.
  */
 export class AuthClient extends EventEmitter {
-  static STORAGE_KEY = 'pasalibro.session';
+  static STORAGE_KEY = 'otramano.session';
   static REFRESH_MARGIN_S = 60;
 
   #authUrl;

@@ -13,7 +13,7 @@ export const CONFIG = Object.freeze({
   },
 
   github: {
-    repo: 'layerup-arg/pasalibro',
+    repo: 'layerup-arg/otramano',
     branch: 'main',
   },
 });

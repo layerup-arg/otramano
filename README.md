@@ -1,14 +1,15 @@
 # OtraMano 📚
 
-> Antes se llamaba **PasaLibro**. El repo, la dirección web (`/pasalibro/`), el proyecto de Supabase y el de Google Cloud
-> siguen con el nombre viejo: cambiarlos rompería el login y los links ya compartidos.
+> Antes se llamaba **PasaLibro**. En diciembre 2026 se renombró todo (repo, dirección web, Supabase y Google Cloud).
+> Los identificadores que no se pueden cambiar quedaron igual: el *ref* de Supabase (`ncodklvyclrcshlxeqqp`)
+> y el *ID* del proyecto de Google Cloud (`pasalibro`).
 
 App web para que las familias de una escuela compren, vendan e intercambien los libros escolares:
 quien terminó un grado le pasa sus libros a quien empieza ese grado.
 
-- **Online:** https://layerup-arg.github.io/pasalibro/
+- **Online:** https://layerup-arg.github.io/otramano/
 - **Front:** HTML + CSS + JavaScript con módulos ES (sin build, sin frameworks). Lo sirve GitHub Pages.
-- **Base de datos:** Supabase (proyecto `pasalibro`, región São Paulo), vía API REST.
+- **Base de datos:** Supabase (proyecto `otramano`, ref `ncodklvyclrcshlxeqqp`, región São Paulo), vía API REST.
 
 ## Arquitectura: MVC con clases
 
@@ -59,7 +60,7 @@ Usuario ─click─▶ View ─onAction─▶ Controller ─llama─▶ Model �
 
 ## Login
 
-- Solo **Google** (Supabase Auth → proveedor Google, credenciales en Google Cloud proyecto `pasalibro`).
+- Solo **Google** (Supabase Auth → proveedor Google, credenciales en Google Cloud, proyecto OtraMano, ID `pasalibro`).
 - `AuthClient.init()` corre antes del router: Google vuelve con `#access_token=...` en la URL.
 - `SessionModel` decide el estado: `anonymous` → portada · `needs_school` → `#/unirme` (código) ·
   `needs_profile` → `#/bienvenida` (sede + WhatsApp, una sola vez) · `ready` → panel.
@@ -71,7 +72,7 @@ Usuario ─click─▶ View ─onAction─▶ Controller ─llama─▶ Model �
 - La primera vez que se entra a una escuela, `#/bienvenida` pide sede y WhatsApp. Después no se vuelven a pedir.
 - Tocando el nombre de la escuela (arriba a la derecha) se abre el menú (`controllers/SchoolMenuController.js`):
   **Cambiar escuela** (entre las mías, o sumarse a otra con código en `#/unirme`), **Cambiar sede** y **Datos de contacto**.
-- La escuela activa se recuerda en `localStorage` (`pasalibro.school`).
+- La escuela activa se recuerda en `localStorage` (`otramano.school`).
 - En "Quién tiene tus libros" se ve la sede de cada vendedor, y el mensaje de WhatsApp incluye la sede del comprador.
 
 ## Ventanas propias (sin popups del navegador)
@@ -146,7 +147,7 @@ Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`.
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`.
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|

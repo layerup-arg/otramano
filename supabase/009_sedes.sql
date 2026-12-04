@@ -1,4 +1,4 @@
--- PasaLibro · 009 · Sedes de cada escuela y sede preferida de cada miembro.
+-- OtraMano · 009 · Sedes de cada escuela y sede preferida de cada miembro.
 -- Se puede volver a correr.
 
 -- Sedes (ej. St John's: Pilar, Martínez, Puertos)

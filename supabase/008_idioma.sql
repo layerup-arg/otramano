@@ -1,4 +1,4 @@
--- PasaLibro · 008 · Idioma de cada libro (en = inglés, es = castellano).
+-- OtraMano · 008 · Idioma de cada libro (en = inglés, es = castellano).
 -- Se puede volver a correr.
 
 alter table public.books

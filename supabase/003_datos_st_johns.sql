@@ -1,4 +1,4 @@
--- PasaLibro · 003 · Grados y lista de libros de St John's Pilar (ciclo 2027)
+-- OtraMano · 003 · Grados y lista de libros de St John's Pilar (ciclo 2027)
 -- Se puede volver a correr sin duplicar (on conflict do nothing).
 
 -- Grados 1° a 6°

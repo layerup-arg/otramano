@@ -45,7 +45,7 @@ reset role;
 set role anon; reset request.uid;
 select 'anon', (select count(*) from schools) s,(select count(*) from books) b,(select count(*) from offers) o,(select count(*) from profiles) p;
 select join_school('CAMBIAR-ESTE-CODIGO');
-select key from pasalibro_config;
+select key from app_config;
 reset role;
 -- B contacto ve el contacto de A
 set role authenticated; set request.uid='00000000-0000-0000-0000-00000000000b';
