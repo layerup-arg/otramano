@@ -146,7 +146,7 @@ export class App {
     this.layout.setUser(loggedIn ? { fullName: session.fullName } : null);
     this.layout.setAdmin(session.status === SessionModel.STATUS.READY && session.isAdmin);
     this.layout.setSchool({
-      name: session.school?.name ?? this.models.status.state.schoolName,
+      name: session.school?.name ?? null,   // solo cuando ya entró a una escuela
       campus: session.campus?.name,
       clickable: session.status === SessionModel.STATUS.READY,
     });

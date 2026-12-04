@@ -79,11 +79,10 @@ export class HomeView extends View {
       <div class="steps">${STEPS.map((s, i) => this.#step(s, i + 1)).join('')}</div>`;
   }
 
-  #dashboard({ fullName, school }) {
+  #dashboard({ fullName }) {
     const firstName = esc(String(fullName || '').split(' ')[0]);
     return `
       <section class="hello">
-        <p class="hello-kicker">${esc(school.name)}</p>
         <h1>¡Hola, ${firstName}!</h1>
         <p>¿Qué querés hacer hoy?</p>
       </section>

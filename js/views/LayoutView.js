@@ -16,7 +16,7 @@ export class LayoutView extends View {
         </a>
         <div class="top-right">
           <a class="admin-btn" id="admin-btn" href="#/admin" title="Administrar grados, libros y miembros" aria-label="Administrar" hidden>🛠️</a>
-          <div id="school-area"><div class="school-chip">Tu escuela</div></div>
+          <div id="school-area"></div>
           <div id="user-area"></div>
         </div>
       </header>
@@ -39,8 +39,10 @@ export class LayoutView extends View {
    * @param {{name?: string, campus?: string, clickable?: boolean}} info
    */
   setSchool({ name, campus, clickable = false }) {
-    const label = `${esc(name || 'Tu escuela')}${campus ? ` <span class="chip-campus">· ${esc(campus)}</span>` : ''}`;
-    this.root.querySelector('#school-area').innerHTML = clickable
+    const area = this.root.querySelector('#school-area');
+    if (!name) { area.innerHTML = ''; return; }   // sin escuela todavía (portada, código de invitación)
+    const label = `${esc(name)}${campus ? ` <span class="chip-campus">· ${esc(campus)}</span>` : ''}`;
+    area.innerHTML = clickable
       ? `<button class="school-chip" type="button" data-action="school-menu" aria-haspopup="dialog"
                  title="Cambiar escuela, sede y datos de contacto">${label} <span aria-hidden="true">▾</span></button>`
       : `<div class="school-chip">${label}</div>`;
