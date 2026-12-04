@@ -41,8 +41,9 @@ export class HomeView extends View {
 
     return `
       ${body}
-      <h2 class="section-title">Estado del sistema</h2>
-      <div id="status-card">${this.statusCard(status)}</div>`;
+      ${ready && session.isAdmin ? `
+        <h2 class="section-title">Estado del sistema</h2>
+        <div id="status-card">${this.statusCard(status)}</div>` : ''}`;
   }
 
   /** Se expone aparte para poder refrescar solo la tarjeta de estado. */
@@ -60,7 +61,8 @@ export class HomeView extends View {
   }
 
   updateStatus(status) {
-    this.root.querySelector('#status-card').innerHTML = this.statusCard(status);
+    const card = this.root.querySelector('#status-card');   // solo existe para los admins
+    if (card) card.innerHTML = this.statusCard(status);
   }
 
   // ------------------------------------------------------------------
