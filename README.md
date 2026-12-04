@@ -1,4 +1,7 @@
-# PasaLibro 📚
+# OtraMano 📚
+
+> Antes se llamaba **PasaLibro**. El repo, la dirección web (`/pasalibro/`), el proyecto de Supabase y el de Google Cloud
+> siguen con el nombre viejo: cambiarlos rompería el login y los links ya compartidos.
 
 App web para que las familias de una escuela compren, vendan e intercambien los libros escolares:
 quien terminó un grado le pasa sus libros a quien empieza ese grado.

@@ -15,7 +15,7 @@ export class JoinView extends View {
         <h1 class="card-title">${otherSchool ? 'Sumarte a otra escuela' : `¡Hola, ${firstName}!`}</h1>
         <p class="card-text">${otherSchool
           ? 'Ingresá el código de invitación de la otra escuela. Después podés pasar de una a otra tocando el nombre de la escuela, arriba a la derecha.'
-          : 'PasaLibro es un grupo cerrado de cada escuela. Ingresá el código de invitación que te compartieron en el grupo del grado.'}</p>
+          : 'OtraMano es un grupo cerrado de cada escuela. Ingresá el código de invitación que te compartieron en el grupo del grado.'}</p>
 
         <form data-action="join" class="form" autocomplete="off">
           <label class="label" for="invite-code">Código de invitación</label>

@@ -4,7 +4,7 @@
  * La publishable key es pública por diseño: la seguridad la dan las políticas RLS de Supabase.
  */
 export const CONFIG = Object.freeze({
-  appName: 'PasaLibro',
+  appName: 'OtraMano',
 
   supabase: {
     url: 'https://ncodklvyclrcshlxeqqp.supabase.co',

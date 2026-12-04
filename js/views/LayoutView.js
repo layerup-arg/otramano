@@ -12,7 +12,7 @@ export class LayoutView extends View {
       <header class="top">
         <a class="brand" href="#/" aria-label="${esc(appName)} inicio">
           <div class="brand-mark">📚</div>
-          <div class="brand-name">Pasa<span>Libro</span></div>
+          <div class="brand-name">Otra<span>Mano</span></div>
         </a>
         <div class="top-right">
           <div id="school-area"><div class="school-chip">Tu escuela</div></div>

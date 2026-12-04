@@ -15,7 +15,7 @@ export function isMobile() {
  * - Computadora: abre WhatsApp Web en una pestaña nueva (se abre ya, vacía, para que el
  *   navegador no la bloquee, y se completa cuando llega el número).
  * - Celular: no abre pestañas (quedaban en blanco). Muestra una ventana de la app con el botón
- *   "Abrir WhatsApp": ese toque abre la app de WhatsApp directo y PasaLibro queda como estaba.
+ *   "Abrir WhatsApp": ese toque abre la app de WhatsApp directo y OtraMano queda como estaba.
  */
 export function prepareWhatsapp() {
   if (isMobile()) {

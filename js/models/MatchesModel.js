@@ -197,8 +197,8 @@ export class MatchesModel extends Model {
     return [
       `¡Hola ${first(name)}! Soy ${first(myName)}${from}. 👋`,
       this.isHave
-        ? 'Vi en PasaLibro que tenés estos libros que estoy buscando:'
-        : 'Vi en PasaLibro que estás buscando estos libros, y yo los tengo:',
+        ? 'Vi en OtraMano que tenés estos libros que estoy buscando:'
+        : 'Vi en OtraMano que estás buscando estos libros, y yo los tengo:',
       '',
       ...books.map(b => `• ${b.title}${gradeNames[b.grade_id] ? ` (${gradeNames[b.grade_id]})` : ''}`),
       '',
