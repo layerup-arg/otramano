@@ -29,7 +29,7 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
 | Contacto legal | layerup.arg@gmail.com (está en `privacidad.html`) |
 
-Supabase: Site URL `https://layerup-arg.github.io/otramano/`, redirect `https://layerup-arg.github.io/otramano/**`.
+Supabase: Site URL `https://otramano.com.ar/`, redirects `https://otramano.com.ar/**` y `https://layerup-arg.github.io/otramano/**`.
 La publishable key está en `js/config.js` y es pública por diseño: la seguridad la da RLS.
 
 ## Reglas que NO se rompen

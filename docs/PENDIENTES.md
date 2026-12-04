@@ -4,11 +4,9 @@ En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
 ## 1. Dominio otramano.com.ar (en curso)
 Hecho: registro en NIC.ar, registros DNS en Cloudflare, delegación en NIC.ar a Cloudflare (4/12/2026).
-Hecho el 4/12/2026: delegación publicada (pasos 1), dominio cargado en GitHub Pages con DNS check OK (paso 2,
-falta **Enforce HTTPS** cuando GitHub emita el certificado) y en Supabase se agregaron las Redirect URLs
-`https://otramano.com.ar/**` y, **temporal**, `http://otramano.com.ar/**` (sacarla cuando HTTPS esté forzado).
-Login con Google probado de punta a punta en el dominio nuevo. La URL de github.io ya redirige al dominio.
-Falta del paso 3: cambiar la Site URL a `https://otramano.com.ar/` cuando ande HTTPS.
+Hecho el 4/12/2026: delegación publicada, dominio en GitHub Pages con **HTTPS forzado** (http y github.io redirigen
+a `https://otramano.com.ar/`), Supabase con Site URL `https://otramano.com.ar/` y Redirect URLs del dominio nuevo y de
+github.io. Login con Google probado de punta a punta en https. Pasos 1, 2 y 3: **listos**.
 Falta, en este orden:
 1. Confirmar que NIC.ar publicó la delegación (`https://dns.google/resolve?name=otramano.com.ar&type=NS` debe
    devolver los nameservers de Cloudflare) y que Cloudflare marca el sitio como **Active**.
