@@ -50,4 +50,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 28. **Dominio conectado:** `otramano.com.ar` cargado en GitHub Pages y en las Redirect URLs de Supabase; login
     probado en el dominio nuevo. HTTPS forzado y Site URL de Supabase en el dominio nuevo.
 29. **Reporte diario pasa a ntfy** (notificación push en el celular) en vez de WhatsApp/CallMeBot; SQL 013 y
-    `docs/REPORTE_DIARIO.md` actualizados.
+    `docs/REPORTE_DIARIO.md` actualizados. SQL 013 corrido en Supabase, tema en el Vault y prueba enviada (ntfy respondió 200).

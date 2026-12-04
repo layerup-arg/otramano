@@ -24,8 +24,8 @@ Falta, en este orden:
 7. Actualizar README, CLAUDE.md, textos y el mensaje de WhatsApp con la URL nueva; probar el login de punta a punta.
 
 ## 2. Mejoras opcionales
-- **Activar el reporte diario por notificación (ntfy):** correr SQL 013, cargar el tema en el Vault y que
-  Lucho y Laly se suscriban en la app ntfy (pasos en `docs/REPORTE_DIARIO.md`).
+- **Reporte diario por ntfy:** SQL 013 corrido y tema cargado en el Vault (4/12/2026). Falta que Lucho y Laly
+  se suscriban en la app ntfy (pasos en `docs/REPORTE_DIARIO.md`).
 - **Cache-busting:** que las familias no tengan que hacer Cmd+Shift+R después de cada publicación
   (versionar los imports o un `?v=` en `main.js`).
 - Borrar el esquema `backup_prelanzamiento` en Supabase cuando ya no haga falta.
