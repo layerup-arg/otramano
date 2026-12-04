@@ -79,9 +79,12 @@ Usuario ─click─▶ View ─onAction─▶ Controller ─llama─▶ Model �
 
 `views/Modal.js` exporta `modal`: `modal.confirm({...})` devuelve una promesa con true/false y `modal.open({...})`
 muestra cualquier contenido. No usar `confirm()`, `alert()` ni `prompt()`.
-- Mientras la app de Google esté en modo **Prueba**, solo entran los mails cargados como *usuarios de prueba*
-  (Google Cloud → Google Auth Platform → Público). Para abrirla a todos hay que publicar la app
-  (requiere página de política de privacidad).
+- La app de Google está **En producción** (desde el 4/12/2026): puede entrar cualquier cuenta de Google.
+  Solo pide nombre y email (permisos no sensibles), así que no necesita verificación de Google.
+  Si algún día se le agrega un logo o permisos sensibles, hay que pedir la verificación.
+- Política de privacidad: `privacidad.html` (link en el pie). Está cargada en Google Cloud → Información de la marca,
+  junto con la página principal y el dominio autorizado `layerup-arg.github.io`.
+  **Si cambia el dominio (ej. otramano.com.ar), actualizar esas tres cosas en Google y la URL en Supabase.**
 
 ## Administrar (#/admin)
 
