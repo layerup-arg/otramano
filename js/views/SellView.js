@@ -27,7 +27,7 @@ export class SellView extends View {
       <div class="page-head">
         <div>
           <h1 class="page-title">Vendo</h1>
-          <p class="page-lead">Marcá los libros que ya usaron y querés pasar.</p>
+          <p class="page-lead">Marcá "Lo vendo" en los libros que ya usaste y querés pasar. Volvé a "Inicio" para ver quién los necesita.</p>
         </div>
       </div>
       ${priceNote()}

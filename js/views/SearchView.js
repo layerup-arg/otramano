@@ -17,7 +17,7 @@ export class SearchView extends View {
       <div class="page-head">
         <div>
           <h1 class="page-title">Compro</h1>
-          <p class="page-lead">Tocá "Lo quiero" en los libros que necesitás; se guarda solo. En el inicio vas a ver quién los tiene.</p>
+          <p class="page-lead">Marcá "Lo quiero" en los libros que necesitás. Volvé a "Inicio" para ver quién los tiene.</p>
         </div>
       </div>
       ${priceNote()}
