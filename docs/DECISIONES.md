@@ -44,10 +44,10 @@ reescribe dejando el motivo.
 
 ## Técnicas
 
-- **Reporte diario por WhatsApp con Supabase Cron + pg_net + CallMeBot** (dic 2026). Todo dentro de Supabase,
-  gratis y sin servidor. CallMeBot solo recibe cantidades sumadas y el teléfono de quien lo recibe; teléfonos y
-  apikeys viven en el Vault, no en el repo. Alternativa oficial si algún día hace falta: WhatsApp Cloud API de Meta
-  (requiere cuenta de empresa y plantilla aprobada).
+- **Reporte diario por notificación con Supabase Cron + pg_net + ntfy** (dic 2026). Todo dentro de Supabase,
+  gratis y sin servidor. Primero se pensó WhatsApp con CallMeBot, pero Lucho eligió **ntfy** porque es más simple:
+  una app gratis, sin cuenta ni registro por persona. ntfy solo recibe cantidades sumadas; el nombre del tema
+  (que hace de contraseña) vive en el Vault, no en el repo.
 
 - **Sin frameworks ni build:** módulos ES servidos tal cual por GitHub Pages, para que Lucho pueda editar a mano.
 - **OOP + MVC** con clases base propias (`core/`): Model (EventEmitter), View, Controller, Router por hash.
