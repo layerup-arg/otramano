@@ -1,6 +1,7 @@
 import { Controller } from '../core/Controller.js';
 import { MatchesView } from '../views/MatchesView.js';
 import { SessionModel } from '../models/SessionModel.js';
+import { prepareWhatsapp } from '../utils/whatsapp.js';
 
 /**
  * Pantalla completa de coincidencias:
@@ -46,17 +47,13 @@ export class MatchesController extends Controller {
     if (openId) { this.scrollToOpen = true; this.#render(); this.scrollToOpen = false; }
   }
 
-  /**
-   * Abre WhatsApp en una pestaña nueva. La pestaña se abre YA (dentro del click) para que
-   * el navegador no la bloquee, y se le pone la dirección cuando llega el número.
-   */
+  /** Pide el número y abre el chat (ver utils/whatsapp.js: en celular no abre pestañas en blanco). */
   async #contact(personId) {
-    const tab = window.open('', '_blank');
+    const wa = prepareWhatsapp();   // dentro del click
     const { fullName, school, campus } = this.session.state;
-    const link = await this.matches.contact(personId, { myName: fullName, schoolName: school?.name, campusName: campus?.name });
-    if (!link) { tab?.close(); return; }
-    if (tab) tab.location.href = link;
-    else location.href = link;
+    const chat = await this.matches.contact(personId, { myName: fullName, schoolName: school?.name, campusName: campus?.name });
+    if (!chat) { wa.cancel(); return; }
+    wa.go(chat.phone, chat.text, { name: chat.name });
   }
 
   #render() {

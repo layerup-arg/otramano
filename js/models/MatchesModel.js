@@ -1,5 +1,4 @@
 import { Model } from '../core/Model.js';
-import { whatsappLink } from '../utils/phone.js';
 import { compareBooks } from '../utils/language.js';
 
 /** Todas las sedes (valor del filtro). */
@@ -166,7 +165,7 @@ export class MatchesModel extends Model {
   /**
    * "Iniciar contacto": registra el contacto y devuelve el link de WhatsApp con un saludo
    * y la lista de libros que coinciden.
-   * @returns {Promise<string|null>} link a wa.me, o null si falló (queda el error en el estado)
+   * @returns {Promise<{phone: string, text: string, name: string}|null>} datos del chat, o null si falló (queda el error en el estado)
    */
   async contact(personId, { myName, schoolName, campusName }) {
     const person = this.state.people.find(p => p.id === personId);
@@ -180,7 +179,7 @@ export class MatchesModel extends Model {
         : await this.offerRepo.contactBuyer(personId, offerIds);
       if (!res?.whatsapp) throw new Error(`${person.name} no tiene un WhatsApp cargado.`);
       const name = (this.isHave ? res.seller_name : res.buyer_name) || person.name;
-      return whatsappLink(res.whatsapp, this.#message({ name, books: person.matches, myName, schoolName, campusName }));
+      return { phone: res.whatsapp, name, text: this.#message({ name, books: person.matches, myName, schoolName, campusName }) };
     } catch (err) {
       console.error('[MatchesModel]', err);
       this.setState({ error: err.message || 'No pudimos iniciar el contacto.' });
