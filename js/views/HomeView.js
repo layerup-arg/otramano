@@ -10,7 +10,7 @@ import { conversationCard } from './conversationCard.js';
 const STEPS = [
   { icon: '📖', css: 'i1', title: 'Publicá', text: 'Elegí de la lista del grado los libros que tu hijo ya usó.' },
   { icon: '🔎', css: 'i2', title: 'Buscá', text: 'Marcá los libros que necesitás y mirá quién los tiene.' },
-  { icon: '🤝', css: 'i3', title: 'Coordiná', text: 'Tocá "Me interesa" y seguís por WhatsApp con la otra familia.' },
+  { icon: '🤝', css: 'i3', title: 'Coordiná', text: 'Fijate quién tiene o busca tus libros e iniciá una conversación por WhatsApp.' },
 ];
 
 const DB_LABELS = {
