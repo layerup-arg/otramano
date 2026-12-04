@@ -44,6 +44,11 @@ reescribe dejando el motivo.
 
 ## Técnicas
 
+- **Reporte diario por WhatsApp con Supabase Cron + pg_net + CallMeBot** (dic 2026). Todo dentro de Supabase,
+  gratis y sin servidor. CallMeBot solo recibe cantidades sumadas y el teléfono de quien lo recibe; teléfonos y
+  apikeys viven en el Vault, no en el repo. Alternativa oficial si algún día hace falta: WhatsApp Cloud API de Meta
+  (requiere cuenta de empresa y plantilla aprobada).
+
 - **Sin frameworks ni build:** módulos ES servidos tal cual por GitHub Pages, para que Lucho pueda editar a mano.
 - **OOP + MVC** con clases base propias (`core/`): Model (EventEmitter), View, Controller, Router por hash.
 - **Supabase** como única base, con RLS en todas las tablas y funciones `security definer` para lo sensible

@@ -46,3 +46,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     `edward.ns.cloudflare.com` y `meilani.ns.cloudflare.com` (esperando que NIC publique).
 25. **Video "Cómo funciona"** (56 s, vertical, con voz sintética argentina) generado con `herramientas/video/`.
 26. Documentación para trabajar con Claude Code y Proyectos: `CLAUDE.md` y `docs/`.
+27. **Reporte diario por WhatsApp** a las 21 h con las métricas sumadas (SQL 013, `docs/REPORTE_DIARIO.md`).

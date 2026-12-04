@@ -21,6 +21,8 @@ Falta, en este orden:
 7. Actualizar README, CLAUDE.md, textos y el mensaje de WhatsApp con la URL nueva; probar el login de punta a punta.
 
 ## 2. Mejoras opcionales
+- **Activar el reporte diario por WhatsApp:** CallMeBot para Lucho y Laly, correr SQL 013 y cargar el Vault
+  (pasos en `docs/REPORTE_DIARIO.md`).
 - **Cache-busting:** que las familias no tengan que hacer Cmd+Shift+R después de cada publicación
   (versionar los imports o un `?v=` en `main.js`).
 - Borrar el esquema `backup_prelanzamiento` en Supabase cuando ya no haga falta.
