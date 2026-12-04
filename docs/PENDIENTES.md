@@ -4,6 +4,9 @@ En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
 ## 1. Dominio otramano.com.ar (en curso)
 Hecho: registro en NIC.ar, registros DNS en Cloudflare, delegación en NIC.ar a Cloudflare (4/12/2026).
+Hecho el 4/12/2026: delegación publicada, dominio en GitHub Pages con **HTTPS forzado** (http y github.io redirigen
+a `https://otramano.com.ar/`), Supabase con Site URL `https://otramano.com.ar/` y Redirect URLs del dominio nuevo y de
+github.io. Login con Google probado de punta a punta en https. Pasos 1, 2 y 3: **listos**.
 Falta, en este orden:
 1. Confirmar que NIC.ar publicó la delegación (`https://dns.google/resolve?name=otramano.com.ar&type=NS` debe
    devolver los nameservers de Cloudflare) y que Cloudflare marca el sitio como **Active**.
@@ -21,6 +24,8 @@ Falta, en este orden:
 7. Actualizar README, CLAUDE.md, textos y el mensaje de WhatsApp con la URL nueva; probar el login de punta a punta.
 
 ## 2. Mejoras opcionales
+- **Activar el reporte diario por WhatsApp:** CallMeBot para Lucho y Laly, correr SQL 013 y cargar el Vault
+  (pasos en `docs/REPORTE_DIARIO.md`).
 - **Cache-busting:** que las familias no tengan que hacer Cmd+Shift+R después de cada publicación
   (versionar los imports o un `?v=` en `main.js`).
 - Borrar el esquema `backup_prelanzamiento` en Supabase cuando ya no haga falta.

@@ -14,7 +14,7 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
   Prefiere explicaciones simples y visuales, y que le pregunte antes si algo es ambiguo.
 - **Primera escuela:** St John's, con 3 sedes (Pilar, Martínez, Puertos). Lucho es admin.
 - **Lanzada:** 4/12/2026 (datos de prueba limpiados, login de Google en producción).
-- **Online:** https://layerup-arg.github.io/otramano/ → pronto https://otramano.com.ar (ver PENDIENTES).
+- **Online:** https://otramano.com.ar (desde el 4/12/2026; la URL vieja https://layerup-arg.github.io/otramano/ redirige).
 - **Repo:** `layerup-arg/otramano` (público). Rama `main`; GitHub Pages publica desde `main` al hacer push.
 
 ## Stack y piezas externas
@@ -29,7 +29,7 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
 | Contacto legal | layerup.arg@gmail.com (está en `privacidad.html`) |
 
-Supabase: Site URL `https://layerup-arg.github.io/otramano/`, redirect `https://layerup-arg.github.io/otramano/**`.
+Supabase: Site URL `https://otramano.com.ar/`, redirects `https://otramano.com.ar/**` y `https://layerup-arg.github.io/otramano/**`.
 La publishable key está en `js/config.js` y es pública por diseño: la seguridad la da RLS.
 
 ## Reglas que NO se rompen
@@ -59,7 +59,7 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
 - Commits en español, describiendo el cambio para un humano. Push a `main` = publicado.
 
 ### Cambios de base (Supabase)
-- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `012_conversaciones.sql`).
+- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `013_reporte_diario.sql`).
 - Probar las reglas en un Postgres 16 local: `supabase/tests/run.sh` (simula `auth.uid()` con `set request.uid`).
 - Aplicarlo en el **SQL Editor** de Supabase (lo corre Lucho, o Claude desde el navegador si tiene acceso).
   Si el editor muestra "Potential issues", revisar: suele ofrecer "Run and enable RLS".
