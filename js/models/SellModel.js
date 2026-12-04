@@ -3,6 +3,9 @@ import { OfferRepository } from '../repositories/OfferRepository.js';
 
 const { AVAILABLE, RESERVED, SOLD } = OfferRepository.STATUS;
 
+/** busyBookId mientras se publica o se quita todo un grado. */
+export const BULK = 'all';
+
 /**
  * "Vendo": qué libros ofrece la mamá, grado por grado.
  *
@@ -138,6 +141,35 @@ export class SellModel extends Model {
     await this.#run(bookId, async () => {
       await this.offerRepo.removeAllForBook(this.state.userId, bookId);
       this.setState({ offers: this.state.offers.filter(o => o.book_id !== bookId), notice: 'Publicación quitada' });
+    });
+  }
+
+  /** "Vendo todos": publica todos los libros del grado que todavía no tengo publicados. */
+  async offerAllInGrade() {
+    const byBook = this.offerByBook;
+    const ids = this.state.books.map(b => b.id).filter(id => !byBook[id] || byBook[id].status === SOLD);
+    if (!ids.length) return;
+    await this.#run(BULK, async () => {
+      const created = await this.offerRepo.createMany(ids);
+      const gradeId = this.state.gradeId;
+      this.setState({
+        offers: [...created.map(o => ({ ...o, book: { grade_id: gradeId } })), ...this.state.offers],
+        notice: `Publicaste ${ids.length} ${ids.length === 1 ? 'libro' : 'libros'}`,
+      });
+    });
+  }
+
+  /** "Quitar todos": deja limpios todos los libros del grado (borra mis publicaciones de esos libros). */
+  async removeAllInGrade() {
+    const inGrade = new Set(this.state.books.map(b => b.id));
+    const ids = [...new Set(this.state.offers.map(o => o.book_id).filter(id => inGrade.has(id)))];
+    if (!ids.length) return;
+    await this.#run(BULK, async () => {
+      await this.offerRepo.removeAllForBooks(this.state.userId, ids);
+      this.setState({
+        offers: this.state.offers.filter(o => !inGrade.has(o.book_id)),
+        notice: `Quitaste ${ids.length} ${ids.length === 1 ? 'publicación' : 'publicaciones'}`,
+      });
     });
   }
 

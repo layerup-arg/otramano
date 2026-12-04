@@ -81,6 +81,18 @@ export class OfferRepository {
     return rows?.[0] ?? null;
   }
 
+  /** Publica varios libros de una vez. */
+  createMany(bookIds) {
+    if (!bookIds.length) return Promise.resolve([]);
+    return this.api.insert('offers', bookIds.map(id => ({ book_id: id })));
+  }
+
+  /** Borra todas mis publicaciones de estos libros (abiertas y vendidas). */
+  removeAllForBooks(userId, bookIds) {
+    if (!bookIds.length) return Promise.resolve();
+    return this.api.remove('offers', { seller_id: `eq.${userId}`, book_id: `in.(${bookIds.join(',')})` });
+  }
+
   async create(bookId) {
     const [row] = await this.api.insert('offers', { book_id: bookId });
     return row;

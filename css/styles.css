@@ -363,3 +363,5 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .admin-btn{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;border:1.5px solid var(--line);text-decoration:none;font-size:1.05rem}
 .admin-btn:hover{border-color:var(--ink)}
 .admin-btn[hidden]{display:none}
+.bulk-actions{display:inline-flex;align-items:center;gap:.6rem}
+@media(max-width:520px){.panel-head{flex-wrap:wrap;row-gap:.5rem}.panel-head-right{flex-wrap:wrap;gap:.5rem}}

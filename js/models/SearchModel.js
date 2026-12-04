@@ -118,6 +118,23 @@ export class SearchModel extends Model {
     }
   }
 
+  /** "Quitar todos": saca de mi lista todos los libros del grado elegido. */
+  async unwantAllInGrade() {
+    const ids = this.state.books.map(b => b.id).filter(id => this.state.selected.has(id));
+    if (!ids.length) return;
+    this.setState({ savingAll: true, error: null, notice: null });
+    try {
+      await this.wantRepo.removeMany(this.state.userId, ids);
+      const selected = new Set(this.state.selected);
+      ids.forEach(id => selected.delete(id));
+      this.setState({ selected, notice: `Quitaste ${ids.length} ${ids.length === 1 ? 'libro' : 'libros'} de tu lista` });
+    } catch (err) {
+      this.#fail(err);
+    } finally {
+      this.setState({ savingAll: false });
+    }
+  }
+
   /** "Quitar": lo saca de mi lista. */
   async unwant(bookId) {
     const id = Number(bookId);

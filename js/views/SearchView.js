@@ -7,7 +7,7 @@ import { priceNote } from './priceNote.js';
  * Pantalla "Busco".
  *
  * Acciones que emite:
- *   'grade' {id} · 'want' {id} · 'unwant' {id} · 'want-all'
+ *   'grade' {id} · 'want' {id} · 'unwant' {id} · 'want-all' · 'unwant-all'
  * Cada click se guarda solo (igual que Vendo).
  */
 export class SearchView extends View {
@@ -53,9 +53,13 @@ export class SearchView extends View {
           <h2>${esc(grade.name)}</h2>
           <span class="panel-head-right">
             <span class="muted">${mine ? `querés ${mine} de ${books.length}` : `${books.length} ${books.length === 1 ? 'libro' : 'libros'}`}</span>
-            ${!loading && books.length && mine < books.length
-              ? `<button class="btn btn-light sm" data-action="want-all" ${savingAll || busyBookId ? 'disabled' : ''}>${savingAll ? 'Guardando…' : 'Quiero todos'}</button>`
-              : ''}
+            ${!loading && books.length ? `
+              <span class="bulk-actions">
+                ${mine < books.length
+                  ? `<button class="btn btn-light sm" data-action="want-all" ${savingAll || busyBookId ? 'disabled' : ''}>Quiero todos</button>` : ''}
+                ${mine
+                  ? `<button class="link-btn inline small" data-action="unwant-all" ${savingAll || busyBookId ? 'disabled' : ''}>Quitar todos</button>` : ''}
+              </span>` : ''}
           </span>
         </div>
         ${loading ? '<p class="muted pad">Cargando…</p>'

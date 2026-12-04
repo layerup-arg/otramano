@@ -1,4 +1,5 @@
 import { View } from '../core/View.js';
+import { BULK } from '../models/SellModel.js';
 import { esc } from '../utils/html.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
@@ -16,6 +17,7 @@ const STATUS_OPTIONS = [
  *   'grade' {id}
  *   'offer' {id}                 publicar libro (id = book id)
  *   'status' {id, status}        cambiar estado (id = offer id)
+ *   'offer-all' · 'remove-all'   publicar / quitar todos los libros del grado
  *   'remove' {id}                quitar publicación (id = offer id)
  */
 export class SellView extends View {
@@ -55,15 +57,25 @@ export class SellView extends View {
     const grade = grades.find(g => g.id === gradeId);
     if (!grade) return '<p class="muted pad">Tu escuela todavía no cargó grados.</p>';
     const mine = books.filter(b => offerByBook[b.id] && offerByBook[b.id].status !== 'sold').length;
+    const anyOffer = books.some(b => offerByBook[b.id]);
     return `
       <section class="panel">
         <div class="panel-head">
           <h2>${esc(grade.name)}</h2>
-          <span class="muted">${mine ? `ofrecés ${mine} de ${books.length}` : `${books.length} ${books.length === 1 ? 'libro' : 'libros'}`}</span>
+          <span class="panel-head-right">
+            <span class="muted">${mine ? `ofrecés ${mine} de ${books.length}` : `${books.length} ${books.length === 1 ? 'libro' : 'libros'}`}</span>
+            ${!loading && books.length ? `
+              <span class="bulk-actions">
+                ${mine < books.length
+                  ? `<button class="btn btn-light sm" data-action="offer-all" ${busyBookId ? 'disabled' : ''}>Vendo todos</button>` : ''}
+                ${anyOffer
+                  ? `<button class="link-btn inline small" data-action="remove-all" ${busyBookId ? 'disabled' : ''}>Quitar todos</button>` : ''}
+              </span>` : ''}
+          </span>
         </div>
         ${loading ? '<p class="muted pad">Cargando…</p>'
           : !books.length ? '<p class="muted pad">La escuela todavía no cargó libros para este grado.</p>'
-          : `<ul class="book-list">${books.map(b => this.#row(b, offerByBook[b.id], wantCounts[b.id], busyBookId === b.id)).join('')}</ul>`}
+          : `<ul class="book-list">${books.map(b => this.#row(b, offerByBook[b.id], wantCounts[b.id], busyBookId === b.id || busyBookId === BULK)).join('')}</ul>`}
       </section>`;
   }
 
