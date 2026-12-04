@@ -77,6 +77,8 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
 
 ## Dónde está cada cosa
 
+- **Repo privado `layerup-arg/otramano-equipo`** → estrategia, marketing, métricas, agentes y skills (lo que no debe ser público).
+
 - `README.md` → arquitectura, pantallas, modelo de datos, RLS y funciones.
 - `docs/DECISIONES.md` → qué se decidió y por qué.
 - `docs/HISTORIA.md` → cronología de todo lo hecho.
