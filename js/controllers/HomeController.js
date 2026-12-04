@@ -15,8 +15,9 @@ export class HomeController extends Controller {
    * @param {import('../models/AppStatusModel.js').AppStatusModel} deps.status
    * @param {{tienen: import('../models/MatchesModel.js').MatchesModel, necesitan: import('../models/MatchesModel.js').MatchesModel}} deps.matches
    */
-  constructor({ session, status, matches }) {
+  constructor({ session, status, matches, conversations }) {
     super();
+    this.conversations = conversations;
     this.session = session;
     this.status = status;
     this.matches = matches;
@@ -38,6 +39,7 @@ export class HomeController extends Controller {
     this.listen(this.session, 'change', () => this.#render());
     this.listen(this.status, 'change', s => this.view.updateStatus(s));
     for (const m of Object.values(this.matches)) this.listen(m, 'change', () => this.#render());
+    this.listen(this.conversations, 'change', () => this.#render());
     this.#render();
   }
 
@@ -51,6 +53,9 @@ export class HomeController extends Controller {
       session,
       status: this.status.state,
       matches: session.status === STATUS.READY ? this.#matchesData() : null,
+      conversations: session.status === STATUS.READY && !this.conversations.state.loading
+        ? { open: this.conversations.open, closed: this.conversations.closed }
+        : null,
     });
   }
 
@@ -62,6 +67,7 @@ export class HomeController extends Controller {
     for (const m of Object.values(this.matches)) {
       m.load({ userId: user.id, schoolId: school.id, campusId: campus?.id ?? null, campuses: school.campuses });
     }
+    this.conversations.load({ userId: user.id, schoolId: school.id });
   }
 
   #matchesData() {

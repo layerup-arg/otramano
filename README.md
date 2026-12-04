@@ -145,9 +145,26 @@ En el inicio, debajo de Compro y Vendo, hay dos secciones con las **2 primeras p
 Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView.js` y `views/HomeView.js`
 (textos en `views/matchTexts.js`) → `controllers/MatchesController.js` y `controllers/HomeController.js`.
 
+## Conversaciones (inicio, #/conversacion/:id, #/conversaciones/finalizadas)
+
+- Se crean cuando cualquiera de los dos toca **Iniciar contacto** (`contact_seller` / `contact_buyer`).
+  Si ya hay una conversación abierta entre ese comprador y ese vendedor, los libros nuevos se **suman** a esa.
+- En el inicio: **💬 Conversaciones iniciadas** (arriba de "Quién tiene tus libros") y
+  **✅ Conversaciones finalizadas** (abajo de "Quién necesita tus libros", las 2 últimas + historial completo).
+- Detalle: cada uno marca **su** lado, libro por libro o todo junto, y puede desmarcar mientras esté abierta.
+  - Comprador "Lo compré" → el libro sale de su lista de Compro (`wants`).
+  - Vendedor "Lo vendí" → su publicación de ese libro pasa a vendida (`offers.status = 'sold'`).
+  - Se ve, como información, lo que marcó la otra persona y si ya cerró su lado.
+- **Cerrar conversación** cierra solo mi lado; los libros sin marcar quedan como *ignorados*. No se reabre
+  (salvo que alguien vuelva a contactar por libros nuevos: ahí se reabre para los dos).
+- Base: `conversations` + `conversation_books` (SQL `012`), solo lectura por RLS para las dos personas;
+  todo cambio pasa por `mark_conversation_book`, `mark_conversation_all`, `close_conversation`, `conversation_contact`.
+- Código: `ConversationRepository` → `ConversationsModel` → `ConversationView` / `conversationCard` →
+  `ConversationController` / `ConversationsListController`.
+
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`.
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`.
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
@@ -160,7 +177,8 @@ Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `00
 | `books` | Catálogo por grado: título, autor, editorial y precio estimado | admin |
 | `offers` | "Vendo": libro del catálogo que ofrece una mamá (`available`/`reserved`/`sold`) | la vendedora |
 | `wants` | "Busco": libros que necesita una mamá | la propia usuaria |
-| `contacts` | Registro de cada "Me interesa" | vía `contact_offer()` |
+| `contacts` | Registro de cada contacto por publicación | vía `contact_seller()` / `contact_buyer()` |
+| `conversations` / `conversation_books` | Conversaciones comprador-vendedor y el estado de cada libro de cada lado | vía funciones (SQL 012) |
 
 **Reglas (RLS):**
 - Grupo cerrado: todo se ve solo si sos miembro de esa escuela. Sin login no se ve nada.

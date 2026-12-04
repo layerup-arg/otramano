@@ -365,3 +365,25 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .admin-btn[hidden]{display:none}
 .bulk-actions{display:inline-flex;align-items:center;gap:.6rem}
 @media(max-width:520px){.panel-head{flex-wrap:wrap;row-gap:.5rem}.panel-head-right{flex-wrap:wrap;gap:.5rem}}
+
+/* ---------- Conversaciones ---------- */
+.conv-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:.7rem;margin-top:.6rem}
+.conv-card{display:flex;align-items:center;gap:.75rem;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:.85rem 1rem;text-decoration:none;color:inherit;transition:transform .12s,box-shadow .12s}
+.conv-card:hover{border-color:var(--ink);box-shadow:3px 3px 0 var(--mustard);transform:translateY(-1px)}
+.conv-card.closed{background:#FCFAF5}
+.conv-who{flex:1;min-width:0;display:grid;gap:.15rem}
+.conv-who small{color:var(--ink2);font-size:.84rem}
+.conv-who .conv-when{color:var(--muted);font-size:.76rem}
+.conv-n{flex:0 0 auto;display:grid;justify-items:center;font-size:1.4rem;font-weight:800;line-height:1;color:var(--ink)}
+.conv-n small{font-size:.68rem;font-weight:700;color:var(--muted)}
+.conv-badge{display:inline-block;font-size:.72rem;font-weight:800;border-radius:99px;padding:.08rem .5rem;margin-left:.25rem;vertical-align:.1em}
+.conv-badge.buyer{background:#E3F4EA;color:#1F6E4B}
+.conv-badge.seller{background:#FCE9E3;color:#B4442A}
+.page-lead .conv-badge{margin:0 .3rem 0 0}
+.conv-info{background:#EEF3FB;border:1.5px solid #CFDCF2;color:#2B4A7A;border-radius:12px;padding:.6rem .85rem;font-size:.88rem;margin:0 0 1rem}
+.conv-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin:0 0 1rem}
+.conv-status{font-weight:800;font-size:.88rem;border-radius:99px;padding:.25rem .7rem}
+.conv-status.done{background:#E3F4EA;color:#1F6E4B}
+.conv-status.ignored{background:var(--paper2);color:var(--muted)}
+.conv-close{display:grid;gap:.5rem;margin:1.2rem 0 1.5rem}
+.conv-close small{text-align:center;line-height:1.4}

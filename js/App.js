@@ -21,6 +21,10 @@ import { CatalogAdminModel } from './models/CatalogAdminModel.js';
 import { SellModel } from './models/SellModel.js';
 import { SearchModel } from './models/SearchModel.js';
 import { MatchesModel } from './models/MatchesModel.js';
+import { ConversationsModel } from './models/ConversationsModel.js';
+import { ConversationRepository } from './repositories/ConversationRepository.js';
+import { ConversationController } from './controllers/ConversationController.js';
+import { ConversationsListController } from './controllers/ConversationsListController.js';
 import { MembersAdminModel } from './models/MembersAdminModel.js';
 
 import { LayoutView } from './views/LayoutView.js';
@@ -60,6 +64,7 @@ export class App {
       offers: new OfferRepository(this.api),
       wants: new WantRepository(this.api),
       members: new MemberRepository(this.api),
+      conversations: new ConversationRepository(this.api),
     };
 
     // Modelos compartidos
@@ -94,6 +99,10 @@ export class App {
       offerRepo: this.repos.offers,
       schoolRepo: this.repos.schools,
     };
+    this.models.conversations = new ConversationsModel({
+      conversationRepo: this.repos.conversations,
+      catalogRepo: this.repos.catalog,
+    });
     this.models.matches = {
       [MatchesModel.MODE.HAVE]: new MatchesModel({ mode: MatchesModel.MODE.HAVE, ...matchDeps }),
       [MatchesModel.MODE.NEED]: new MatchesModel({ mode: MatchesModel.MODE.NEED, ...matchDeps }),
@@ -124,12 +133,14 @@ export class App {
   }
 
   #registerRoutes() {
-    const { session, status, catalogAdmin, membersAdmin, sell, search, matches } = this.models;
+    const { session, status, catalogAdmin, membersAdmin, sell, search, matches, conversations } = this.models;
     const { HAVE } = MatchesModel.MODE;
     // Coincidencias: 'tienen' o 'necesitan'; cualquier otra cosa (links viejos) → 'tienen'
     const matchesOf = mode => new MatchesController({ session, matches: matches[mode] ?? matches[HAVE] });
 
-    this.router.add('/', () => new HomeController({ session, status, matches }));
+    this.router.add('/', () => new HomeController({ session, status, matches, conversations }));
+    this.router.add('/conversacion/:id', ({ id }) => new ConversationController({ id, session, conversations }));
+    this.router.add('/conversaciones/finalizadas', () => new ConversationsListController({ session, conversations }));
     this.router.add('/unirme', () => new JoinController({ session }));
     this.router.add('/bienvenida', () => new WelcomeController({ session }));
     this.router.add('/admin', () => new AdminController({ session, catalog: catalogAdmin }));

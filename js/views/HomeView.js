@@ -5,6 +5,7 @@ import { esc } from '../utils/html.js';
 import { MATCH_TEXTS } from './matchTexts.js';
 import { initial } from './MatchesView.js';
 import { ALL } from '../models/MatchesModel.js';
+import { conversationCard } from './conversationCard.js';
 
 const STEPS = [
   { icon: '📖', css: 'i1', title: 'Publicá', text: 'Elegí de la lista del grado los libros que tu hijo ya usó.' },
@@ -29,9 +30,13 @@ const DB_LABELS = {
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
 export class HomeView extends View {
-  template({ session, status, matches = null }) {
-    const body = session.status === SessionModel.STATUS.READY
-      ? this.#dashboard(session) + (matches ? this.#matches(matches, session) : '')
+  template({ session, status, matches = null, conversations = null }) {
+    const ready = session.status === SessionModel.STATUS.READY;
+    const body = ready
+      ? this.#dashboard(session)
+        + (conversations ? this.#openConversations(conversations) : '')
+        + (matches ? this.#matches(matches, session) : '')
+        + (conversations ? this.#closedConversations(conversations) : '')
       : this.#landing(session);
 
     return `
@@ -99,6 +104,30 @@ export class HomeView extends View {
           <small>Publicá los que ya usaron</small>
         </button>
       </div>`;
+  }
+
+  // ---------- Conversaciones ----------
+  /** "Conversaciones iniciadas": todas las abiertas (si no hay, no se muestra la sección). */
+  #openConversations({ open }) {
+    if (!open.length) return '';
+    return `
+      <section class="home-matches">
+        <div class="hm-head"><h2 class="section-title">💬 Conversaciones iniciadas</h2></div>
+        <div class="conv-list">${open.map(conversationCard).join('')}</div>
+      </section>`;
+  }
+
+  /** "Conversaciones finalizadas": las 2 últimas + acceso al historial completo. */
+  #closedConversations({ closed }) {
+    if (!closed.length) return '';
+    return `
+      <section class="home-matches">
+        <div class="hm-head">
+          <h2 class="section-title">✅ Conversaciones finalizadas</h2>
+          <a class="hm-more" href="#/conversaciones/finalizadas">Ver todas${closed.length > 2 ? ` (${closed.length})` : ''} →</a>
+        </div>
+        <div class="conv-list">${closed.slice(0, 2).map(conversationCard).join('')}</div>
+      </section>`;
   }
 
   // ---------- Coincidencias ----------
