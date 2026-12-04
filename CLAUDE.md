@@ -14,7 +14,7 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
   Prefiere explicaciones simples y visuales, y que le pregunte antes si algo es ambiguo.
 - **Primera escuela:** St John's, con 3 sedes (Pilar, Martínez, Puertos). Lucho es admin.
 - **Lanzada:** 4/12/2026 (datos de prueba limpiados, login de Google en producción).
-- **Online:** https://layerup-arg.github.io/otramano/ → pronto https://otramano.com.ar (ver PENDIENTES).
+- **Online:** https://otramano.com.ar (desde el 4/12/2026; la URL vieja https://layerup-arg.github.io/otramano/ redirige).
 - **Repo:** `layerup-arg/otramano` (público). Rama `main`; GitHub Pages publica desde `main` al hacer push.
 
 ## Stack y piezas externas
