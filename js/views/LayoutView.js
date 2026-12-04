@@ -26,6 +26,7 @@ export class LayoutView extends View {
       <footer>
         ${esc(appName)} · hecho con 💛 por
         <a href="https://layerup-arg.github.io/" target="_blank" rel="noopener">LayerUp</a>
+        · <a href="privacidad.html">Privacidad</a>
       </footer>`;
   }
 
