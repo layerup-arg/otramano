@@ -268,3 +268,58 @@ a.btn{text-decoration:none}
 @media(max-width:480px){.btn-wa{width:100%;justify-content:center}}
 .book-flag{display:inline-block;margin-right:.4rem;font-size:1.05em;line-height:1;vertical-align:-.05em}
 .price-note{display:flex;gap:.5rem;align-items:flex-start;background:#FFF6E0;border:1.5px solid #F2D58A;color:#6B4E00;border-radius:12px;padding:.6rem .85rem;font-size:.88rem;line-height:1.4;margin:0 0 1rem}
+
+/* ---------- Ventanas modales propias ---------- */
+body.modal-open{overflow:hidden}
+.modal-root{position:fixed;inset:0;z-index:100;display:none}
+.modal-root.open{display:grid;place-items:center;padding:1rem}
+.modal-backdrop{position:absolute;inset:0;background:rgba(31,42,68,.45);backdrop-filter:blur(2px);animation:fade .15s ease}
+.modal-box{position:relative;width:100%;max-width:460px;max-height:calc(100vh - 2rem);overflow:auto;background:var(--paper,#FBF7EF);border:2px solid var(--ink);border-radius:var(--radius);box-shadow:5px 5px 0 var(--mustard);animation:pop .18s ease}
+.modal-box.sm{max-width:400px}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1rem 1.2rem .4rem}
+.modal-head h2{font-family:'Fraunces',Georgia,serif;font-size:1.3rem;line-height:1.2}
+.modal-x{flex:0 0 auto;width:2.2rem;height:2.2rem;border-radius:50%;border:1.5px solid var(--line);background:#fff;cursor:pointer;font-size:.95rem;color:var(--ink2)}
+.modal-x:hover{background:var(--paper2)}
+.modal-body{padding:.4rem 1.2rem 1.2rem;display:grid;gap:.9rem}
+.modal-text{color:var(--ink2);line-height:1.5}
+.modal-actions{display:flex;justify-content:flex-end;gap:.6rem;flex-wrap:wrap;margin-top:.2rem}
+.modal-error{margin:0}
+.btn-danger{background:#C2412A;color:#fff;box-shadow:0 4px 0 #8E2E1C}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
+@media(max-width:520px){
+  .modal-root.open{place-items:end center;padding:0}
+  .modal-box{max-width:none;border-radius:var(--radius) var(--radius) 0 0;border-bottom:0;box-shadow:0 -4px 0 var(--mustard);max-height:90vh}
+  .modal-actions .btn{flex:1;justify-content:center}
+}
+
+/* Opciones elegibles (sede, escuela) */
+.choice-list{display:grid;gap:.5rem}
+.choice{display:flex;align-items:center;gap:.7rem;padding:.8rem 1rem;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-weight:700}
+.choice:hover{border-color:rgba(31,42,68,.3)}
+.choice input{accent-color:var(--tomato);width:1.1rem;height:1.1rem}
+.choice:has(input:checked){border-color:var(--ink);background:#FFFBF2;box-shadow:2px 2px 0 var(--mustard)}
+.choice small{display:block;font-weight:500;color:var(--muted);font-size:.8rem}
+
+/* Menú de la escuela */
+.school-chip{cursor:pointer;font:inherit;border:1.5px solid var(--line)}
+button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
+.school-chip .chip-campus{color:var(--muted);font-weight:600}
+.menu-summary{display:grid;gap:.35rem;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:.85rem 1rem;font-size:.92rem}
+.menu-summary div{display:flex;justify-content:space-between;gap:1rem}
+.menu-summary span{color:var(--muted)}
+.menu-list{display:grid;gap:.5rem}
+.menu-item{display:flex;align-items:center;gap:.8rem;width:100%;text-align:left;padding:.85rem 1rem;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font:inherit;color:inherit}
+.menu-item:hover{border-color:var(--ink);background:#FFFBF2}
+.menu-item .mi-ico{font-size:1.25rem}
+.menu-item strong{display:block}
+.menu-item small{color:var(--muted);font-size:.82rem}
+.menu-item .mi-go{margin-left:auto;color:var(--muted)}
+.menu-item.subtle{background:transparent;border-style:dashed}
+.fieldset{border:0;display:grid;gap:.5rem;margin:0;padding:0;min-width:0}
+.fieldset legend{margin-bottom:.4rem}
+.welcome .form{gap:1.1rem}
+.small{font-size:.82rem}
+.center{text-align:center}
+.match-campus{font-size:.78rem;font-weight:700;color:var(--ink2);background:var(--paper2);border-radius:99px;padding:.05rem .5rem;margin-left:.3rem;white-space:nowrap}
+@media(max-width:520px){.school-chip .chip-campus{display:none}}

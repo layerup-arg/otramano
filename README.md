@@ -58,7 +58,23 @@ Usuario ─click─▶ View ─onAction─▶ Controller ─llama─▶ Model �
 
 - Solo **Google** (Supabase Auth → proveedor Google, credenciales en Google Cloud proyecto `pasalibro`).
 - `AuthClient.init()` corre antes del router: Google vuelve con `#access_token=...` en la URL.
-- `SessionModel` decide el estado: `anonymous` → portada · `needs_school` → `#/unirme` (código) · `ready` → panel.
+- `SessionModel` decide el estado: `anonymous` → portada · `needs_school` → `#/unirme` (código) ·
+  `needs_profile` → `#/bienvenida` (sede + WhatsApp, una sola vez) · `ready` → panel.
+
+## Escuela, sede y datos de contacto
+
+- Cada escuela tiene **sedes** (`campuses`; St John's: Pilar, Martínez, Puertos). Cada miembro elige su sede
+  (`school_members.campus_id`, vía `set_my_campus()`).
+- La primera vez que se entra a una escuela, `#/bienvenida` pide sede y WhatsApp. Después no se vuelven a pedir.
+- Tocando el nombre de la escuela (arriba a la derecha) se abre el menú (`controllers/SchoolMenuController.js`):
+  **Cambiar escuela** (entre las mías, o sumarse a otra con código en `#/unirme`), **Cambiar sede** y **Datos de contacto**.
+- La escuela activa se recuerda en `localStorage` (`pasalibro.school`).
+- En "Quién tiene tus libros" se ve la sede de cada vendedor, y el mensaje de WhatsApp incluye la sede del comprador.
+
+## Ventanas propias (sin popups del navegador)
+
+`views/Modal.js` exporta `modal`: `modal.confirm({...})` devuelve una promesa con true/false y `modal.open({...})`
+muestra cualquier contenido. No usar `confirm()`, `alert()` ni `prompt()`.
 - Mientras la app de Google esté en modo **Prueba**, solo entran los mails cargados como *usuarios de prueba*
   (Google Cloud → Google Auth Platform → Público). Para abrirla a todos hay que publicar la app
   (requiere página de política de privacidad).
@@ -88,7 +104,7 @@ Archivos: `repositories/MemberRepository.js` → `models/MembersAdminModel.js` �
 ## Vendo (#/vendo)
 
 La mamá elige grado y toca **"Lo vendo"** en los libros del catálogo que quiere pasar.
-- Antes de publicar carga su WhatsApp una vez (`profile_contact`, privado). Se normaliza a `549…` (`utils/phone.js`).
+- El WhatsApp ya se cargó en la bienvenida (`profile_contact`, privado; se normaliza a `549…` con `utils/phone.js`), así que Vendo no lo pide.
 - Cada publicación tiene estado: **Disponible / Reservado / Vendido**, y se puede quitar.
 - Si un libro ya se vendió, puede publicar otro ejemplar ("Vendo otro").
 - Cada libro muestra cuántos usuarios lo quieren ("2 usuarios lo quieren"). Barra flotante con la cantidad publicada.
@@ -123,14 +139,15 @@ Las coincidencias existen solo del lado del comprador: es quien inicia el contac
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`.
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`.
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
 | `schools` | Escuela + código de invitación | admin (SQL) |
 | `profiles` | Nombre de cada usuaria (se crea solo al entrar con Google) | la propia usuaria |
 | `profile_contact` | WhatsApp — **privado**, solo lo ve la dueña | la propia usuaria |
-| `school_members` | Quién pertenece a cada escuela y con qué rol (`admin`/`member`) | vía `join_school()` |
+| `campuses` | Sedes de cada escuela | admin |
+| `school_members` | Quién pertenece a cada escuela, con qué rol (`admin`/`member`) y su sede (`campus_id`) | vía `join_school()` y `set_my_campus()` |
 | `grades` | Grados de cada escuela | admin |
 | `books` | Catálogo por grado: título, autor, editorial y precio estimado | admin |
 | `offers` | "Vendo": libro del catálogo que ofrece una mamá (`available`/`reserved`/`sold`) | la vendedora |

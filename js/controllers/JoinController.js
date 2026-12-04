@@ -3,14 +3,15 @@ import { JoinView } from '../views/JoinView.js';
 import { SessionModel } from '../models/SessionModel.js';
 
 /**
- * Ingreso del código de invitación.
- * Solo tiene sentido con sesión iniciada y sin escuela; si no, vuelve al inicio.
+ * Ingreso del código de invitación: para entrar a la primera escuela
+ * o para sumarse a otra (desde el menú de la escuela → "Cambiar escuela").
  */
 export class JoinController extends Controller {
   /** @param {{ session: SessionModel }} deps */
   constructor({ session }) {
     super();
     this.session = session;
+    this.busy = false;
   }
 
   async mount(container) {
@@ -25,25 +26,25 @@ export class JoinController extends Controller {
   }
 
   #show() {
-    if (this.#guard()) this.view.render({ fullName: this.session.state.fullName });
+    if (this.busy) return;
+    const { status, fullName } = this.session.state;
+    if (status === SessionModel.STATUS.LOADING) return;
+    if (status === SessionModel.STATUS.ANONYMOUS) { location.hash = '#/'; return; }
+    this.view.render({ fullName, otherSchool: this.#otherSchool() });
   }
 
-  /** Devuelve true si corresponde mostrar esta pantalla. */
-  #guard() {
-    const { status } = this.session.state;
-    if (status === SessionModel.STATUS.LOADING) return false;
-    if (status !== SessionModel.STATUS.NEEDS_SCHOOL) {
-      location.hash = '#/';
-      return false;
-    }
-    return true;
+  #otherSchool() {
+    return this.session.state.schools.length > 0;
   }
 
   async #join(code) {
     const { fullName } = this.session.state;
-    this.view.render({ fullName, code, busy: true });
+    const otherSchool = this.#otherSchool();
+    this.busy = true;
+    this.view.render({ fullName, code, busy: true, otherSchool });
     const result = await this.session.joinSchool(code);
-    if (!result.ok) this.view.render({ fullName, code, error: result.error });
-    // si salió bien, SessionModel cambia a READY y #guard() nos lleva al inicio
+    this.busy = false;
+    if (!result.ok) { this.view.render({ fullName, code, error: result.error, otherSchool }); return; }
+    location.hash = '#/';   // el inicio pide sede y WhatsApp si faltan
   }
 }

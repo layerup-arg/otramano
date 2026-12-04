@@ -1,4 +1,5 @@
 import { Controller } from '../core/Controller.js';
+import { modal } from '../views/Modal.js';
 import { AdminView } from '../views/AdminView.js';
 import { SessionModel } from '../models/SessionModel.js';
 
@@ -63,8 +64,13 @@ export class AdminController extends Controller {
     v().onAction('cancel-edit', () => c.cancelEdit());
     v().onAction('save-book', ({ id, title, author, publisher, price, language }) => c.saveBook(id, { title, author, publisher, price, language }));
     v().onAction('toggle', ({ id }) => c.toggleActive(id));
-    v().onAction('delete', ({ id, title }) => {
-      const ok = confirm(`¿Borrar "${title}"?\n\nTambién se borran las publicaciones de las familias para este libro. Si solo querés que no aparezca, usá "Ocultar".`);
+    v().onAction('delete', async ({ id, title }) => {
+      const ok = await modal.confirm({
+        title: `¿Borrar "${title}"?`,
+        message: 'También se borran las publicaciones de las familias para este libro. Si solo querés que no aparezca, usá "Ocultar".',
+        confirmLabel: 'Borrar',
+        danger: true,
+      });
       if (ok) c.deleteBook(id);
     });
   }

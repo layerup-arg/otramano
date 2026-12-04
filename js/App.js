@@ -14,6 +14,9 @@ import { MemberRepository } from './repositories/MemberRepository.js';
 
 import { AppStatusModel } from './models/AppStatusModel.js';
 import { SessionModel } from './models/SessionModel.js';
+import { WelcomeController } from './controllers/WelcomeController.js';
+import { SchoolMenuController } from './controllers/SchoolMenuController.js';
+import { modal } from './views/Modal.js';
 import { CatalogAdminModel } from './models/CatalogAdminModel.js';
 import { SellModel } from './models/SellModel.js';
 import { SearchModel } from './models/SearchModel.js';
@@ -77,7 +80,6 @@ export class App {
         catalogRepo: this.repos.catalog,
         offerRepo: this.repos.offers,
         wantRepo: this.repos.wants,
-        profileRepo: this.repos.profiles,
       }),
       search: new SearchModel({
         catalogRepo: this.repos.catalog,
@@ -88,6 +90,7 @@ export class App {
         catalogRepo: this.repos.catalog,
         wantRepo: this.repos.wants,
         offerRepo: this.repos.offers,
+        schoolRepo: this.repos.schools,
       }),
     };
   }
@@ -97,6 +100,8 @@ export class App {
     this.layout = new LayoutView(this.root);
     this.layout.render({ appName: CONFIG.appName });
     this.layout.onAction('logout', () => this.#confirmLogout());
+    this.schoolMenu = new SchoolMenuController({ session: this.models.session });
+    this.layout.onAction('school-menu', () => this.schoolMenu.open());
     this.models.session.on('change', s => this.#syncLayout(s));
     this.models.status.on('change', () => this.#syncLayout(this.models.session.state));
 
@@ -117,6 +122,7 @@ export class App {
     const { session, status, catalogAdmin, membersAdmin, sell, search, buyMatches } = this.models;
     this.router.add('/', () => new HomeController({ session, status }));
     this.router.add('/unirme', () => new JoinController({ session }));
+    this.router.add('/bienvenida', () => new WelcomeController({ session }));
     this.router.add('/admin', () => new AdminController({ session, catalog: catalogAdmin }));
     this.router.add('/admin/miembros', () => new AdminMembersController({ session, members: membersAdmin }));
     this.router.add('/vendo', () => new SellController({ session, sell }));
@@ -129,11 +135,16 @@ export class App {
   #syncLayout(session) {
     const loggedIn = session.status !== SessionModel.STATUS.ANONYMOUS && session.status !== SessionModel.STATUS.LOADING;
     this.layout.setUser(loggedIn ? { fullName: session.fullName } : null);
-    this.layout.setSchoolName(session.school?.name ?? this.models.status.state.schoolName);
+    this.layout.setSchool({
+      name: session.school?.name ?? this.models.status.state.schoolName,
+      campus: session.campus?.name,
+      clickable: session.status === SessionModel.STATUS.READY,
+    });
   }
 
   async #confirmLogout() {
-    if (!confirm('¿Cerrar sesión?')) return;
+    const ok = await modal.confirm({ title: '¿Cerrar sesión?', confirmLabel: 'Cerrar sesión' });
+    if (!ok) return;
     await this.models.session.logout();
     location.hash = '#/';
   }

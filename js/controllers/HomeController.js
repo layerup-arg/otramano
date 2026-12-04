@@ -4,7 +4,8 @@ import { SessionModel } from '../models/SessionModel.js';
 
 /**
  * Pantalla de inicio: portada (sin sesión) o panel (con sesión y escuela).
- * Si la usuaria está logueada pero sin escuela, la manda a #/unirme.
+ * Si la usuaria está logueada pero sin escuela, la manda a #/unirme;
+ * si le falta la sede o el WhatsApp, a #/bienvenida.
  */
 export class HomeController extends Controller {
   /**
@@ -36,6 +37,10 @@ export class HomeController extends Controller {
     const session = this.session.state;
     if (session.status === SessionModel.STATUS.NEEDS_SCHOOL) {
       location.hash = '#/unirme';
+      return;
+    }
+    if (session.status === SessionModel.STATUS.NEEDS_PROFILE) {
+      location.hash = '#/bienvenida';
       return;
     }
     this.view.render({ session, status: this.status.state });

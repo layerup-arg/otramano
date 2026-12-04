@@ -65,7 +65,7 @@ export class BuyMatchesView extends View {
           <span class="match-rank">${index + 1}</span>
           <span class="member-avatar">${esc(initial(s.name))}</span>
           <span class="match-who">
-            <strong>${esc(s.name)}</strong>
+            <strong>${esc(s.name)}${s.campus ? ` <span class="match-campus">📍 ${esc(s.campus)}</span>` : ''}</strong>
             <small>Tiene ${n} de tus ${total} ${total === 1 ? 'libro' : 'libros'}${s.matchTotal ? ` · ${formatPrice(s.matchTotal)} de referencia` : ''}</small>
             <span class="match-meter" aria-hidden="true"><span style="width:${pct}%"></span></span>
           </span>

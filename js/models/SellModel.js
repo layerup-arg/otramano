@@ -1,13 +1,12 @@
 import { Model } from '../core/Model.js';
 import { OfferRepository } from '../repositories/OfferRepository.js';
-import { normalizeArPhone } from '../utils/phone.js';
 
 const { AVAILABLE, RESERVED, SOLD } = OfferRepository.STATUS;
 
 /**
  * "Vendo": qué libros ofrece la mamá, grado por grado.
  *
- * Regla: para publicar tiene que tener su WhatsApp cargado (es por donde la contactan).
+ * El WhatsApp ya se pidió en la bienvenida (#/bienvenida), así que acá no se pide.
  */
 export class SellModel extends Model {
   /**
@@ -15,9 +14,8 @@ export class SellModel extends Model {
    * @param {import('../repositories/CatalogRepository.js').CatalogRepository} deps.catalogRepo
    * @param {OfferRepository} deps.offerRepo
    * @param {import('../repositories/WantRepository.js').WantRepository} deps.wantRepo
-   * @param {import('../repositories/ProfileRepository.js').ProfileRepository} deps.profileRepo
    */
-  constructor({ catalogRepo, offerRepo, wantRepo, profileRepo }) {
+  constructor({ catalogRepo, offerRepo, wantRepo }) {
     super({
       userId: null,
       schoolId: null,
@@ -26,8 +24,6 @@ export class SellModel extends Model {
       books: [],           // libros visibles del grado elegido
       offers: [],          // todas mis publicaciones
       wantCounts: {},      // { bookId: cuántas lo buscan }
-      whatsapp: null,
-      editingPhone: false,
       busyBookId: null,
       loading: true,
       notice: null,
@@ -36,11 +32,6 @@ export class SellModel extends Model {
     this.catalogRepo = catalogRepo;
     this.offerRepo = offerRepo;
     this.wantRepo = wantRepo;
-    this.profileRepo = profileRepo;
-  }
-
-  get canPublish() {
-    return Boolean(this.state.whatsapp);
   }
 
   /**
@@ -65,10 +56,9 @@ export class SellModel extends Model {
   async load({ userId, schoolId }) {
     this.setState({ userId, schoolId, loading: true, error: null, notice: null });
     try {
-      const [grades, offers, whatsapp] = await Promise.all([
+      const [grades, offers] = await Promise.all([
         this.catalogRepo.getGrades(schoolId),
         this.offerRepo.getMine(userId),
-        this.profileRepo.getMyWhatsapp(userId),
       ]);
       const counts = await this.catalogRepo.countActiveByGrade(grades.map(g => g.id));
       const gradeIds = new Set(grades.map(g => g.id));
@@ -79,8 +69,6 @@ export class SellModel extends Model {
       this.setState({
         grades: grades.map(g => ({ ...g, bookCount: counts[g.id] ?? 0 })),
         offers: schoolOffers,
-        whatsapp,
-        editingPhone: !whatsapp,
         gradeId: (keep ?? firstWithBooks ?? grades[0])?.id ?? null,
       });
       this.#refreshMyCounts();
@@ -107,34 +95,9 @@ export class SellModel extends Model {
     }
   }
 
-  // ---------- WhatsApp ----------
-  editPhone() {
-    this.setState({ editingPhone: true, notice: null, error: null });
-  }
-
-  cancelPhone() {
-    if (this.state.whatsapp) this.setState({ editingPhone: false, error: null });
-  }
-
-  async savePhone(input) {
-    const whatsapp = normalizeArPhone(input);
-    if (!whatsapp) {
-      return this.#error('Ese número no parece un celular. Escribilo con código de área, por ejemplo 11 2345 6789.');
-    }
-    try {
-      await this.profileRepo.saveMyWhatsapp(this.state.userId, whatsapp);
-      this.setState({ whatsapp, editingPhone: false, notice: 'WhatsApp guardado', error: null });
-      return true;
-    } catch (err) {
-      this.#fail(err);
-      return false;
-    }
-  }
-
   // ---------- Publicaciones ----------
   /** "Lo vendo": publica el libro (o lo vuelve a publicar si el anterior ya se vendió). */
   async offer(bookId) {
-    if (!this.canPublish) return this.#error('Primero cargá tu WhatsApp, así te pueden contactar.');
     const id = Number(bookId);
     const current = this.offerByBook[id];
     if (current && current.status !== SOLD) return;

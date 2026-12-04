@@ -13,8 +13,9 @@ export class BuyMatchesModel extends Model {
    * @param {import('../repositories/CatalogRepository.js').CatalogRepository} deps.catalogRepo
    * @param {import('../repositories/WantRepository.js').WantRepository} deps.wantRepo
    * @param {import('../repositories/OfferRepository.js').OfferRepository} deps.offerRepo
+   * @param {import('../repositories/SchoolRepository.js').SchoolRepository} deps.schoolRepo
    */
-  constructor({ catalogRepo, wantRepo, offerRepo }) {
+  constructor({ catalogRepo, wantRepo, offerRepo, schoolRepo }) {
     super({
       loading: true,
       error: null,
@@ -27,6 +28,7 @@ export class BuyMatchesModel extends Model {
     this.catalogRepo = catalogRepo;
     this.wantRepo = wantRepo;
     this.offerRepo = offerRepo;
+    this.schoolRepo = schoolRepo;
   }
 
   async load({ userId, schoolId }) {
@@ -42,12 +44,16 @@ export class BuyMatchesModel extends Model {
 
       const myBooks = wants.map(w => w.book).filter(inSchool).sort(byGradeThenTitle);
       const sellerIds = await this.offerRepo.getSellersOf(myBooks.map(b => b.id), userId);
-      const offers = await this.offerRepo.getAvailableBySellers(sellerIds);
+      const [offers, campusOf] = await Promise.all([
+        this.offerRepo.getAvailableBySellers(sellerIds),
+        this.schoolRepo.getCampusByMember(schoolId),
+      ]);
 
       this.setState({
         gradeNames: Object.fromEntries(grades.map(g => [g.id, g.name])),
         myBooks,
-        sellers: this.#buildSellers(offers.filter(o => inSchool(o.book)), myBooks, byGradeThenTitle),
+        sellers: this.#buildSellers(offers.filter(o => inSchool(o.book)), myBooks, byGradeThenTitle)
+          .map(s => ({ ...s, campus: campusOf[s.id] ?? null })),
         loading: false,
       });
     } catch (err) {
@@ -66,14 +72,14 @@ export class BuyMatchesModel extends Model {
    * con un saludo y la lista de libros de mi lista que tiene ese vendedor.
    * @returns {Promise<string|null>} link a wa.me, o null si falló (queda el error en el estado)
    */
-  async contact(sellerId, { buyerName, schoolName }) {
+  async contact(sellerId, { buyerName, schoolName, campusName }) {
     const seller = this.state.sellers.find(s => s.id === sellerId);
     if (!seller) return null;
     this.setState({ contactingId: sellerId, error: null });
     try {
       const res = await this.offerRepo.contactSeller(seller.matches.map(b => b.offerId));
       if (!res?.whatsapp) throw new Error(`${seller.name} no tiene un WhatsApp cargado.`);
-      const text = this.#message({ seller: res.seller_name || seller.name, books: seller.matches, buyerName, schoolName });
+      const text = this.#message({ seller: res.seller_name || seller.name, books: seller.matches, buyerName, schoolName, campusName });
       return whatsappLink(res.whatsapp, text);
     } catch (err) {
       console.error('[BuyMatchesModel]', err);
@@ -84,11 +90,11 @@ export class BuyMatchesModel extends Model {
     }
   }
 
-  #message({ seller, books, buyerName, schoolName }) {
+  #message({ seller, books, buyerName, schoolName, campusName }) {
     const first = s => (s || '').trim().split(/\s+/)[0];
     const { gradeNames } = this.state;
     return [
-      `¡Hola ${first(seller)}! Soy ${first(buyerName)}${schoolName ? `, de ${schoolName}` : ''}. 👋`,
+      `¡Hola ${first(seller)}! Soy ${first(buyerName)}${schoolName ? `, de ${schoolName}${campusName ? ` (sede ${campusName})` : ''}` : ''}. 👋`,
       `Vi en PasaLibro que tenés estos libros que estoy buscando:`,
       '',
       ...books.map(b => `• ${b.title}${gradeNames[b.grade_id] ? ` (${gradeNames[b.grade_id]})` : ''}`),

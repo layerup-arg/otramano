@@ -44,8 +44,8 @@ export class MatchesController extends Controller {
    */
   async #contact(sellerId) {
     const tab = window.open('', '_blank');
-    const { fullName, school } = this.session.state;
-    const link = await this.buyMatches.contact(sellerId, { buyerName: fullName, schoolName: school?.name });
+    const { fullName, school, campus } = this.session.state;
+    const link = await this.buyMatches.contact(sellerId, { buyerName: fullName, schoolName: school?.name, campusName: campus?.name });
     if (!link) { tab?.close(); return; }
     if (tab) tab.location.href = link;
     else location.href = link;

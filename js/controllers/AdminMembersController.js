@@ -1,4 +1,5 @@
 import { Controller } from '../core/Controller.js';
+import { modal } from '../views/Modal.js';
 import { MembersView } from '../views/MembersView.js';
 import { SessionModel } from '../models/SessionModel.js';
 import { MembersAdminModel } from '../models/MembersAdminModel.js';
@@ -58,17 +59,21 @@ export class AdminMembersController extends Controller {
 
     this.view.onAction('school', ({ value }) => this.members.load(value));
 
-    this.view.onAction('make-admin', ({ id, name }) => {
-      const ok = confirm(`¿Hacer admin a ${name}?\n\nVa a poder cargar y editar grados y libros, y nombrar otros admins.`);
+    this.view.onAction('make-admin', async ({ id, name }) => {
+      const ok = await modal.confirm({
+        title: `¿Hacer admin a ${name}?`,
+        message: 'Va a poder cargar y editar grados y libros, y nombrar otros admins.',
+        confirmLabel: 'Hacer admin',
+      });
       if (ok) this.members.setRole(id, ADMIN);
     });
 
     this.view.onAction('remove-admin', async ({ id, name, me }) => {
       const isMe = me === 'true';
-      const msg = isMe
-        ? '¿Quitarte el rol de admin?\n\nVas a dejar de ver la sección Administrar.'
-        : `¿Quitarle el rol de admin a ${name}?`;
-      if (!confirm(msg)) return;
+      const ok0 = await modal.confirm(isMe
+        ? { title: '¿Quitarte el rol de admin?', message: 'Vas a dejar de ver la sección Administrar.', confirmLabel: 'Quitarme', danger: true }
+        : { title: `¿Quitarle el rol de admin a ${name}?`, confirmLabel: 'Quitar admin', danger: true });
+      if (!ok0) return;
       const ok = await this.members.setRole(id, MEMBER);
       // Si me lo saqué a mí: refrescar la sesión (desaparece Administrar) y volver al inicio.
       if (ok && isMe) {

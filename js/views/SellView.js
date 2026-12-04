@@ -1,6 +1,5 @@
 import { View } from '../core/View.js';
 import { esc } from '../utils/html.js';
-import { formatArPhone } from '../utils/phone.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
 
@@ -14,7 +13,6 @@ const STATUS_OPTIONS = [
  * Pantalla "Vendo".
  *
  * Acciones que emite:
- *   'save-phone' {phone} · 'edit-phone' · 'cancel-phone'
  *   'grade' {id}
  *   'offer' {id}                 publicar libro (id = book id)
  *   'status' {id, status}        cambiar estado (id = offer id)
@@ -32,8 +30,6 @@ export class SellView extends View {
       </div>
       ${priceNote()}
 
-      ${this.#phoneCard(s)}
-
       ${s.error ? `<div class="alert" role="alert">${esc(s.error)}</div>` : ''}
       ${s.notice ? `<div class="notice" role="status">✓ ${esc(s.notice)}</div>` : ''}
 
@@ -42,34 +38,7 @@ export class SellView extends View {
       ${this.#bar(s)}`;
   }
 
-  afterRender({ editingPhone }) {
-    if (editingPhone) this.root.querySelector('input[name="phone"]')?.focus({ preventScroll: true });
-  }
-
   // ------------------------------------------------------------------
-  #phoneCard({ whatsapp, editingPhone }) {
-    if (!editingPhone && whatsapp) {
-      return `
-        <div class="phone-line">
-          <span>📱 Te contactan al <strong>${esc(formatArPhone(whatsapp))}</strong></span>
-          <button class="link-btn inline" data-action="edit-phone">Cambiar</button>
-        </div>`;
-    }
-    return `
-      <section class="panel phone-card">
-        <form class="form pad" data-action="save-phone">
-          <label class="label" for="phone">Tu WhatsApp</label>
-          <input class="input" id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel"
-                 placeholder="Ej: 11 2345 6789" value="${esc(whatsapp ? formatArPhone(whatsapp) : '')}" required>
-          <p class="hint">🔒 No se muestra en la lista. Solo lo ve un usuario cuando toca "Me interesa" en un libro tuyo.</p>
-          <div class="edit-actions">
-            <button class="btn btn-primary sm" type="submit">Guardar</button>
-            ${whatsapp ? '<button class="btn btn-light sm" type="button" data-action="cancel-phone">Cancelar</button>' : ''}
-          </div>
-        </form>
-      </section>`;
-  }
-
   #tabs(grades, gradeId) {
     if (!grades.length) return '';
     return `
@@ -82,7 +51,7 @@ export class SellView extends View {
       </nav>`;
   }
 
-  #bookPanel({ grades, gradeId, books, loading, offerByBook, wantCounts, busyBookId, canPublish }) {
+  #bookPanel({ grades, gradeId, books, loading, offerByBook, wantCounts, busyBookId }) {
     const grade = grades.find(g => g.id === gradeId);
     if (!grade) return '<p class="muted pad">Tu escuela todavía no cargó grados.</p>';
     const mine = books.filter(b => offerByBook[b.id] && offerByBook[b.id].status !== 'sold').length;
@@ -94,11 +63,11 @@ export class SellView extends View {
         </div>
         ${loading ? '<p class="muted pad">Cargando…</p>'
           : !books.length ? '<p class="muted pad">La escuela todavía no cargó libros para este grado.</p>'
-          : `<ul class="book-list">${books.map(b => this.#row(b, offerByBook[b.id], wantCounts[b.id], busyBookId === b.id, canPublish)).join('')}</ul>`}
+          : `<ul class="book-list">${books.map(b => this.#row(b, offerByBook[b.id], wantCounts[b.id], busyBookId === b.id)).join('')}</ul>`}
       </section>`;
   }
 
-  #row(book, offer, wanted = 0, busy, canPublish) {
+  #row(book, offer, wanted = 0, busy) {
     const open = offer && offer.status !== 'sold';
     return `
       <li class="book-row sell-row ${open ? 'is-mine' : ''}">
@@ -113,7 +82,7 @@ export class SellView extends View {
         <div class="sell-actions">
           ${open ? this.#statusControl(offer, book, busy) : `
             <button class="btn btn-primary sm" data-action="offer" data-id="${book.id}"
-                    ${busy || !canPublish ? 'disabled' : ''} title="${canPublish ? '' : 'Primero cargá tu WhatsApp'}">
+                    ${busy ? 'disabled' : ''}>
               ${busy ? '…' : offer ? 'Vendo otro' : 'Lo vendo'}
             </button>`}
         </div>

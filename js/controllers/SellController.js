@@ -44,16 +44,12 @@ export class SellController extends Controller {
     this.view.render({
       ...this.sell.state,
       offerByBook: this.sell.offerByBook,
-      canPublish: this.sell.canPublish,
       openCount: this.sell.openCount,
     });
   }
 
   #bindActions() {
     const m = this.sell;
-    this.view.onAction('save-phone', ({ phone }) => m.savePhone(phone));
-    this.view.onAction('edit-phone', () => m.editPhone());
-    this.view.onAction('cancel-phone', () => m.cancelPhone());
     this.view.onAction('grade', ({ id }) => m.selectGrade(id));
     this.view.onAction('offer', ({ id }) => m.offer(id));
     this.view.onAction('status', ({ id, status }) => m.setStatus(id, status));

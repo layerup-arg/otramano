@@ -4,7 +4,7 @@ import { esc } from '../utils/html.js';
 /**
  * Esqueleto fijo de la página: header, zona central (#view) y footer.
  * Las pantallas se dibujan dentro de #view.
- * Acciones que emite: 'logout'.
+ * Acciones que emite: 'logout', 'school-menu'.
  */
 export class LayoutView extends View {
   template({ appName }) {
@@ -15,7 +15,7 @@ export class LayoutView extends View {
           <div class="brand-name">Pasa<span>Libro</span></div>
         </a>
         <div class="top-right">
-          <div class="school-chip" id="school-chip">Tu escuela</div>
+          <div id="school-area"><div class="school-chip">Tu escuela</div></div>
           <div id="user-area"></div>
         </div>
       </header>
@@ -33,8 +33,16 @@ export class LayoutView extends View {
     return this.root.querySelector('#view');
   }
 
-  setSchoolName(name) {
-    this.root.querySelector('#school-chip').textContent = name || 'Tu escuela';
+  /**
+   * Nombre de la escuela (y sede). Si clickable, es un botón que abre el menú de la escuela.
+   * @param {{name?: string, campus?: string, clickable?: boolean}} info
+   */
+  setSchool({ name, campus, clickable = false }) {
+    const label = `${esc(name || 'Tu escuela')}${campus ? ` <span class="chip-campus">· ${esc(campus)}</span>` : ''}`;
+    this.root.querySelector('#school-area').innerHTML = clickable
+      ? `<button class="school-chip" type="button" data-action="school-menu" aria-haspopup="dialog"
+                 title="Cambiar escuela, sede y datos de contacto">${label} <span aria-hidden="true">▾</span></button>`
+      : `<div class="school-chip">${label}</div>`;
   }
 
   /** @param {{fullName: string}|null} user */
