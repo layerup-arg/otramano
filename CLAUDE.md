@@ -56,13 +56,17 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
   Hay un ejemplo completo y funcionando en `herramientas/video/film.py` (sesión, escuelas, libros, wants, offers,
   conversaciones y RPCs simulados). Sesión falsa: `localStorage['otramano.session']` con `access_token` y `user.id`.
   Claves de localStorage: `otramano.session`, `otramano.school`.
-- Commits en español, describiendo el cambio para un humano. Push a `main` = publicado.
+- Commits en español, describiendo el cambio para un humano.
+- **Dos entornos** (ver `docs/ENTORNOS.md`): todo cambio va primero a la rama `develop` → se publica en
+  https://dev.otramano.com.ar con la base de prueba `otramano-dev` (datos inventados). Cuando Lucho dice **"ok"**,
+  Claude abre/mergea el PR `develop → main`: el proceso automático aplica las migraciones en producción y recién
+  después publica la web. **Nunca** push directo a `main` ni merge sin el ok de Lucho.
 
 ### Cambios de base (Supabase)
 - Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `014_reporte_4_veces.sql`).
+  Sin `begin`/`commit` propios; nunca editar uno ya aplicado. Los aplica `supabase/migrar.sh` (lo corre el proceso
+  automático; anota lo aplicado en `migraciones.aplicadas`). Ya no se corren a mano en el SQL Editor.
 - Probar las reglas en un Postgres 16 local: `supabase/tests/run.sh` (simula `auth.uid()` con `set request.uid`).
-- Aplicarlo en el **SQL Editor** de Supabase (lo corre Lucho, o Claude desde el navegador si tiene acceso).
-  Si el editor muestra "Potential issues", revisar: suele ofrecer "Run and enable RLS".
 - Las funciones que exponen datos privados son `security definer`, con `grant execute ... to authenticated` y nada a `anon`.
 
 ### Admin y datos

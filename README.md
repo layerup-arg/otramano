@@ -35,7 +35,8 @@ js/
   views/                → solo HTML y eventos de usuario (no tocan la base)
   controllers/          → conectan modelo ↔ vista para cada pantalla
   utils/                → helpers (esc() para escapar HTML)
-supabase/               → scripts SQL en orden (001_, 002_, ...)
+supabase/               → migraciones SQL en orden (001_, 002_, ...), migrar.sh y dev/ (datos de prueba)
+.github/workflows/      → publicar.yml: pasa migraciones y web a cada entorno (ver docs/ENTORNOS.md)
 ```
 
 ### Flujo de una pantalla
@@ -56,7 +57,8 @@ Usuario ─click─▶ View ─onAction─▶ Controller ─llama─▶ Model �
 
 ### Agregar una tabla nueva
 
-1. Script SQL en `supabase/00X_nombre.sql` (siempre con RLS y políticas) y correrlo en el SQL Editor de Supabase.
+1. Migración en `supabase/0NN_nombre.sql` (siempre con RLS y políticas, sin begin/commit propios). Se aplica sola:
+   primero en desarrollo al llegar a `develop`, y en producción con el "ok" (ver `docs/ENTORNOS.md`).
 2. `js/repositories/NombreRepository.js` con los métodos de lectura/escritura.
 3. Instanciarlo en `App.js` dentro de `this.repos`.
 

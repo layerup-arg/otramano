@@ -2,6 +2,14 @@
 
 En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
+## 0. Entorno de desarrollo (en curso, 5/12/2026)
+Código listo (ver `docs/ENTORNOS.md`). Falta la puesta en marcha, en este orden:
+1. Lucho crea el proyecto Supabase `otramano-dev` y pasa URL + publishable key → Claude las pone en `js/config.js`.
+2. Google login en dev (redirect URI en Google Cloud + Client ID/Secret en Supabase dev, los pega Lucho).
+3. Cloudflare Pages `otramano-dev` desde la rama `develop` + dominio `dev.otramano.com.ar`.
+4. GitHub environments `desarrollo` y `produccion` con su `DATABASE_URL` (Session pooler), los carga Lucho.
+5. Crear la rama `develop`, mergear el PR del sistema a `main` y pasar GitHub Pages a "Source: GitHub Actions".
+
 ## 1. Dominio otramano.com.ar (en curso)
 Hecho: registro en NIC.ar, registros DNS en Cloudflare, delegación en NIC.ar a Cloudflare (4/12/2026).
 Hecho el 4/12/2026: delegación publicada, dominio en GitHub Pages con **HTTPS forzado** (http y github.io redirigen
