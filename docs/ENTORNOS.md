@@ -8,7 +8,7 @@ solo llega cuando Lucho dice **"ok"**.
  https://dev.otramano.com.ar       ──ok──▶    https://otramano.com.ar
  rama develop                                 rama main
  publica: Cloudflare Pages                    publica: GitHub Pages (vía GitHub Actions)
- base: Supabase "otramano-dev"                base: Supabase "otramano" (ncodklvyclrcshlxeqqp)
+ base: "otramano-dev" (yeviyusanydiatlbisdy)   base: "otramano" (ncodklvyclrcshlxeqqp)
  copia de producción (cuando se nivela)       datos reales
  cartel amarillo "Entorno de PRUEBA"          sin cartel
 ```

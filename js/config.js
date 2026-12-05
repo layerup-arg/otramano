@@ -18,9 +18,9 @@ const ENTORNOS = {
   },
   desarrollo: {
     supabase: {
-      // Proyecto Supabase "otramano-dev" (datos inventados). Completar al crearlo.
-      url: 'https://COMPLETAR.supabase.co',
-      key: 'sb_publishable_COMPLETAR',
+      // Proyecto Supabase "otramano-dev" (copia de producción cuando se nivela)
+      url: 'https://yeviyusanydiatlbisdy.supabase.co',
+      key: 'sb_publishable_0SoJvNlssy_1TOIdVIs7dg_w7jiM-VP',
     },
     branch: 'develop',
   },

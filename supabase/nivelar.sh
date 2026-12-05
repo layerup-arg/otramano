@@ -22,8 +22,13 @@ BIN="${PG_BIN:-}"   # carpeta de pg_dump/pg_restore/psql si hay que usar una ver
 
 # Seguro: que nunca se borre producción por confundir las variables
 REF_PROD=ncodklvyclrcshlxeqqp
+REF_DEV="${REF_DEV:-yeviyusanydiatlbisdy}"   # proyecto otramano-dev (se puede cambiar solo para pruebas locales)
 if [[ "$DATABASE_URL_DEV" == *"$REF_PROD"* || "$DATABASE_URL_DEV" == "$DATABASE_URL_PROD" ]]; then
   echo "✗ DATABASE_URL_DEV apunta a producción. No hago nada." >&2
+  exit 1
+fi
+if [[ "$DATABASE_URL_DEV" != *"$REF_DEV"* ]]; then
+  echo "✗ DATABASE_URL_DEV no es el proyecto otramano-dev ($REF_DEV). No hago nada." >&2
   exit 1
 fi
 
