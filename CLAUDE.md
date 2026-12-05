@@ -15,7 +15,8 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 - **Primera escuela:** St John's, con 3 sedes (Pilar, Martínez, Puertos). Lucho es admin.
 - **Lanzada:** 4/12/2026 (datos de prueba limpiados, login de Google en producción).
 - **Online:** https://otramano.com.ar (desde el 4/12/2026; la URL vieja https://layerup-arg.github.io/otramano/ redirige).
-- **Repo:** `layerup-arg/otramano` (público). Rama `main`; GitHub Pages publica desde `main` al hacer push.
+- **Repo:** `layerup-arg/otramano` (público). Ramas `develop` (prueba, https://dev.otramano.com.ar) y `main` (producción).
+  Al llegar a `main`, GitHub Actions aplica migraciones y publica en GitHub Pages (ver `docs/ENTORNOS.md`).
 
 ## Stack y piezas externas
 
@@ -23,7 +24,7 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 |---|---|
 | Front | HTML + CSS + JS con módulos ES, **sin build ni frameworks**. OOP + MVC (ver README) |
 | Hosting | GitHub Pages. Tarda ~1–10 min en publicar; el navegador cachea: pedir Cmd+Shift+R para ver cambios |
-| Base | Supabase, proyecto `otramano`, ref `ncodklvyclrcshlxeqqp` (no se puede cambiar), región São Paulo |
+| Base | Supabase, proyecto `otramano`, ref `ncodklvyclrcshlxeqqp` (no se puede cambiar), región São Paulo. Prueba: `otramano-dev`, ref `yeviyusanydiatlbisdy` |
 | Auth | Solo Google, vía Supabase Auth. Google Cloud: proyecto **OtraMano**, ID `pasalibro` (no se puede cambiar), cliente OAuth "OtraMano Web" |
 | Google | Pantalla de consentimiento **En producción**, permisos no sensibles, sin logo → no requiere verificación. Para que diga "OtraMano" en vez de `ncodklvyclrcshlxeqqp.supabase.co` hace falta dominio propio + verificación de marca (PENDIENTES) |
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
