@@ -59,7 +59,7 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
 - Commits en español, describiendo el cambio para un humano. Push a `main` = publicado.
 
 ### Cambios de base (Supabase)
-- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `013_reporte_diario.sql`).
+- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `014_reporte_4_veces.sql`).
 - Probar las reglas en un Postgres 16 local: `supabase/tests/run.sh` (simula `auth.uid()` con `set request.uid`).
 - Aplicarlo en el **SQL Editor** de Supabase (lo corre Lucho, o Claude desde el navegador si tiene acceso).
   Si el editor muestra "Potential issues", revisar: suele ofrecer "Run and enable RLS".

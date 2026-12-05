@@ -1,6 +1,6 @@
 # Reporte diario por notificación (ntfy)
 
-Todos los días a las **21 h (Argentina)** Supabase arma un resumen de uso (solo cantidades) y lo manda como
+Todos los días a las **10, 14, 18 y 22 h (Argentina)** Supabase arma un resumen de uso (solo cantidades) y lo manda como
 **notificación push** al celular de quien esté suscripto. Lo hace el SQL `supabase/013_reporte_diario.sql`,
 sin servidores extra: **Supabase Cron** (pg_cron) dispara la función y **pg_net** publica el mensaje en
 **ntfy** (https://ntfy.sh), un servicio gratis y sin cuenta para mandarse notificaciones.
@@ -42,8 +42,10 @@ Ejemplo de la notificación (datos inventados):
    **Subscribe**.
 
 ## Cambiar algo
-- **Hora:** el cron está en UTC. 21 h Argentina = `0 0 * * *`. Para otra hora, volver a correr
-  `select cron.schedule('reporte-diario-otramano', '<min> <hora UTC> * * *', 'select public.enviar_reporte_diario()');`
+- **Horarios:** el cron está en UTC (Argentina = UTC − 3). Hoy: `0 1,13,17,21 * * *` = 22, 10, 14 y 18 h
+  (SQL 014). Para cambiarlos, volver a correr
+  `select cron.schedule('reporte-diario-otramano', '<min> <horas UTC> * * *', 'select public.enviar_reporte_diario()');`
+- **Correr uno ya:** `select public.enviar_reporte_diario();`
 - **Sumar a alguien:** que instale ntfy y se suscriba al mismo tema.
 - **Si el tema se filtró:** inventar uno nuevo, cambiarlo en Project Settings → Vault
   (`reporte_ntfy_tema`) y volver a suscribirse con el nuevo.
