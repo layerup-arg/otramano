@@ -31,8 +31,7 @@ for f in "${TODOS[@]}"; do
 done
 
 # 2. Tabla de control (y línea de base la primera vez en una base que ya tenía la app)
-"${PSQL[@]}" <<SQL
-set client_min_messages = warning;
+BOOT=$(cat <<SQL
 create schema if not exists migraciones;
 create table if not exists migraciones.aplicadas (
   archivo      text primary key,
@@ -44,9 +43,23 @@ select unnest(array[$(IFS=,; echo "${BASE[*]}")]::text[])
 where to_regclass('public.schools') is not null
   and not exists (select 1 from migraciones.aplicadas);
 SQL
+)
 
 # 3. Cuáles faltan
-mapfile -t HECHAS < <("${PSQL[@]}" -At -c "select archivo from migraciones.aplicadas")
+if (( PROBAR )); then
+  # En modo prueba no se escribe NADA: la tabla de control se crea dentro de la transacción que se deshace
+  EXISTE=$("${PSQL[@]}" -At -c "select to_regclass('migraciones.aplicadas') is not null")
+  if [[ "$EXISTE" == t ]]; then
+    mapfile -t HECHAS < <("${PSQL[@]}" -At -c "select archivo from migraciones.aplicadas")
+  elif [[ $("${PSQL[@]}" -At -c "select to_regclass('public.schools') is not null") == t ]]; then
+    HECHAS=("${BASE[@]//\'/}")
+  else
+    HECHAS=()
+  fi
+else
+  printf 'set client_min_messages = warning;\n%s\n' "$BOOT" | "${PSQL[@]}"
+  mapfile -t HECHAS < <("${PSQL[@]}" -At -c "select archivo from migraciones.aplicadas")
+fi
 PENDIENTES=()
 for f in "${TODOS[@]}"; do
   [[ " ${HECHAS[*]} " == *" $f "* ]] || PENDIENTES+=("$f")
@@ -71,6 +84,7 @@ trap 'rm -f "$TMP"' EXIT
 {
   echo "set client_min_messages = warning;"
   echo "begin;"
+  (( PROBAR )) && printf '%s\n' "$BOOT"
   for f in "${PENDIENTES[@]}"; do
     echo "\\echo '→ $f'"
     echo "\\i $PWD/$f"
