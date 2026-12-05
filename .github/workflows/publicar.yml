@@ -1,0 +1,75 @@
+# OtraMano · Pasaje de cambios a cada entorno (ver docs/ENTORNOS.md)
+#
+#   push a develop          → aplica las migraciones pendientes en la base de DESARROLLO
+#                             (la web de prueba la publica Cloudflare Pages sola)
+#   PR develop → main       → PRUEBA las migraciones contra PRODUCCIÓN sin guardar nada (todo se deshace)
+#   push a main (el "ok")   → 1) aplica migraciones en PRODUCCIÓN  2) recién si salió bien, publica la web
+#
+# Secretos del repo (los carga Lucho; nunca van en el código): DATABASE_URL_PROD y DATABASE_URL_DEV
+# (cadenas "Session pooler" de Supabase).
+# ⚠️  Los logs de un repo público son públicos: los scripts no imprimen datos.
+name: Publicar
+
+on:
+  push:
+    branches: [main, develop]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: publicar-${{ github.ref }}
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  desarrollo:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/develop'
+    runs-on: ubuntu-latest
+    concurrency: base-desarrollo
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migraciones en la base de desarrollo
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_DEV }}
+        run: supabase/migrar.sh
+
+  probar-produccion:
+    if: github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Probar migraciones contra producción (se deshace todo)
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_PROD }}
+        run: supabase/migrar.sh --probar
+
+  migrar-produccion:
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Migraciones en la base de producción
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_PROD }}
+        run: supabase/migrar.sh
+
+  publicar-produccion:
+    needs: migrar-produccion
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: .
+      - id: deploy
+        uses: actions/deploy-pages@v4

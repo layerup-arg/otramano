@@ -64,6 +64,13 @@ reescribe dejando el motivo.
   y el proxy de Cloudflare lo impediría.
 - **Videos y voz offline:** la voz se genera con sherpa-onnx + voz Piper `es_AR-daniela-high` (desde GitHub
   releases), sin mandar texto a servicios externos.
+- **Entorno de desarrollo separado de producción (5/12/2026, aprobado por Lucho):** rama `develop` publicada en
+  `dev.otramano.com.ar` (Cloudflare Pages) con un 2º proyecto Supabase gratis `otramano-dev`. Lucho prefirió que la
+  base de prueba sea una **copia de producción** y no datos inventados: cuando pide "nivelá" se copia producción a
+  desarrollo y se aplican las migraciones pendientes, para probar la migración con datos reales.
+  Pasaje a producción solo con el "ok" de Lucho: merge `develop → main`, GitHub Actions aplica las migraciones
+  (todas en una transacción, registradas en `migraciones.aplicadas`) y recién después publica. Se eligió por costo
+  $0; se descartó Supabase Branching (plan Pro, ~US$25/mes). Detalle en `docs/ENTORNOS.md`.
 
 ## Costos y escala (consultado, sin decidir)
 

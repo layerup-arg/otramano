@@ -5,10 +5,12 @@ import { esc } from '../utils/html.js';
  * Esqueleto fijo de la página: header, zona central (#view) y footer.
  * Las pantallas se dibujan dentro de #view.
  * Acciones que emite: 'logout', 'school-menu'.
+ * Con testBanner muestra un cartel arriba para no confundir el entorno de prueba con producción.
  */
 export class LayoutView extends View {
-  template({ appName }) {
+  template({ appName, testBanner = false }) {
     return `
+      ${testBanner ? '<div class="test-banner" role="note">🧪 Entorno de PRUEBA · copia de la app real: lo que hagas acá no afecta a las familias</div>' : ''}
       <header class="top">
         <a class="brand" href="#/" aria-label="${esc(appName)} inicio">
           <div class="brand-mark">📚</div>

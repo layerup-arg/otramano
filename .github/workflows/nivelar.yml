@@ -1,0 +1,38 @@
+# OtraMano · Nivelar desarrollo con producción (ver docs/ENTORNOS.md)
+# Se corre a mano (Actions → Nivelar → Run workflow) o lo dispara Claude cuando Lucho lo pide:
+#   1) copia la base de producción sobre la de desarrollo (producción solo se lee)
+#   2) aplica en desarrollo las migraciones pendientes de la rama develop → así se prueba la migración con datos reales
+# ⚠️  Los logs de un repo público son públicos: los scripts no imprimen datos.
+name: Nivelar
+
+on:
+  workflow_dispatch:
+
+concurrency: base-desarrollo
+
+permissions:
+  contents: read
+
+jobs:
+  nivelar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: develop
+      - name: Cliente de Postgres 17 (misma versión o mayor que Supabase)
+        run: |
+          sudo apt-get update -qq >/dev/null
+          sudo apt-get install -y -qq postgresql-common >/dev/null
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y >/dev/null
+          sudo apt-get install -y -qq postgresql-client-17 >/dev/null
+          echo "/usr/lib/postgresql/17/bin" >> "$GITHUB_PATH"
+      - name: Copiar producción → desarrollo
+        env:
+          DATABASE_URL_PROD: ${{ secrets.DATABASE_URL_PROD }}
+          DATABASE_URL_DEV: ${{ secrets.DATABASE_URL_DEV }}
+        run: supabase/nivelar.sh
+      - name: Aplicar en desarrollo las migraciones pendientes
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL_DEV }}
+        run: supabase/migrar.sh

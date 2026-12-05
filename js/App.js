@@ -112,7 +112,9 @@ export class App {
   async start() {
     // 1. Layout fijo
     this.layout = new LayoutView(this.root);
-    this.layout.render({ appName: CONFIG.appName });
+    // Cartel de PRUEBA en desarrollo (no en localhost, para no ensuciar los videos de herramientas/video)
+    const testBanner = CONFIG.entorno === 'desarrollo' && location.hostname !== 'localhost';
+    this.layout.render({ appName: CONFIG.appName, testBanner });
     this.layout.onAction('logout', () => this.#confirmLogout());
     this.schoolMenu = new SchoolMenuController({ session: this.models.session });
     this.layout.onAction('school-menu', () => this.schoolMenu.open());
