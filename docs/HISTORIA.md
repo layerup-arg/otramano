@@ -54,4 +54,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 30. **Reporte 4 veces por día** (10, 14, 18 y 22 h) en vez de solo a las 21 h, a pedido de Lucho (SQL 014, ya corrido).
 31. **Entorno de desarrollo (5/12/2026):** `js/config.js` elige la base según la dirección, cartel "Entorno de PRUEBA",
     `supabase/migrar.sh` (migraciones con registro y todo-o-nada), `supabase/nivelar.sh` (copia producción →
-    desarrollo), GitHub Actions `publicar.yml` y `nivelar.yml` y `docs/ENTORNOS.md`. Falta la puesta en marcha en los paneles (ver PENDIENTES).
+    desarrollo), GitHub Actions `publicar.yml` y `nivelar.yml` y `docs/ENTORNOS.md`.
+    Puesta en marcha el mismo día: Supabase `otramano-dev`, login de Google, Cloudflare Pages (`dev.otramano.com.ar`),
+    secretos en GitHub, GitHub Pages por Actions, PR #6 mergeado y primera nivelación OK.
