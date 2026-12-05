@@ -9,7 +9,7 @@ solo llega cuando Lucho dice **"ok"**.
  rama develop                                 rama main
  publica: Cloudflare Pages                    publica: GitHub Pages (vía GitHub Actions)
  base: Supabase "otramano-dev"                base: Supabase "otramano" (ncodklvyclrcshlxeqqp)
- datos inventados (@example.com)              datos reales
+ copia de producción (cuando se nivela)       datos reales
  cartel amarillo "Entorno de PRUEBA"          sin cartel
 ```
 
@@ -20,17 +20,34 @@ usan producción; todo lo demás (dev, previews de Cloudflare, localhost) usa de
 
 1. Claude trabaja en una rama propia y la junta en **`develop`**.
 2. Al llegar a `develop`, el proceso automático (`.github/workflows/publicar.yml`):
-   - aplica en la base de desarrollo las migraciones nuevas (`supabase/0NN_*.sql`) con `supabase/migrar.sh`;
-   - carga los datos de prueba (`supabase/dev/datos_prueba.sql`, todo inventado).
+   aplica en la base de desarrollo las migraciones nuevas (`supabase/0NN_*.sql`) con `supabase/migrar.sh`.
    Cloudflare Pages publica la web en `dev.otramano.com.ar` en 1–2 minutos.
-3. Lucho prueba en `dev.otramano.com.ar` con su cuenta de Google. (En desarrollo, quien se une a la escuela
-   con el código `CAMBIAR-ESTE-CODIGO` queda como admin, para poder probar todo.)
+3. Lucho prueba en `dev.otramano.com.ar` con su cuenta de Google (ve lo mismo que en producción, con su rol).
+   Si quiere probar con los datos de hoy, le pide a Claude que **nivele** (ver abajo).
 4. Claude abre un PR `develop → main`. El proceso **prueba las migraciones contra producción y deshace todo**:
    si algo falla, se ve ahí, antes de tocar nada real.
 5. Lucho dice **"ok"** → Claude mergea el PR. Al llegar a `main`:
    1. se aplican las migraciones en la base de producción, **todas juntas en una transacción**
       (si una falla, no queda aplicada ninguna y **no se publica** la web);
    2. recién si salió bien, se publica la web en `otramano.com.ar`.
+
+## Nivelar: copiar producción a desarrollo
+
+Cuando Lucho pide "nivelá", Claude dispara el proceso **Nivelar** (`.github/workflows/nivelar.yml`,
+también a mano en GitHub → Actions → Nivelar → Run workflow). Tarda 1–2 minutos:
+
+1. `supabase/nivelar.sh` **borra** la base de desarrollo y la reemplaza por una copia de producción
+   (esquemas `public` y `migraciones` + usuarios de Auth). Producción solo se lee.
+2. `supabase/migrar.sh` aplica en desarrollo las migraciones pendientes de `develop`
+   → **se prueba la migración sobre datos reales**, igual que va a pasar en producción.
+
+Lo que se pierde en desarrollo al nivelar: todo lo que se haya cargado ahí a mano.
+No se copian el Vault ni los cron: **desarrollo no manda el reporte de ntfy**.
+
+Cuidados, porque desarrollo tiene datos reales:
+- La web de prueba muestra WhatsApps reales: al probar "contactar", no mandar mensajes a familias de verdad.
+- Los scripts nunca imprimen datos (los logs de GitHub Actions de un repo público son públicos).
+- Nunca bajar ni subir esa copia al repo.
 
 ## Migraciones
 
@@ -51,12 +68,12 @@ usan producción; todo lo demás (dev, previews de Cloudflare, localhost) usa de
 
 ## Secretos (los carga Lucho, nunca van en el repo)
 
-GitHub → repo `otramano` → Settings → Environments:
+GitHub → repo `otramano` → Settings → Secrets and variables → Actions → **New repository secret**:
 
-| Environment | Secreto | Valor |
-|---|---|---|
-| `desarrollo` | `DATABASE_URL` | Cadena **Session pooler** del proyecto Supabase `otramano-dev` |
-| `produccion` | `DATABASE_URL` | Cadena **Session pooler** del proyecto Supabase `otramano` |
+| Secreto | Valor |
+|---|---|
+| `DATABASE_URL_DEV` | Cadena **Session pooler** del proyecto Supabase `otramano-dev` (con su contraseña) |
+| `DATABASE_URL_PROD` | Cadena **Session pooler** del proyecto Supabase `otramano` (con su contraseña) |
 
 (Session pooler y no "Direct connection", porque GitHub Actions no tiene IPv6.)
 
@@ -72,9 +89,10 @@ GitHub → repo `otramano` → Settings → Environments:
 3. **Cloudflare Pages:** Workers & Pages → Create → Pages → Connect to Git → `layerup-arg/otramano`.
    Nombre `otramano-dev`, production branch `develop`, sin comando de build, output directory `/`.
    Después: Custom domains → `dev.otramano.com.ar`.
-4. **GitHub:** crear los environments `desarrollo` y `produccion` con su `DATABASE_URL` (tabla de arriba).
+4. **GitHub:** cargar los secretos `DATABASE_URL_DEV` y `DATABASE_URL_PROD` (tabla de arriba).
 5. **GitHub Pages:** Settings → Pages → Source: **GitHub Actions** (en vez de "Deploy from a branch").
    Hacerlo justo cuando se mergea a `main` el PR que trae este sistema.
+6. Crear la rama `develop` desde `main` y **nivelar** por primera vez (así la base de prueba arranca igual a producción).
 
 ## Costos
 

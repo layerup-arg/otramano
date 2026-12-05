@@ -35,8 +35,8 @@ js/
   views/                → solo HTML y eventos de usuario (no tocan la base)
   controllers/          → conectan modelo ↔ vista para cada pantalla
   utils/                → helpers (esc() para escapar HTML)
-supabase/               → migraciones SQL en orden (001_, 002_, ...), migrar.sh y dev/ (datos de prueba)
-.github/workflows/      → publicar.yml: pasa migraciones y web a cada entorno (ver docs/ENTORNOS.md)
+supabase/               → migraciones SQL en orden (001_, 002_, ...), migrar.sh (aplica migraciones) y nivelar.sh (copia producción → desarrollo)
+.github/workflows/      → publicar.yml (migraciones y web a cada entorno) y nivelar.yml (ver docs/ENTORNOS.md)
 ```
 
 ### Flujo de una pantalla

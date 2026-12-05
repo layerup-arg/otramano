@@ -21,7 +21,7 @@ PROBAR=0
 [[ "${1:-}" == "--probar" ]] && PROBAR=1
 : "${DATABASE_URL:?Falta DATABASE_URL (la conexión a la base)}"
 
-PSQL=(psql "$DATABASE_URL" -X -q -v ON_ERROR_STOP=1)
+PSQL=(psql "$DATABASE_URL" -X -q -v ON_ERROR_STOP=1 -v VERBOSITY=terse)   # terse: sin DETAIL (los logs son públicos)
 
 # 1. Scripts de migración, en orden
 mapfile -t TODOS < <(ls [0-9][0-9][0-9]_*.sql | sort)

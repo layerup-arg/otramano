@@ -10,7 +10,7 @@ import { esc } from '../utils/html.js';
 export class LayoutView extends View {
   template({ appName, testBanner = false }) {
     return `
-      ${testBanner ? '<div class="test-banner" role="note">🧪 Entorno de PRUEBA · datos inventados, no son familias reales</div>' : ''}
+      ${testBanner ? '<div class="test-banner" role="note">🧪 Entorno de PRUEBA · copia de la app real: lo que hagas acá no afecta a las familias</div>' : ''}
       <header class="top">
         <a class="brand" href="#/" aria-label="${esc(appName)} inicio">
           <div class="brand-mark">📚</div>

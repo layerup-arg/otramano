@@ -58,7 +58,8 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
   Claves de localStorage: `otramano.session`, `otramano.school`.
 - Commits en español, describiendo el cambio para un humano.
 - **Dos entornos** (ver `docs/ENTORNOS.md`): todo cambio va primero a la rama `develop` → se publica en
-  https://dev.otramano.com.ar con la base de prueba `otramano-dev` (datos inventados). Cuando Lucho dice **"ok"**,
+  https://dev.otramano.com.ar con la base de prueba `otramano-dev`. Si Lucho pide **"nivelá"**, disparar el
+  proceso Nivelar (copia producción → desarrollo y aplica las migraciones pendientes; ver `docs/ENTORNOS.md`). Cuando Lucho dice **"ok"**,
   Claude abre/mergea el PR `develop → main`: el proceso automático aplica las migraciones en producción y recién
   después publica la web. **Nunca** push directo a `main` ni merge sin el ok de Lucho.
 
