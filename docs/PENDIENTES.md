@@ -4,8 +4,10 @@ En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
 ## 1. Uniformes: compra-venta (en curso, pedido de Lucho 7/12/2026)
 Hecho, en `develop`: Administrar › Uniformes (catálogo, 48 artículos reales de St John's con SQL 016/017),
-inicio con filas Libros / Uniformes, **Vendo uniformes** (SQL 018) y **Compro uniformes** (SQL 019). Falta, en este orden:
-1. Coincidencias de uniformes por artículo y talle en el inicio, y contacto por WhatsApp como con los libros (conversaciones).
+inicio con filas Libros / Uniformes, **Vendo uniformes** (SQL 018), **Compro uniformes** (SQL 019) y
+**Quién tiene / necesita tus uniformes** por prenda y talle, con contacto por WhatsApp (SQL 020), con links desde
+Compro y Vendo. Falta, en este orden:
+1. Inicio con varias categorías (Lucho lo va a definir) y conversaciones de uniformes (hoy el contacto no crea conversación).
 2. Pruebas en https://dev.otramano.com.ar. Producción, cuando Lucho lo pida: ahí se crean las tablas y los artículos solos.
 (Sedes: definido, no se distinguen; ver DECISIONES.)
 

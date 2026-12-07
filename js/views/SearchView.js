@@ -2,6 +2,7 @@ import { View } from '../core/View.js';
 import { esc } from '../utils/html.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
+import { matchLink, MATCH_LINKS } from './matchLink.js';
 
 /**
  * Pantalla "Busco".
@@ -17,7 +18,8 @@ export class SearchView extends View {
       <div class="page-head">
         <div>
           <h1 class="page-title">Compro</h1>
-          <p class="page-lead">Marcá "Lo quiero" en los libros que necesitás. Volvé a "Inicio" para ver quién los tiene.</p>
+          <p class="page-lead">Marcá "Lo quiero" en los libros que necesitás.</p>
+          ${matchLink(MATCH_LINKS.libros.compro)}
         </div>
       </div>
       ${priceNote()}

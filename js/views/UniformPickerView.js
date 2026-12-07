@@ -2,6 +2,7 @@ import { View } from '../core/View.js';
 import { esc } from '../utils/html.js';
 import { formatPrice } from '../utils/format.js';
 import { priceNote } from './priceNote.js';
+import { matchLink } from './matchLink.js';
 
 /**
  * Base de las pantallas "Vendo uniformes" y "Compro uniformes".
@@ -34,7 +35,8 @@ export class UniformPickerView extends View {
   /**
    * Textos de cada pantalla.
    * @returns {{title: string, lead: string, open: string, formTitle: string, submit: string, busy: string,
-   *            mineTitle: string, mineEmpty: string, unit: [string, string]}}
+   *            mineTitle: string, mineEmpty: string, unit: [string, string],
+   *            matchLink?: {href, icon, label}}}  matchLink: link a sus coincidencias (ver matchLink.js)
    */
   get texts() {
     throw new Error(`${this.constructor.name}: faltan los textos`);
@@ -63,6 +65,7 @@ export class UniformPickerView extends View {
         <div>
           <h1 class="page-title">${t.title}</h1>
           <p class="page-lead">${t.lead}</p>
+          ${t.matchLink ? matchLink(t.matchLink) : ''}
         </div>
       </div>
       ${priceNote()}

@@ -83,7 +83,7 @@ export class HomeController extends Controller {
       data[mode] = {
         loading: m.state.loading,
         error: m.state.error,
-        myCount: m.state.myBooks.length,
+        myCount: m.state.mine.length,
         peopleCount: m.state.people.length,
         preview: m.preview(2),
       };

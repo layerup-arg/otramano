@@ -3,6 +3,7 @@ import { BULK } from '../models/SellModel.js';
 import { esc } from '../utils/html.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
+import { matchLink, MATCH_LINKS } from './matchLink.js';
 
 const STATUS_OPTIONS = [
   { value: 'available', label: 'Disponible' },
@@ -27,7 +28,8 @@ export class SellView extends View {
       <div class="page-head">
         <div>
           <h1 class="page-title">Vendo</h1>
-          <p class="page-lead">Marcá "Lo vendo" en los libros que ya usaste y querés pasar. Volvé a "Inicio" para ver quién los necesita.</p>
+          <p class="page-lead">Marcá "Lo vendo" en los libros que ya usaste y querés pasar.</p>
+          ${matchLink(MATCH_LINKS.libros.vendo)}
         </div>
       </div>
       ${priceNote()}

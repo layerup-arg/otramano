@@ -1,5 +1,6 @@
 import { esc } from '../utils/html.js';
 import { UniformPickerView } from './UniformPickerView.js';
+import { MATCH_LINKS } from './matchLink.js';
 
 /**
  * Pantalla "Compro uniformes" (#/uniformes/compro): igual que Vendo uniformes pero sin estado ni comentario.
@@ -9,7 +10,7 @@ export class UniformsBuyView extends UniformPickerView {
   get texts() {
     return {
       title: 'Compro uniformes',
-      lead: 'Marcá la prenda y el talle que necesitás. Volvé a "Inicio" para ver quién la tiene.',
+      lead: 'Marcá la prenda y el talle que necesitás.',
       open: 'Buscar una prenda',
       formTitle: 'Buscar una prenda',
       submit: 'Lo busco',
@@ -17,6 +18,7 @@ export class UniformsBuyView extends UniformPickerView {
       mineTitle: 'Uniformes que busco',
       mineEmpty: 'Todavía no marcaste uniformes que necesites.',
       unit: ['prenda', 'prendas'],
+      matchLink: MATCH_LINKS.uniformes.compro,
     };
   }
 

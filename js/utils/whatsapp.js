@@ -26,7 +26,7 @@ export function prepareWhatsapp() {
           title: name ? `Escribile a ${name.split(' ')[0]}` : 'Abrir WhatsApp',
           size: 'sm',
           body: `
-            <p class="modal-text">Ya armamos el mensaje con los libros. Tocá el botón para abrir el chat; podés editarlo antes de enviarlo.</p>
+            <p class="modal-text">Ya armamos el mensaje con lo que coincide. Tocá el botón para abrir el chat; podés editarlo antes de enviarlo.</p>
             <a class="btn btn-wa block" href="${esc(href)}" data-wa-open>💬 Abrir WhatsApp</a>`,
         });
         // al tocar el link se cierra la ventana (el chat se abre en la app)

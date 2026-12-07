@@ -71,3 +71,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Mismo día: formulario compacto (botón que lo abre, talles en grilla, se limpia y cierra al publicar).
 36. **Compro uniformes (7/12/2026):** pantalla `#/uniformes/compro` y tabla `uniform_wants` (`019_compro_uniformes.sql`).
     Vendo y Compro uniformes pasan a compartir clases base (`UniformPickerModel/View/Controller`). Primero en `develop`.
+37. **Quién tiene / necesita tus uniformes (7/12/2026):** pantallas `#/uniformes/coincidencias/tienen` y `…/necesitan`
+    (coinciden prenda y talle) y contacto por WhatsApp (`020_contacto_uniformes.sql`). Links "¿Quién tiene tus …?" en
+    Compro y "¿Quién necesita tus …?" en Vendo, de libros y de uniformes. Las coincidencias pasan a una base común
+    (`BaseMatchesModel`) con una hija por categoría. El inicio todavía no muestra uniformes. Primero en `develop`.

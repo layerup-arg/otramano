@@ -40,3 +40,43 @@ export const MATCH_TEXTS = {
     homeEmptyPeople: 'Todavía nadie busca los libros que publicás.',
   },
 };
+
+/** Lo mismo para los uniformes (pantallas #/uniformes/coincidencias/…). Coinciden prenda y talle. */
+export const UNIFORM_MATCH_TEXTS = {
+  tienen: {
+    icon: '👕',
+    title: 'Quién tiene tus uniformes',
+    lead: 'Personas que venden prendas que buscás, en el mismo talle, ordenadas por cuántas tienen.',
+    back: { href: '#/uniformes/compro', label: 'Compro uniformes' },
+    mine: n => `Buscás <strong>${plural(n, 'prenda', 'prendas')}</strong>`,
+    count: (n, total) => `Tiene ${n} de tus ${plural(total, 'prenda', 'prendas')}`,
+    secYes: 'Tiene de lo que buscás',
+    secNo: 'De lo que buscás no tiene',
+    secOther: 'También vende',
+    divider: 'Otras prendas que vende',
+    allMatch: '🎉 Tiene todas las prendas que buscás',
+    contactHint: (name, n) => `Le escribís a ${name} con un saludo y ${n === 1 ? 'la prenda' : `las ${n} prendas`} que buscás y tiene.`,
+    emptyMine: { icon: '🔎', title: 'No buscás uniformes', text: 'Marcá en Compro uniformes la prenda y el talle que necesitás y te mostramos quién los tiene.', cta: 'Ir a Compro uniformes', href: '#/uniformes/compro' },
+    emptyPeople: n => ({ icon: '⏳', title: 'Todavía nadie las tiene', text: `Nadie publicó todavía las prendas que buscás (${n}) en ese talle. Volvé a mirar en unos días.` }),
+    homeEmptyMine: 'Marcá en <a href="#/uniformes/compro">Compro uniformes</a> lo que necesitás y acá te mostramos quién lo tiene.',
+    homeEmptyPeople: 'Todavía nadie publicó prendas que buscás.',
+  },
+  necesitan: {
+    icon: '👕',
+    title: 'Quién necesita tus uniformes',
+    lead: 'Personas que buscan prendas que vos vendés, en el mismo talle, ordenadas por cuántas de las tuyas necesitan.',
+    back: { href: '#/uniformes/vendo', label: 'Vendo uniformes' },
+    mine: n => `Publicás <strong>${plural(n, 'prenda', 'prendas')}</strong>`,
+    count: (n, total) => `Busca ${n} de tus ${plural(total, 'prenda', 'prendas')}`,
+    secYes: 'Busca de las tuyas',
+    secNo: 'De las tuyas no busca',
+    secOther: 'También busca',
+    divider: 'Otras prendas que busca',
+    allMatch: '🎉 Busca todas las prendas que publicás',
+    contactHint: (name, n) => `Le escribís a ${name} ofreciéndole ${n === 1 ? 'la prenda' : `las ${n} prendas`} tuyas que busca.`,
+    emptyMine: { icon: '👕', title: 'No publicaste uniformes', text: 'Publicá en Vendo uniformes las prendas que ya no usan y te mostramos quién las necesita.', cta: 'Ir a Vendo uniformes', href: '#/uniformes/vendo' },
+    emptyPeople: n => ({ icon: '⏳', title: 'Todavía nadie las busca', text: `Nadie marcó todavía las prendas que publicás (${n}) en ese talle. Volvé a mirar en unos días.` }),
+    homeEmptyMine: 'Publicá en <a href="#/uniformes/vendo">Vendo uniformes</a> lo que ya no usan y acá te mostramos quién lo necesita.',
+    homeEmptyPeople: 'Todavía nadie busca las prendas que publicás.',
+  },
+};
