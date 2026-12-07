@@ -109,6 +109,8 @@ Archivos: `repositories/CatalogRepository.js` → `models/CatalogAdminModel.js` 
 Catálogo de artículos de uniforme de la escuela (primer paso del módulo de compra-venta de uniformes).
 Cada artículo tiene **categoría** (ej. Diario, Educación física), **artículo** (ej. Chomba), **talles disponibles**
 (se escriben separados por coma: `4, 6, 8, S, M`) y **precio de referencia** opcional.
+- Arriba, el formulario **Agregar un artículo** (colapsable: abierto si todavía no hay artículos). Debajo, una
+  sección colapsable por categoría; al agregar un artículo se abre su categoría.
 - Se ven agrupados por categoría; al escribir la categoría se sugieren las que ya existen (y si se escribe con otras
   mayúsculas, se usa la existente para no partir el grupo).
 - No se repite el mismo artículo en la misma categoría (la app avisa y la base lo bloquea).

@@ -394,3 +394,10 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .size-tag{display:inline-grid;place-items:center;min-width:30px;padding:.1rem .45rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:.78rem;font-weight:800;color:var(--ink2)}
 .book-row.is-hidden .size-tag{color:var(--muted)}
 .uniform-add{gap:.7rem}
+/* Paneles colapsables (Uniformes: alta y categorías) */
+.fold > summary{cursor:pointer;list-style:none;user-select:none}
+.fold > summary::-webkit-details-marker{display:none}
+.fold > summary:hover{background:#FFFBF2}
+.fold:not([open]) > summary{border-bottom:0}
+.fold-arrow{display:inline-block;width:1.1rem;color:var(--muted);transition:transform .15s}
+.fold[open] .fold-arrow{transform:rotate(90deg)}

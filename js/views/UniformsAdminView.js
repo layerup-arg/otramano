@@ -6,7 +6,8 @@ import { adminNav } from './adminNav.js';
 /**
  * Administrar › Uniformes: artículos de uniforme agrupados por categoría.
  *
- *   Diario                                   3 artículos
+ *   ▸ Agregar un artículo                    (arriba, colapsable)
+ *   ▾ Diario                                 3 artículos   (cada categoría, colapsable)
  *   ┌──────────────────────────────────────────────┐
  *   │ Chomba                              $ 18.000 │
  *   │ [4] [6] [8] [10] [S] [M]        ✏️ 🙈 🗑️     │
@@ -21,12 +22,46 @@ import { adminNav } from './adminNav.js';
  *   'delete' {id, name}
  */
 export class UniformsAdminView extends View {
+  /** Categorías abiertas por la persona (se recuerdan entre redibujos). */
+  #openCategories = new Set();
+  /** Formulario de alta abierto o cerrado; null = todavía no lo tocó (se abre solo si no hay artículos). */
+  #addOpen = null;
+
+  constructor(root) {
+    super(root);
+    // <details> avisa con 'toggle' (no burbujea): se escucha en captura para recordar qué quedó abierto.
+    this.root.addEventListener('toggle', this.#onToggle, true);
+  }
+
+  destroy() {
+    this.root.removeEventListener('toggle', this.#onToggle, true);
+    super.destroy();
+  }
+
   /** Conserva lo que se estaba escribiendo aunque la pantalla se redibuje. */
   render(data) {
     const drafts = this.#readDrafts();
     super.render(data);
     this.#restoreDrafts(drafts);
   }
+
+  /** Abre una categoría (por ejemplo, la del artículo recién agregado). */
+  openCategory(category) {
+    this.#openCategories.add(category);
+    const el = [...this.root.querySelectorAll('details[data-category]')].find(d => d.dataset.category === category);
+    if (el) el.open = true;
+  }
+
+  #onToggle = (event) => {
+    const el = event.target;
+    if (!(el instanceof HTMLDetailsElement)) return;
+    if (el.dataset.category !== undefined) {
+      if (el.open) this.#openCategories.add(el.dataset.category);
+      else this.#openCategories.delete(el.dataset.category);
+    } else if (el.classList.contains('uniform-add-box')) {
+      this.#addOpen = el.open;
+    }
+  };
 
   /** Vacía el formulario de alta. La categoría queda, porque se suelen cargar varios artículos seguidos. */
   clearAddForm() {
@@ -47,9 +82,9 @@ export class UniformsAdminView extends View {
       ${error ? `<div class="alert" role="alert">${esc(error)}</div>` : ''}
       ${notice ? `<div class="notice" role="status">✓ ${esc(notice)}</div>` : ''}
 
-      ${loading ? '<p class="muted pad">Cargando…</p>' : this.#groups(groups, editingId, categories, itemCount, hiddenCount)}
+      ${this.#addForm(categories, itemCount, loading)}
 
-      ${this.#addForm(categories)}
+      ${loading ? '<p class="muted pad">Cargando…</p>' : this.#groups(groups, editingId, itemCount, hiddenCount)}
       <datalist id="uniform-categories">
         ${categories.map(c => `<option value="${esc(c)}"></option>`).join('')}
       </datalist>`;
@@ -67,25 +102,30 @@ export class UniformsAdminView extends View {
       </select>`;
   }
 
-  #groups(groups, editingId, categories, itemCount, hiddenCount) {
+  #groups(groups, editingId, itemCount, hiddenCount) {
     if (!groups.length) {
-      return `<p class="muted pad">Todavía no hay artículos de uniforme. Cargá el primero abajo
+      return `<p class="muted pad">Todavía no hay artículos de uniforme. Cargá el primero arriba
         (por ejemplo: categoría <strong>Diario</strong>, artículo <strong>Chomba</strong>, talles <strong>4, 6, 8, 10, 12, S, M, L</strong>).</p>`;
     }
     const summary = `${itemCount} ${itemCount === 1 ? 'artículo' : 'artículos'} en ${groups.length} ${groups.length === 1 ? 'categoría' : 'categorías'}`
       + (hiddenCount ? ` · ${hiddenCount} ${hiddenCount === 1 ? 'oculto' : 'ocultos'}` : '');
     return `
       <p class="muted uniform-summary">${summary}</p>
-      ${groups.map(g => `
-        <section class="panel">
-          <div class="panel-head">
-            <h2>${esc(g.category)}</h2>
-            <span class="muted">${g.items.length} ${g.items.length === 1 ? 'artículo' : 'artículos'}</span>
-          </div>
+      ${groups.map(g => {
+        // Abierta si la persona la abrió o si tiene el artículo que se está editando.
+        const open = this.#openCategories.has(g.category) || g.items.some(i => i.id === editingId);
+        const hidden = g.items.filter(i => !i.active).length;
+        return `
+        <details class="panel fold" data-category="${esc(g.category)}" ${open ? 'open' : ''}>
+          <summary class="panel-head">
+            <h2><span class="fold-arrow" aria-hidden="true">▸</span>${esc(g.category)}</h2>
+            <span class="muted">${g.items.length} ${g.items.length === 1 ? 'artículo' : 'artículos'}${hidden ? ` · ${hidden} ${hidden === 1 ? 'oculto' : 'ocultos'}` : ''}</span>
+          </summary>
           <ul class="book-list">
             ${g.items.map(i => i.id === editingId ? this.#editRow(i) : this.#row(i)).join('')}
           </ul>
-        </section>`).join('')}`;
+        </details>`;
+      }).join('')}`;
   }
 
   #row(i) {
@@ -129,10 +169,13 @@ export class UniformsAdminView extends View {
       </li>`;
   }
 
-  #addForm(categories) {
+  #addForm(categories, itemCount, loading) {
+    // La primera vez que hay datos: abierto solo si no hay artículos. Después, como lo deje la persona.
+    if (this.#addOpen === null && !loading) this.#addOpen = itemCount === 0;
+    const open = this.#addOpen ?? false;
     return `
-      <section class="panel">
-        <div class="panel-head"><h2>Agregar un artículo</h2></div>
+      <details class="panel fold uniform-add-box" ${open ? 'open' : ''}>
+        <summary class="panel-head"><h2><span class="fold-arrow" aria-hidden="true">▸</span>+ Agregar un artículo</h2></summary>
         <form class="form pad book-edit uniform-add" data-action="add-item">
           ${this.#fields({}, { draft: true, firstCategory: categories[0] })}
           <p class="hint">Talles separados por coma, en el orden en que querés que aparezcan (ej: <strong>4, 6, 8, 10, 12, 14, S, M, L, XL</strong>).
@@ -140,7 +183,7 @@ export class UniformsAdminView extends View {
             Si la categoría ya existe, elegila de la lista para que el artículo quede en el mismo grupo.</p>
           <button class="btn btn-primary" type="submit">Agregar</button>
         </form>
-      </section>`;
+      </details>`;
   }
 
   /** Campos comunes del alta y de la edición. */
