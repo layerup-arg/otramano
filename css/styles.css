@@ -400,13 +400,23 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .shop-btn.sell{background:#FDE6DF}
 @media(max-width:380px){.shop-btn{padding:.6rem .75rem;font-size:.88rem}.shop-row{gap:.55rem}}
 
-/* VENDO UNIFORMES: pasos en orden (categoría → artículo → talle → estado) */
-.uniform-sell{display:grid;gap:.9rem}
-.sell-step{display:flex;gap:.7rem;align-items:flex-start}
-.sell-step-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:.1rem}
-.step-body{flex:1;min-width:0;display:grid;gap:.4rem}
-.pick-chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.sell-note{display:grid;gap:.3rem}
+/* VENDO UNIFORMES: botón que abre un formulario compacto */
+.publish-open{width:100%;justify-content:center;margin-bottom:1rem}
+.sell-form{padding:.9rem 1rem 1rem}
+.sell-form-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem}
+.sell-form-head h2{font-size:1.1rem;font-weight:800}
+.uniform-sell{display:grid;gap:.65rem}
+.uniform-sell .label{display:grid;gap:.25rem}
+.uniform-sell .field{display:grid;gap:.3rem}
+.ref-price{font-size:.88rem;color:var(--ink2);margin-top:-.2rem}
+.size-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(46px,1fr));gap:.35rem}
+.condition-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:.4rem}
+.opt{font-family:inherit;font-weight:700;font-size:.9rem;color:var(--ink);background:var(--paper2);border:1.5px solid var(--line);border-radius:10px;padding:.55rem .3rem;cursor:pointer;text-align:center}
+.opt:hover{border-color:rgba(31,42,68,.3)}
+.size-grid .opt.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.condition-grid .opt.on{background:#DDF0E8;border-color:#2E8B62;color:#1E6B4F}
+.add-note{justify-self:start;font-size:.88rem}
+.note-input{min-height:70px}
 .note-count{justify-self:end}
+.publish-btn{width:100%;justify-content:center}
 .sell-note-text{font-style:italic}
-.uniform-sell .btn[type=submit]{justify-self:start}

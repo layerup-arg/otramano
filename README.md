@@ -126,11 +126,12 @@ Lista de quienes entraron a la escuela (por nombre de Google), con buscador y bo
 Archivos: `repositories/MemberRepository.js` → `models/MembersAdminModel.js` → `views/MembersView.js` → `controllers/AdminMembersController.js` (+ `views/adminNav.js`).
 
 ## Vendo uniformes (#/uniformes/vendo)
-Arriba, **Publicar una prenda** (colapsable): se elige en orden **categoría → artículo → talle → estado**
-(Nuevo / Muy bien / Bien); cada paso aparece cuando se completó el anterior y cambiar uno borra los siguientes.
-Todos son obligatorios; además hay una **nota libre** opcional de hasta 255 caracteres. Cada publicación es
-**una prenda de un talle** (el talle tiene que ser uno de los que cargó el admin; la base lo valida).
-Después de publicar queda elegida la misma prenda, por si se quiere publicar otro talle.
+Arriba, un botón **+ Publicar una prenda** abre un formulario compacto: se elige en orden **categoría → artículo
+(con su precio de referencia) → talle (botones en grilla) → estado** (Nuevo / Muy bien / Bien); cada paso aparece
+cuando se completó el anterior y cambiar uno borra los siguientes. Todos son obligatorios; con
+**+ Agregar comentario (opcional)** se suma una nota de hasta 255 caracteres. Cada publicación es **una prenda de
+un talle** (el talle tiene que ser uno de los que cargó el admin; la base lo valida).
+Al publicar, el formulario se limpia y se cierra.
 Abajo, **Mis uniformes publicados**, agrupados por categoría y colapsables, con Disponible / Reservado / Vendido
 y Quitar (un solo click, sin confirmación, como en Vendo libros).
 
