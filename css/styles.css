@@ -87,15 +87,6 @@ a.btn{text-decoration:none}
 .hello-kicker{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tomato)}
 .hello h1{font-family:'Fraunces',serif;font-weight:800;font-size:2rem;letter-spacing:-.02em}
 .hello p{color:var(--ink2)}
-.actions-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:.7rem;margin-top:1.2rem}
-.action-card{position:relative;text-align:left;font-family:inherit;color:var(--ink);background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:1rem 1.1rem;display:grid;gap:.2rem;cursor:pointer;transition:transform .12s,border-color .12s}
-.action-card:hover{border-color:rgba(31,42,68,.25)}
-.action-card:active{transform:translateY(2px)}
-.action-card .step-ico{margin-bottom:.4rem}
-.action-card strong{font-size:1.08rem}
-.action-card small{color:var(--ink2);font-size:.88rem}
-.action-card .soon{position:absolute;top:12px;right:12px}
-.action-card.admin{border-style:dashed}
 
 /* TARJETA / FORMULARIOS */
 .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;margin-top:1rem}
@@ -348,15 +339,10 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .filter-chip .fc-mine{font-weight:600;opacity:.7;font-size:.78rem}
 .match-none{background:#fff;border:1.5px dashed rgba(31,42,68,.15);border-radius:var(--radius);padding:1rem;color:var(--ink2)}
 
-/* Inicio en celular: Compro y Vendo en una sola fila, más compactas */
+/* Inicio en celular */
 @media(max-width:620px){
   .hello{margin-top:.2rem}
   .hello h1{font-size:1.7rem}
-  .actions-grid{margin-top:.9rem;gap:.6rem}
-  .action-card{padding:.8rem .85rem;gap:.1rem}
-  .action-card .step-ico{width:38px;height:38px;font-size:1.2rem;margin-bottom:.3rem}
-  .action-card strong{font-size:.98rem}
-  .action-card small{font-size:.78rem;line-height:1.3}
   .home-matches{margin-top:1.2rem}
 }
 
@@ -401,3 +387,15 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .fold:not([open]) > summary{border-bottom:0}
 .fold-arrow{display:inline-block;width:1.1rem;color:var(--muted);transition:transform .15s}
 .fold[open] .fold-arrow{transform:rotate(90deg)}
+
+/* INICIO: filas por categoría (Libros, Uniformes) con Compro / Vendo */
+.shop-list{display:grid;gap:.6rem;margin-top:1.1rem}
+.shop-row{display:flex;align-items:center;gap:.8rem;background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:.65rem .75rem .65rem .8rem}
+.shop-row .step-ico{width:40px;height:40px;font-size:1.25rem;margin:0;flex:0 0 auto}
+.shop-label{flex:1;min-width:0;font-size:1.05rem}
+.shop-btn{flex:0 0 auto;font-family:inherit;font-weight:800;font-size:.92rem;color:var(--ink);border:0;border-radius:12px;padding:.65rem 1rem;cursor:pointer;transition:transform .12s,filter .12s}
+.shop-btn:hover{filter:brightness(.96)}
+.shop-btn:active{transform:translateY(2px)}
+.shop-btn.buy{background:#FCF0D2}
+.shop-btn.sell{background:#FDE6DF}
+@media(max-width:380px){.shop-btn{padding:.6rem .75rem;font-size:.88rem}.shop-row{gap:.55rem}}

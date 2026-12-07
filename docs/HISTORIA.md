@@ -63,3 +63,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 33. **Uniformes de St John's (7/12/2026):** los 48 artículos de la lista de Lucho (13 categorías) cargados con
     `016_uniformes_st_johns.sql`, que se puede volver a correr sin duplicar. Primero en `develop`.
     Correcciones de tipeo (Darwing → Darwin, Pantalon → Pantalón) en `017_uniformes_correcciones.sql`.
+    Administrar › Uniformes: alta arriba y categorías colapsables.
+34. **Inicio por categorías (7/12/2026):** filas Libros y Uniformes con Compro / Vendo; los de uniformes llevan a
+    una pantalla provisoria "Muy pronto". Primero en `develop`.

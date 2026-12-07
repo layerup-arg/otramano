@@ -13,6 +13,12 @@ const STEPS = [
   { icon: '🤝', css: 'i3', title: 'Coordiná', text: 'Fijate quién tiene o busca tus libros e iniciá una conversación por WhatsApp.' },
 ];
 
+/** Filas de "¿Qué querés hacer hoy?": una por categoría de artículos de la comunidad. */
+const CATEGORIES = [
+  { id: 'libros', icon: '📚', css: 'i2', label: 'Libros' },
+  { id: 'uniformes', icon: '👕', css: 'i1', label: 'Uniformes' },
+];
+
 const DB_LABELS = {
   [AppStatusModel.DB.LOADING]: { css: 'wait', text: 'Conectando…' },
   [AppStatusModel.DB.OK]: { css: 'ok', text: 'Conectada' },
@@ -26,7 +32,7 @@ const DB_LABELS = {
  * - Con sesión y escuela: accesos a Compro / Vendo (y Admin si corresponde) y debajo
  *   las dos secciones de coincidencias ("Quién tiene tus libros" / "Quién necesita tus libros")
  *   con las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
- * Acciones que emite: 'login', 'search', 'publish', 'open-match' {mode, id}.
+ * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'}, 'open-match' {mode, id}.
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
 export class HomeView extends View {
@@ -94,17 +100,16 @@ export class HomeView extends View {
         <p>¿Qué querés hacer hoy?</p>
       </section>
 
-      <div class="actions-grid">
-        <button class="action-card" data-action="search">
-          <span class="step-ico i2">🔎</span>
-          <strong>Compro libros</strong>
-          <small>Marcá los que necesitás</small>
-        </button>
-        <button class="action-card" data-action="publish">
-          <span class="step-ico i1">📖</span>
-          <strong>Vendo libros</strong>
-          <small>Publicá los que ya usaron</small>
-        </button>
+      <div class="shop-list">
+        ${CATEGORIES.map(c => `
+          <div class="shop-row">
+            <span class="step-ico ${c.css}" aria-hidden="true">${c.icon}</span>
+            <strong class="shop-label">${c.label}</strong>
+            <button class="shop-btn buy" data-action="shop" data-category="${c.id}" data-mode="compro"
+                    aria-label="Compro ${c.label.toLowerCase()}">Compro</button>
+            <button class="shop-btn sell" data-action="shop" data-category="${c.id}" data-mode="vendo"
+                    aria-label="Vendo ${c.label.toLowerCase()}">Vendo</button>
+          </div>`).join('')}
       </div>`;
   }
 

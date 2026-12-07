@@ -36,6 +36,7 @@ import { JoinController } from './controllers/JoinController.js';
 import { AdminController } from './controllers/AdminController.js';
 import { AdminMembersController } from './controllers/AdminMembersController.js';
 import { AdminUniformsController } from './controllers/AdminUniformsController.js';
+import { UniformsSoonController } from './controllers/UniformsSoonController.js';
 import { SellController } from './controllers/SellController.js';
 import { SearchController } from './controllers/SearchController.js';
 import { MatchesController } from './controllers/MatchesController.js';
@@ -155,6 +156,7 @@ export class App {
     this.router.add('/admin/miembros', () => new AdminMembersController({ session, members: membersAdmin }));
     this.router.add('/vendo', () => new SellController({ session, sell }));
     this.router.add('/compro', () => new SearchController({ session, search }));
+    this.router.add('/uniformes/:mode', ({ mode }) => new UniformsSoonController({ mode })); // provisorio
     this.router.add('/busco', () => new SearchController({ session, search })); // link viejo
     this.router.add('/coincidencias', () => matchesOf(HAVE));
     this.router.add('/coincidencias/:mode', ({ mode }) => matchesOf(mode));
