@@ -32,6 +32,7 @@ export class UniformsSellModel extends Model {
       items: [],        // catálogo visible de la escuela
       offers: [],       // mis publicaciones
       draft: UniformsSellModel.#emptyDraft(),
+      formOpen: false,  // el formulario se abre con el botón "Publicar una prenda"
       loading: true,
       busyId: null,     // publicación que se está cambiando ('new' = publicando)
       notice: null,
@@ -105,6 +106,15 @@ export class UniformsSellModel extends Model {
   }
 
   // ---------- Formulario ----------
+  openForm() {
+    this.setState({ formOpen: true, notice: null, error: null });
+  }
+
+  /** Cierra el formulario y lo deja limpio. */
+  closeForm() {
+    this.setState({ formOpen: false, draft: UniformsSellModel.#emptyDraft(), error: null });
+  }
+
   /** Elige un paso (categoría, artículo, talle o estado) y borra los que vienen después. */
   pick(field, value) {
     const steps = UniformsSellModel.STEPS;
@@ -129,10 +139,11 @@ export class UniformsSellModel extends Model {
     try {
       await this.offerRepo.add({ itemId: item.id, size: draft.size, condition: draft.condition, note: cleanNote || null });
       await this.#reloadOffers();
-      // Queda elegida la misma prenda, por si quiere publicar otro talle.
+      // Pedido de Lucho: después de publicar, el formulario se limpia y se cierra.
       this.setState({
         busyId: null,
-        draft: { ...draft, size: null, condition: null },
+        formOpen: false,
+        draft: UniformsSellModel.#emptyDraft(),
         notice: `Publicaste ${item.name}, talle ${draft.size}`,
       });
       return true;

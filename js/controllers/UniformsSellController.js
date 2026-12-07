@@ -56,6 +56,9 @@ export class UniformsSellController extends Controller {
 
   #bindActions() {
     const m = this.sell;
+    this.view.onAction('open-form', () => m.openForm());
+    this.view.onAction('close-form', () => m.closeForm());
+    this.view.onAction('show-note', () => this.view.showNote());
     this.view.onAction('pick', ({ field, value }) => m.pick(field, value));
     this.view.onAction('publish', async ({ note }) => { if (await m.publish(note)) this.view.clearNote(); });
     this.view.onAction('status', ({ id, status }) => m.setStatus(id, status));

@@ -12,15 +12,18 @@ const STATUS_OPTIONS = [
 /**
  * Pantalla "Vendo uniformes" (#/uniformes/vendo).
  *
- *   ▾ Publicar una prenda            (arriba, colapsable)
- *       1. Categoría  [select]
- *       2. Artículo   [select]        aparece cuando hay categoría
- *       3. Talle      [4][6][8]…      aparece cuando hay artículo
- *       4. Estado     [Nuevo][Muy bien][Bien]
- *       Nota (opcional, 255)          [Publicar]
+ *   [+ Publicar una prenda]          botón; al tocarlo se abre el formulario compacto:
+ *       Categoría  [select]
+ *       Artículo   [select]           aparece cuando hay categoría (+ precio de referencia)
+ *       Talle      [10][12][14]…      grilla, aparece cuando hay artículo
+ *       Estado     [Nuevo][Muy bien][Bien]
+ *       + Agregar comentario (opcional, 255)
+ *       [Publicar prenda]             al publicar, se limpia y se cierra
  *   ▾ Chomba (2)                     mis publicaciones, una sección colapsable por categoría
  *
  * Acciones que emite:
+ *   'open-form' / 'close-form'       abrir / cerrar el formulario
+ *   'show-note'                      mostrar el campo de comentario
  *   'pick' {field, value}            elegir categoría / artículo (select) o talle / estado (botón)
  *   'publish' {note}
  *   'status' {id, status}            disponible / reservado / vendido
@@ -28,7 +31,8 @@ const STATUS_OPTIONS = [
  */
 export class UniformsSellView extends View {
   #closedCategories = new Set();   // las categorías arrancan abiertas; se recuerda cuáles cerró
-  #formOpen = true;
+  #noteOpen = false;               // "+ Agregar comentario" ya se tocó
+  #noteMax = 255;
 
   constructor(root) {
     super(root);
@@ -56,6 +60,7 @@ export class UniformsSellView extends View {
   }
 
   template(s) {
+    this.#noteMax = s.noteMax ?? this.#noteMax;
     return `
       <a class="back" href="#/">← Inicio</a>
       <div class="page-head">
@@ -75,62 +80,91 @@ export class UniformsSellView extends View {
   }
 
   // ---------- Formulario ----------
-  #form({ categories, itemsInCategory, currentItem, draft, conditions, isComplete, busyId, noteMax }) {
+  /** Cerrado: un botón "Publicar una prenda". Abierto: el formulario compacto. */
+  #form({ formOpen, categories, itemsInCategory, currentItem, draft, conditions, isComplete, busyId, noteMax }) {
     if (!categories.length) {
       return '<p class="muted pad">Tu escuela todavía no cargó uniformes. Cuando estén, vas a poder publicarlos acá.</p>';
     }
+    if (!formOpen) {
+      this.#noteOpen = false;
+      return `<button class="btn btn-primary publish-open" data-action="open-form">+ Publicar una prenda</button>`;
+    }
     return `
-      <details class="panel fold sell-form-box" ${this.#formOpen ? 'open' : ''}>
-        <summary class="panel-head"><h2><span class="fold-arrow" aria-hidden="true">▸</span>Publicar una prenda</h2></summary>
-        <form class="form pad uniform-sell" data-action="publish">
-          ${this.#step(1, 'Categoría', `
-            <select class="input select" data-action="pick" data-field="category" aria-label="Categoría">
+      <section class="panel sell-form">
+        <div class="sell-form-head">
+          <h2>Publicar una prenda</h2>
+          <button class="icon-btn" type="button" data-action="close-form" title="Cerrar" aria-label="Cerrar el formulario">✕</button>
+        </div>
+        <form class="uniform-sell" data-action="publish">
+          <label class="label">Categoría
+            <select class="input select" data-action="pick" data-field="category">
               <option value="">Elegí una categoría</option>
               ${categories.map(c => `<option value="${esc(c)}" ${c === draft.category ? 'selected' : ''}>${esc(c)}</option>`).join('')}
-            </select>`)}
-
-          ${draft.category ? this.#step(2, 'Artículo', `
-            <select class="input select" data-action="pick" data-field="itemId" aria-label="Artículo">
-              <option value="">Elegí el artículo</option>
-              ${itemsInCategory.map(i => `<option value="${i.id}" ${i.id === draft.itemId ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}
             </select>
-            ${currentItem?.referencePrice != null ? `<span class="hint">Precio de referencia: <strong>${formatPrice(currentItem.referencePrice)}</strong></span>` : ''}`) : ''}
+          </label>
 
-          ${currentItem ? this.#step(3, 'Talle', currentItem.sizes.length
-            ? this.#chips('size', currentItem.sizes.map(z => ({ value: z, label: z })), draft.size, 'Talle')
-            : '<p class="muted">Este artículo no tiene talles cargados. Avisale a un admin.</p>') : ''}
-
-          ${draft.size ? this.#step(4, 'Estado', this.#chips('condition', conditions, draft.condition, 'Estado')) : ''}
-
-          ${draft.condition ? `
-            <label class="label sell-note"><span>Nota <span class="muted">(opcional, hasta ${noteMax} caracteres)</span></span>
-              <textarea class="input textarea" name="note" rows="2" maxlength="${noteMax}"
-                placeholder="Ej: tiene el nombre bordado, se usó un año"></textarea>
-              <span class="hint note-count" data-max="${noteMax}">0 / ${noteMax}</span>
+          ${draft.category ? `
+            <label class="label">Artículo
+              <select class="input select" data-action="pick" data-field="itemId">
+                <option value="">Elegí el artículo</option>
+                ${itemsInCategory.map(i => `<option value="${i.id}" ${i.id === draft.itemId ? 'selected' : ''}>${esc(i.name)}</option>`).join('')}
+              </select>
             </label>` : ''}
 
-          <button class="btn btn-primary" type="submit" ${isComplete && busyId !== 'new' ? '' : 'disabled'}>
-            ${busyId === 'new' ? 'Publicando…' : 'Publicar'}
+          ${currentItem?.referencePrice != null ? `
+            <p class="ref-price">Precio de referencia: <strong>${formatPrice(currentItem.referencePrice)}</strong></p>` : ''}
+
+          ${currentItem ? `
+            <div class="field">
+              <span class="label">Talle</span>
+              ${currentItem.sizes.length
+                ? this.#options('size', currentItem.sizes.map(z => ({ value: z, label: z })), draft.size, 'size-grid')
+                : '<p class="muted">Este artículo no tiene talles cargados. Avisale a un admin.</p>'}
+            </div>` : ''}
+
+          ${draft.size ? `
+            <div class="field">
+              <span class="label">Estado</span>
+              ${this.#options('condition', conditions, draft.condition, 'condition-grid')}
+            </div>` : ''}
+
+          ${draft.condition ? (this.#noteOpen ? `
+            <label class="label"><span>Comentario <span class="muted">(opcional)</span></span>
+              <textarea class="input textarea note-input" name="note" rows="2" maxlength="${noteMax}"
+                placeholder="Ej: tiene el nombre bordado, se usó un año"></textarea>
+              <span class="hint note-count" data-max="${noteMax}">0 / ${noteMax}</span>
+            </label>` : `
+            <button type="button" class="link-btn inline add-note" data-action="show-note">+ Agregar comentario (opcional)</button>`) : ''}
+
+          <button class="btn btn-primary publish-btn" type="submit" ${isComplete && busyId !== 'new' ? '' : 'disabled'}>
+            ${busyId === 'new' ? 'Publicando…' : 'Publicar prenda'}
           </button>
         </form>
-      </details>`;
+      </section>`;
   }
 
-  #step(n, label, body) {
+  /** Botones de opción (talles en grilla, estados en una fila). */
+  #options(field, options, selected, css) {
     return `
-      <div class="sell-step">
-        <span class="sell-step-n" aria-hidden="true">${n}</span>
-        <div class="step-body"><span class="label">${label}</span>${body}</div>
-      </div>`;
-  }
-
-  #chips(field, options, selected, label) {
-    return `
-      <div class="pick-chips" role="group" aria-label="${label}">
+      <div class="${css}" role="group">
         ${options.map(o => `
-          <button type="button" class="filter-chip ${o.value === selected ? 'active' : ''}" data-action="pick"
+          <button type="button" class="opt ${o.value === selected ? 'on' : ''}" data-action="pick"
                   data-field="${field}" data-value="${esc(o.value)}" aria-pressed="${o.value === selected}">${esc(o.label)}</button>`).join('')}
       </div>`;
+  }
+
+  /** Muestra el campo de comentario (estado solo de la vista: no cambia datos). */
+  showNote() {
+    this.#noteOpen = true;
+    const btn = this.root.querySelector('.add-note');
+    if (!btn) return;
+    btn.outerHTML = `
+      <label class="label"><span>Comentario <span class="muted">(opcional)</span></span>
+        <textarea class="input textarea note-input" name="note" rows="2" maxlength="${this.#noteMax}"
+          placeholder="Ej: tiene el nombre bordado, se usó un año"></textarea>
+        <span class="hint note-count" data-max="${this.#noteMax}">0 / ${this.#noteMax}</span>
+      </label>`;
+    this.root.querySelector('textarea[name="note"]')?.focus();
   }
 
   // ---------- Mis publicaciones ----------
@@ -184,8 +218,6 @@ export class UniformsSellView extends View {
     if (el.dataset.category !== undefined) {
       if (el.open) this.#closedCategories.delete(el.dataset.category);
       else this.#closedCategories.add(el.dataset.category);
-    } else if (el.classList.contains('sell-form-box')) {
-      this.#formOpen = el.open;
     }
   };
 

@@ -36,6 +36,8 @@ reescribe dejando el motivo.
   (Nuevo / Muy bien / Bien), todos obligatorios, más una nota libre de hasta 255 caracteres. **Una publicación =
   una prenda de un talle.** Carga arriba y mis publicaciones abajo, agrupadas por categoría y colapsables.
   Disponible / Reservado / Vendido y Quitar como en Vendo libros (un click, sin confirmar).
+  Formulario compacto (Lucho): se abre con el botón "Publicar una prenda", talles y estado con botones, comentario
+  detrás de "+ Agregar comentario", y al publicar se limpia y se cierra.
 - **Inicio con una fila por categoría (7/12/2026, diseño de Lucho):** el espacio de Compro/Vendo libros pasa a ser
   una fila por categoría (Libros, Uniformes) con sus botones Compro y Vendo. Sumar una categoría = sumar una fila.
 - **Inicio = coincidencias:** arriba las filas Compro/Vendo por categoría, después
