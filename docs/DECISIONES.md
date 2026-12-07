@@ -40,6 +40,10 @@ reescribe dejando el motivo.
   detrás de "+ Agregar comentario", y al publicar se limpia y se cierra.
 - **Compro uniformes (7/12/2026, Lucho):** igual que Vendo pero sin estado ni comentario (categoría → artículo →
   talle). No se puede buscar dos veces la misma prenda y talle. Código compartido por herencia (`UniformPicker*`).
+- **Coincidencias de uniformes (7/12/2026, Lucho):** cada pantalla de compra tiene el link "¿Quién tiene tus …?" y
+  cada una de venta "¿Quién necesita tus …?", a las coincidencias de SU categoría (libros o uniformes). En uniformes
+  coinciden la **misma prenda y el mismo talle**. El inicio por ahora no cambia: Lucho va a rediseñarlo para varias
+  categorías. El contacto de uniformes todavía no crea conversación.
 - **Inicio con una fila por categoría (7/12/2026, diseño de Lucho):** el espacio de Compro/Vendo libros pasa a ser
   una fila por categoría (Libros, Uniformes) con sus botones Compro y Vendo. Sumar una categoría = sumar una fila.
 - **Inicio = coincidencias:** arriba las filas Compro/Vendo por categoría, después

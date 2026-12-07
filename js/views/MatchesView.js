@@ -4,11 +4,12 @@ import { formatPrice } from '../utils/format.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
 import { MATCH_TEXTS } from './matchTexts.js';
-import { ALL } from '../models/MatchesModel.js';
+import { ALL } from '../models/BaseMatchesModel.js';
 
 /**
- * Pantalla completa de coincidencias (#/coincidencias/tienen y #/coincidencias/necesitan).
+ * Pantalla completa de coincidencias de libros (#/coincidencias/tienen y #/coincidencias/necesitan).
  * Filtro por sede arriba; tocar una persona abre un panel con sus libros.
+ * Otras categorías (uniformes) heredan y cambian `texts()` y `itemInfo()`.
  *
  * Acciones que emite:
  *   'filter' {value}  sede elegida (id o 'all')
@@ -16,10 +17,21 @@ import { ALL } from '../models/MatchesModel.js';
  *   'contact' {id}    iniciar contacto por WhatsApp
  */
 export class MatchesView extends View {
+  /** Textos del sentido elegido (ver matchTexts.js). */
+  texts(mode) {
+    return MATCH_TEXTS[mode];
+  }
+
+  /** Contenido de un renglón de la lista de artículos. */
+  itemInfo(b, s) {
+    return bookInfo(b, { tags: `<span class="tag">${esc(s.gradeNames[b.grade_id] ?? '')}</span>` });
+  }
+
   template(s) {
-    const t = MATCH_TEXTS[s.mode];
+    const t = this.texts(s.mode);
+    const back = t.back ?? { href: '#/', label: 'Inicio' };
     return `
-      <a class="back" href="#/">← Inicio</a>
+      <a class="back" href="${back.href}">← ${back.label}</a>
       <div class="page-head">
         <div>
           <h1 class="page-title">${t.title}</h1>
@@ -33,15 +45,15 @@ export class MatchesView extends View {
 
   #body(s, t) {
     if (s.loading) return '<p class="muted pad">Buscando coincidencias…</p>';
-    if (!s.myBooks.length) {
+    if (!s.mine.length) {
       const e = t.emptyMine;
       return this.#emptyCard(e.icon, e.title, e.text, `<a class="btn btn-primary block" href="${e.href}">${e.cta}</a>`);
     }
     if (!s.people.length) {
-      const e = t.emptyPeople(s.myBooks.length);
+      const e = t.emptyPeople(s.mine.length);
       return this.#emptyCard(e.icon, e.title, e.text, '<a class="btn btn-light block" href="#/">Volver al inicio</a>');
     }
-    const total = s.myBooks.length;
+    const total = s.mine.length;
     const people = s.visiblePeople;
     return `
       ${this.#filters(s)}
@@ -99,7 +111,7 @@ export class MatchesView extends View {
             <small>${t.count(n, total)}${p.matchTotal ? ` · ${formatPrice(p.matchTotal)} de referencia` : ''}</small>
             <span class="match-meter" aria-hidden="true"><span style="width:${pct}%"></span></span>
           </span>
-          <span class="match-count" title="Libros que coinciden">${n}<small>/${total}</small></span>
+          <span class="match-count" title="Coincidencias">${n}<small>/${total}</small></span>
           <span class="chev" aria-hidden="true">${open ? '▴' : '▾'}</span>
         </button>
         ${open ? this.#detail(p, s, t) : ''}
@@ -112,7 +124,7 @@ export class MatchesView extends View {
         ${books.map(b => `
           <li class="book-row">
             <span class="mb-ico" aria-hidden="true">${icon}</span>
-            <div class="book-main">${bookInfo(b, { tags: `<span class="tag">${esc(s.gradeNames[b.grade_id] ?? '')}</span>` })}</div>
+            <div class="book-main">${this.itemInfo(b, s)}</div>
           </li>`).join('')}
       </ul>`;
     const section = (cls, title, books, icon) => `

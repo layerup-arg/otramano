@@ -24,6 +24,7 @@ import { CatalogAdminModel } from './models/CatalogAdminModel.js';
 import { SellModel } from './models/SellModel.js';
 import { SearchModel } from './models/SearchModel.js';
 import { MatchesModel } from './models/MatchesModel.js';
+import { UniformMatchesModel } from './models/UniformMatchesModel.js';
 import { ConversationsModel } from './models/ConversationsModel.js';
 import { ConversationRepository } from './repositories/ConversationRepository.js';
 import { ConversationController } from './controllers/ConversationController.js';
@@ -45,6 +46,7 @@ import { UniformsSellController } from './controllers/UniformsSellController.js'
 import { SellController } from './controllers/SellController.js';
 import { SearchController } from './controllers/SearchController.js';
 import { MatchesController } from './controllers/MatchesController.js';
+import { UniformMatchesView } from './views/UniformMatchesView.js';
 import { NotFoundController } from './controllers/NotFoundController.js';
 
 /**
@@ -122,6 +124,17 @@ export class App {
       [MatchesModel.MODE.HAVE]: new MatchesModel({ mode: MatchesModel.MODE.HAVE, ...matchDeps }),
       [MatchesModel.MODE.NEED]: new MatchesModel({ mode: MatchesModel.MODE.NEED, ...matchDeps }),
     };
+    // Coincidencias de uniformes (misma prenda y talle)
+    const uniformMatchDeps = {
+      uniformRepo: this.repos.uniforms,
+      offerRepo: this.repos.uniformOffers,
+      wantRepo: this.repos.uniformWants,
+      schoolRepo: this.repos.schools,
+    };
+    this.models.uniformMatches = {
+      [UniformMatchesModel.MODE.HAVE]: new UniformMatchesModel({ mode: UniformMatchesModel.MODE.HAVE, ...uniformMatchDeps }),
+      [UniformMatchesModel.MODE.NEED]: new UniformMatchesModel({ mode: UniformMatchesModel.MODE.NEED, ...uniformMatchDeps }),
+    };
   }
 
   async start() {
@@ -150,10 +163,13 @@ export class App {
   }
 
   #registerRoutes() {
-    const { session, status, catalogAdmin, membersAdmin, uniformsAdmin, uniformsSell, uniformsBuy, sell, search, matches, conversations } = this.models;
+    const { session, status, catalogAdmin, membersAdmin, uniformsAdmin, uniformsSell, uniformsBuy, sell, search, matches, uniformMatches, conversations } = this.models;
     const { HAVE } = MatchesModel.MODE;
     // Coincidencias: 'tienen' o 'necesitan'; cualquier otra cosa (links viejos) → 'tienen'
     const matchesOf = mode => new MatchesController({ session, matches: matches[mode] ?? matches[HAVE] });
+    const uniformMatchesOf = mode => new MatchesController({
+      session, matches: uniformMatches[mode] ?? uniformMatches[HAVE], ViewClass: UniformMatchesView,
+    });
 
     this.router.add('/', () => new HomeController({ session, status, matches, conversations }));
     this.router.add('/conversacion/:id', ({ id }) => new ConversationController({ id, session, conversations }));
@@ -167,6 +183,7 @@ export class App {
     this.router.add('/compro', () => new SearchController({ session, search }));
     this.router.add('/uniformes/vendo', () => new UniformsSellController({ session, sell: uniformsSell }));
     this.router.add('/uniformes/compro', () => new UniformsBuyController({ session, buy: uniformsBuy }));
+    this.router.add('/uniformes/coincidencias/:mode', ({ mode }) => uniformMatchesOf(mode));
     this.router.add('/busco', () => new SearchController({ session, search })); // link viejo
     this.router.add('/coincidencias', () => matchesOf(HAVE));
     this.router.add('/coincidencias/:mode', ({ mode }) => matchesOf(mode));

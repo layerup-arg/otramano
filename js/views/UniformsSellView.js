@@ -1,5 +1,6 @@
 import { esc } from '../utils/html.js';
 import { UniformPickerView } from './UniformPickerView.js';
+import { MATCH_LINKS } from './matchLink.js';
 
 const STATUS_OPTIONS = [
   { value: 'available', label: 'Disponible' },
@@ -38,6 +39,7 @@ export class UniformsSellView extends UniformPickerView {
       mineTitle: 'Mis uniformes publicados',
       mineEmpty: 'Todavía no publicaste uniformes.',
       unit: ['prenda', 'prendas'],
+      matchLink: MATCH_LINKS.uniformes.vendo,
     };
   }
 

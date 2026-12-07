@@ -189,7 +189,16 @@ Debajo de esas filas, hay dos secciones con las **2 primeras personas de mi sede
   `contact_buyer(persona, ids)` (SQL `010`) cuando le escribo a quien busca. Ambas registran el contacto
   y recién ahí devuelven el WhatsApp privado.
 
-Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView.js` y `views/HomeView.js`
+**Links desde Compro / Vendo:** cada pantalla de compra tiene arriba el link **¿Quién tiene tus …?** y cada pantalla de
+venta **¿Quién necesita tus …?**, a las coincidencias de su categoría (`views/matchLink.js`).
+
+**Uniformes** (`#/uniformes/coincidencias/tienen` y `…/necesitan`): misma pantalla, pero coinciden **prenda y talle**
+(mis `uniform_wants` contra las `uniform_offers` disponibles de los demás, y al revés). Cada renglón muestra la prenda,
+la categoría, el talle y cómo está. El contacto usa `contact_uniform_seller` / `contact_uniform_buyer` (SQL `020`),
+que registran en `uniform_contacts` y devuelven el WhatsApp. Por ahora no crean conversaciones ni aparecen en el inicio.
+
+Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genérico) con dos hijas,
+`models/MatchesModel.js` (libros) y `models/UniformMatchesModel.js` (uniformes), un modelo por sentido → `views/MatchesView.js` (y su hija `UniformMatchesView.js`) y `views/HomeView.js`
 (textos en `views/matchTexts.js`) → `controllers/MatchesController.js` y `controllers/HomeController.js`.
 
 ## Conversaciones (inicio, #/conversacion/:id, #/conversaciones/finalizadas)
@@ -211,7 +220,7 @@ Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes), `019_compro_uniformes.sql` (uniformes que busca cada familia).
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes), `019_compro_uniformes.sql` (uniformes que busca cada familia), `020_contacto_uniformes.sql` (contacto por WhatsApp en las coincidencias de uniformes).
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
@@ -225,6 +234,7 @@ Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `00
 | `uniform_items` | Catálogo de uniformes por escuela: categoría, artículo, talles (`text[]`) y precio de referencia | admin |
 | `uniform_offers` | "Vendo uniformes": artículo + talle + estado (`new`/`very_good`/`good`) + nota (≤255) + disponibilidad | la vendedora |
 | `uniform_wants` | "Compro uniformes": artículo + talle que busca cada familia (sin repetir) | la propia usuaria |
+| `uniform_contacts` | registro de "Iniciar contacto" en coincidencias de uniformes | nadie directo (solo las funciones de `020`) |
 | `offers` | "Vendo": libro del catálogo que ofrece una mamá (`available`/`reserved`/`sold`) | la vendedora |
 | `wants` | "Busco": libros que necesita una mamá | la propia usuaria |
 | `contacts` | Registro de cada contacto por publicación | vía `contact_seller()` / `contact_buyer()` |

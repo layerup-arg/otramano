@@ -4,19 +4,23 @@ import { SessionModel } from '../models/SessionModel.js';
 import { prepareWhatsapp } from '../utils/whatsapp.js';
 
 /**
- * Pantalla completa de coincidencias:
- *   #/coincidencias/tienen     → quién tiene mis libros
- *   #/coincidencias/necesitan  → quién necesita mis libros
- * Se entra desde las secciones del inicio ("Ver más" o tocando una persona).
+ * Pantalla completa de coincidencias, para cualquier categoría:
+ *   #/coincidencias/tienen               → quién tiene mis libros
+ *   #/coincidencias/necesitan            → quién necesita mis libros
+ *   #/uniformes/coincidencias/tienen     → quién tiene mis uniformes (con UniformMatchesView)
+ *   #/uniformes/coincidencias/necesitan  → quién necesita mis uniformes
+ * Se entra desde el inicio ("Ver más" o tocando una persona) o desde los links de Compro / Vendo.
  */
 export class MatchesController extends Controller {
   /**
    * @param {object} deps
    * @param {SessionModel} deps.session
-   * @param {import('../models/MatchesModel.js').MatchesModel} deps.matches  modelo del sentido elegido
+   * @param {import('../models/BaseMatchesModel.js').BaseMatchesModel} deps.matches  modelo del sentido elegido
+   * @param {typeof MatchesView} [deps.ViewClass]  vista de la categoría (por defecto, la de libros)
    */
-  constructor({ session, matches }) {
+  constructor({ session, matches, ViewClass = MatchesView }) {
     super();
+    this.ViewClass = ViewClass;
     this.session = session;
     this.matches = matches;
     this.started = false;
@@ -25,7 +29,7 @@ export class MatchesController extends Controller {
 
   async mount(container) {
     await super.mount(container);
-    this.view = new MatchesView(container);
+    this.view = new this.ViewClass(container);
     this.view.onAction('filter', ({ value }) => this.matches.setFilter(value));
     this.view.onAction('toggle', ({ id }) => { this.scrollToOpen = false; this.matches.toggle(id); });
     this.view.onAction('contact', ({ id }) => this.#contact(id));
@@ -64,6 +68,7 @@ export class MatchesController extends Controller {
       mode: m.mode,
       visiblePeople: m.visiblePeople,
       countByCampus: m.countByCampus,
+      conditionLabel: v => m.conditionLabel?.(v) ?? v,
       scrollToOpen: this.scrollToOpen,
     });
   }
