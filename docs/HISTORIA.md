@@ -60,3 +60,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 32. **Uniformes, paso 1 (7/12/2026):** Administrar › Uniformes (alta, edición, ocultar y borrar artículos con
     categoría, talles y precio de referencia). Tabla `uniform_items` con RLS (`015_uniformes.sql`), probada en
     Postgres local (`supabase/tests/uniformes_test.sql`). Primero en `develop`.
+33. **Uniformes de St John's (7/12/2026):** los 48 artículos de la lista de Lucho (13 categorías) cargados con
+    `016_uniformes_st_johns.sql`, que se puede volver a correr sin duplicar. Primero en `develop`.
