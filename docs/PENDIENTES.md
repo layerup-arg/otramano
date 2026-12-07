@@ -9,7 +9,8 @@ en `develop`. Falta, en este orden:
 2. **Vendo uniformes:** la familia elige artículo + talle (y estado: nuevo / usado) de lo que cargó el admin.
 3. **Compro uniformes:** la familia marca artículo + talle que necesita.
 4. Coincidencias por artículo y talle en el inicio, y contacto por WhatsApp como con los libros (conversaciones).
-Para definir con Lucho: ¿hace falta distinguir uniformes por sede?, ¿se publica una prenda por talle o varias juntas?
+Para definir con Lucho: ¿se publica una prenda por talle o varias juntas?
+(Sedes: definido, no se distinguen; ver DECISIONES.)
 
 ## 2. Dominio otramano.com.ar (en curso)
 Hecho: registro en NIC.ar, registros DNS en Cloudflare, delegación en NIC.ar a Cloudflare (4/12/2026).

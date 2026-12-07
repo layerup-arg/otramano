@@ -10,6 +10,9 @@ reescribe dejando el motivo.
   elegir. Mismo criterio que los libros: **las familias no cargan artículos libres**, eligen del catálogo.
   Cada artículo: categoría, artículo, talles disponibles y precio de referencia (opcional).
   - Catálogo **por escuela** (no por grado ni por sede): el uniforme es el mismo para toda la escuela.
+    Principio general (Lucho, 7/12/2026): **todo se organiza por comunidad** (hoy, la escuela). Los artículos
+    (libros, uniformes y los que vengan) son los mismos para toda la comunidad; **la sede es solo un filtro**
+    para priorizar coincidencias cercanas, nunca separa catálogos.
   - La **categoría es un texto del artículo** (no una tabla aparte): se agrupan por ese texto y se sugieren las ya
     usadas. Si más adelante hace falta ordenarlas a mano, se pasa a tabla.
   - Los **talles son una lista por artículo** (`text[]`), en el orden en que los escribe el admin, porque mezclan
