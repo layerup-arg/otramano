@@ -65,7 +65,7 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
   después publica la web. **Nunca** push directo a `main` ni merge sin el ok de Lucho.
 
 ### Cambios de base (Supabase)
-- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `016_uniformes_st_johns.sql`).
+- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `017_uniformes_correcciones.sql`).
   Sin `begin`/`commit` propios; nunca editar uno ya aplicado. Los aplica `supabase/migrar.sh` (lo corre el proceso
   automático; anota lo aplicado en `migraciones.aplicadas`). Ya no se corren a mano en el SQL Editor.
 - Probar las reglas en un Postgres 16 local: `supabase/tests/run.sh` (simula `auth.uid()` con `set request.uid`).
