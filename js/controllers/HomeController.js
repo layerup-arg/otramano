@@ -1,32 +1,29 @@
 import { Controller } from '../core/Controller.js';
 import { HomeView } from '../views/HomeView.js';
 import { SessionModel } from '../models/SessionModel.js';
+import { CATEGORIES, categoryById } from '../categories.js';
+import { HomeMatchesModel } from '../models/HomeMatchesModel.js';
 
 /**
  * Pantalla de inicio: portada (sin sesión) o panel (con sesión y escuela).
- * El panel muestra, debajo de Compro / Vendo, las dos secciones de coincidencias.
+ * El panel muestra, debajo de Compro / Vendo, los dos bloques de coincidencias (con una pestaña por categoría).
  * Si la usuaria está logueada pero sin escuela, la manda a #/unirme;
  * si le falta la sede o el WhatsApp, a #/bienvenida.
  */
 export class HomeController extends Controller {
-  /** A dónde lleva cada botón Compro / Vendo del inicio. */
-  static SHOP_ROUTES = Object.freeze({
-    libros: { compro: '#/compro', vendo: '#/vendo' },
-    uniformes: { compro: '#/uniformes/compro', vendo: '#/uniformes/vendo' },
-  });
-
   /**
    * @param {object} deps
    * @param {SessionModel} deps.session
    * @param {import('../models/AppStatusModel.js').AppStatusModel} deps.status
-   * @param {{tienen: import('../models/MatchesModel.js').MatchesModel, necesitan: import('../models/MatchesModel.js').MatchesModel}} deps.matches
+   * @param {import('../models/HomeMatchesModel.js').HomeMatchesModel} deps.homeMatches  coincidencias de todas las categorías
+   * @param {import('../models/ConversationsModel.js').ConversationsModel} deps.conversations
    */
-  constructor({ session, status, matches, conversations }) {
+  constructor({ session, status, homeMatches, conversations }) {
     super();
     this.conversations = conversations;
     this.session = session;
     this.status = status;
-    this.matches = matches;
+    this.homeMatches = homeMatches;
     this.loadedKey = null;
   }
 
@@ -36,16 +33,18 @@ export class HomeController extends Controller {
 
     this.view.onAction('login', () => this.session.loginWithGoogle());
     this.view.onAction('shop', ({ category, mode }) => {
-      location.hash = HomeController.SHOP_ROUTES[category]?.[mode] ?? '#/';
+      location.hash = categoryById(category)?.routes[mode] ?? '#/';
     });
-    this.view.onAction('open-match', ({ mode, id }) => {
-      this.matches[mode].requestOpen(id);
-      location.hash = `#/coincidencias/${mode}`;
+    this.view.onAction('match-tab', ({ mode, category }) => this.homeMatches.select(mode, category));
+    this.view.onAction('open-match', ({ category, mode, id }) => {
+      this.homeMatches.requestOpen(category, mode, id);
+      location.hash = `${categoryById(category).routes.matches}/${mode}`;
     });
 
     this.listen(this.session, 'change', () => this.#render());
     this.listen(this.status, 'change', s => this.view.updateStatus(s));
-    for (const m of Object.values(this.matches)) this.listen(m, 'change', () => this.#render());
+    for (const m of this.homeMatches.all) this.listen(m, 'change', () => this.#render());
+    this.listen(this.homeMatches, 'change', () => this.#render());
     this.listen(this.conversations, 'change', () => this.#render());
     this.#render();
   }
@@ -59,7 +58,8 @@ export class HomeController extends Controller {
     this.view.render({
       session,
       status: this.status.state,
-      matches: session.status === STATUS.READY ? this.#matchesData() : null,
+      categories: CATEGORIES,
+      matches: session.status === STATUS.READY ? HomeMatchesModel.MODES.map(mode => this.homeMatches.summary(mode)) : null,
       conversations: session.status === STATUS.READY && !this.conversations.state.loading
         ? { open: this.conversations.open, closed: this.conversations.closed }
         : null,
@@ -71,23 +71,7 @@ export class HomeController extends Controller {
     const key = `${user.id}|${school.id}|${campus?.id ?? ''}`;
     if (this.loadedKey === key) return;
     this.loadedKey = key;
-    for (const m of Object.values(this.matches)) {
-      m.load({ userId: user.id, schoolId: school.id, campusId: campus?.id ?? null, campuses: school.campuses });
-    }
+    this.homeMatches.load({ userId: user.id, schoolId: school.id, campusId: campus?.id ?? null, campuses: school.campuses });
     this.conversations.load({ userId: user.id, schoolId: school.id });
-  }
-
-  #matchesData() {
-    const data = {};
-    for (const [mode, m] of Object.entries(this.matches)) {
-      data[mode] = {
-        loading: m.state.loading,
-        error: m.state.error,
-        myCount: m.state.mine.length,
-        peopleCount: m.state.people.length,
-        preview: m.preview(2),
-      };
-    }
-    return data;
   }
 }

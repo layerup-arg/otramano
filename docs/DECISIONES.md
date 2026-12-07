@@ -44,6 +44,9 @@ reescribe dejando el motivo.
   cada una de venta "¿Quién necesita tus …?", a las coincidencias de SU categoría (libros o uniformes). En uniformes
   coinciden la **misma prenda y el mismo talle**. El inicio por ahora no cambia: Lucho va a rediseñarlo para varias
   categorías.
+- **Inicio con coincidencias por categoría (7/12/2026, diseño de Lucho):** dos bloques, "Tienen lo que buscás" y
+  "Buscan lo que vendés", con una pestaña por categoría y su cantidad. "Buscan lo que vendés" muestra solo cuántas
+  necesita (no "de tantas"). Se abre la primera categoría con coincidencias hasta que la persona elija.
 - **Conversaciones con uniformes (7/12/2026, Lucho: "es la misma mecánica"):** iniciar contacto por uniformes crea o
   suma a la conversación como con los libros. Se eligió **una sola conversación por comprador y vendedor**, con libros
   y prendas juntos, en vez de conversaciones separadas por categoría: es la misma relación entre dos familias.

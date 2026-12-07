@@ -21,6 +21,7 @@ export const MATCH_TEXTS = {
     emptyPeople: n => ({ icon: '⏳', title: 'Todavía nadie los tiene', text: `Ningún usuario publicó todavía libros de tu lista (${n}). Volvé a mirar en unos días.` }),
     homeEmptyMine: 'Marcá en <a href="#/compro">Compro</a> los libros que necesitás y acá te mostramos quién los tiene.',
     homeEmptyPeople: 'Todavía nadie publicó libros de tu lista.',
+    homeCount: (n, total) => `Tiene ${n} de tus ${plural(total, 'libro', 'libros')}`,
   },
   necesitan: {
     icon: '📙',
@@ -38,6 +39,7 @@ export const MATCH_TEXTS = {
     emptyPeople: n => ({ icon: '⏳', title: 'Todavía nadie los busca', text: `Nadie marcó todavía los libros que publicás (${n}). Volvé a mirar en unos días.` }),
     homeEmptyMine: 'Publicá en <a href="#/vendo">Vendo</a> los libros que ya usaron y acá te mostramos quién los necesita.',
     homeEmptyPeople: 'Todavía nadie busca los libros que publicás.',
+    homeCount: n => `Necesita ${n} de tus libros`,
   },
 };
 
@@ -60,6 +62,7 @@ export const UNIFORM_MATCH_TEXTS = {
     emptyPeople: n => ({ icon: '⏳', title: 'Todavía nadie las tiene', text: `Nadie publicó todavía las prendas que buscás (${n}) en ese talle. Volvé a mirar en unos días.` }),
     homeEmptyMine: 'Marcá en <a href="#/uniformes/compro">Compro uniformes</a> lo que necesitás y acá te mostramos quién lo tiene.',
     homeEmptyPeople: 'Todavía nadie publicó prendas que buscás.',
+    homeCount: (n, total) => `Tiene ${n} de tus ${plural(total, 'prenda', 'prendas')}`,
   },
   necesitan: {
     icon: '👕',
@@ -78,5 +81,12 @@ export const UNIFORM_MATCH_TEXTS = {
     emptyPeople: n => ({ icon: '⏳', title: 'Todavía nadie las busca', text: `Nadie marcó todavía las prendas que publicás (${n}) en ese talle. Volvé a mirar en unos días.` }),
     homeEmptyMine: 'Publicá en <a href="#/uniformes/vendo">Vendo uniformes</a> lo que ya no usan y acá te mostramos quién lo necesita.',
     homeEmptyPeople: 'Todavía nadie busca las prendas que publicás.',
+    homeCount: n => `Necesita ${n} de tus prendas`,
   },
 };
+
+/** Textos de coincidencias de cada categoría (clave = id de js/categories.js). */
+export const MATCH_TEXTS_BY_CATEGORY = { libros: MATCH_TEXTS, uniformes: UNIFORM_MATCH_TEXTS };
+
+/** Títulos de los dos bloques del inicio (todas las categorías juntas, con pestañas). */
+export const HOME_MATCH_TITLES = { tienen: 'Tienen lo que buscás', necesitan: 'Buscan lo que vendés' };

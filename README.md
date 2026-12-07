@@ -170,11 +170,16 @@ Archivos: `repositories/WantRepository.js` → `models/SearchModel.js` → `view
 ## Coincidencias (inicio y #/coincidencias/…)
 
 En el inicio, arriba hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
-**Compro** y **Vendo** (`CATEGORIES` en `views/HomeView.js`; a dónde lleva cada botón, en `HomeController.SHOP_ROUTES`).
+**Compro** y **Vendo**. Las categorías y sus rutas están en un solo lugar: `js/categories.js`.
 
 
-Debajo de esas filas, hay dos secciones con las **2 primeras personas de mi sede**
-(si en mi sede no hay nadie, de todas las sedes) y un "Ver más" a la pantalla completa:
+Debajo de esas filas hay dos bloques, **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una
+**pestaña por categoría** (📚 Libros, 👕 Uniformes) con su cantidad de personas. Muestran las **2 primeras personas
+de mi sede** (si en mi sede no hay nadie, de todas las sedes) y "Ver todas (n)" a la pantalla completa de esa
+categoría. Mientras no se toque una pestaña, se abre la primera categoría que tenga coincidencias
+(`models/HomeMatchesModel.js` junta los modelos de cada categoría y recuerda la pestaña elegida).
+Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
+y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 | Sección | Ruta | Quiénes |
 |---|---|---|
