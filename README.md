@@ -125,6 +125,17 @@ Lista de quienes entraron a la escuela (por nombre de Google), con buscador y bo
 
 Archivos: `repositories/MemberRepository.js` → `models/MembersAdminModel.js` → `views/MembersView.js` → `controllers/AdminMembersController.js` (+ `views/adminNav.js`).
 
+## Vendo uniformes (#/uniformes/vendo)
+Arriba, **Publicar una prenda** (colapsable): se elige en orden **categoría → artículo → talle → estado**
+(Nuevo / Muy bien / Bien); cada paso aparece cuando se completó el anterior y cambiar uno borra los siguientes.
+Todos son obligatorios; además hay una **nota libre** opcional de hasta 255 caracteres. Cada publicación es
+**una prenda de un talle** (el talle tiene que ser uno de los que cargó el admin; la base lo valida).
+Después de publicar queda elegida la misma prenda, por si se quiere publicar otro talle.
+Abajo, **Mis uniformes publicados**, agrupados por categoría y colapsables, con Disponible / Reservado / Vendido
+y Quitar (un solo click, sin confirmación, como en Vendo libros).
+
+Archivos: `repositories/UniformOfferRepository.js` → `models/UniformsSellModel.js` → `views/UniformsSellView.js` → `controllers/UniformsSellController.js`.
+
 ## Vendo (#/vendo)
 
 La mamá elige grado y toca **"Lo vendo"** en los libros del catálogo que quiere pasar.
@@ -148,8 +159,8 @@ Archivos: `repositories/WantRepository.js` → `models/SearchModel.js` → `view
 
 En el inicio, arriba hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
 **Compro** y **Vendo** (`CATEGORIES` en `views/HomeView.js`; a dónde lleva cada botón, en `HomeController.SHOP_ROUTES`).
-Compro/Vendo uniformes (`#/uniformes/compro`, `#/uniformes/vendo`) por ahora muestran una pantalla provisoria
-"Muy pronto" (`UniformsSoonController` + `ComingSoonView`).
+Compro uniformes (`#/uniformes/compro`) por ahora muestra una pantalla provisoria "Muy pronto"
+(`UniformsSoonController` + `ComingSoonView`).
 
 Debajo de esas filas, hay dos secciones con las **2 primeras personas de mi sede**
 (si en mi sede no hay nadie, de todas las sedes) y un "Ver más" a la pantalla completa:
@@ -189,7 +200,7 @@ Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón).
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes).
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
@@ -201,6 +212,7 @@ Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `00
 | `grades` | Grados de cada escuela | admin |
 | `books` | Catálogo por grado: título, autor, editorial y precio estimado | admin |
 | `uniform_items` | Catálogo de uniformes por escuela: categoría, artículo, talles (`text[]`) y precio de referencia | admin |
+| `uniform_offers` | "Vendo uniformes": artículo + talle + estado (`new`/`very_good`/`good`) + nota (≤255) + disponibilidad | la vendedora |
 | `offers` | "Vendo": libro del catálogo que ofrece una mamá (`available`/`reserved`/`sold`) | la vendedora |
 | `wants` | "Busco": libros que necesita una mamá | la propia usuaria |
 | `contacts` | Registro de cada contacto por publicación | vía `contact_seller()` / `contact_buyer()` |

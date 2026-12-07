@@ -3,15 +3,11 @@
 En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
 ## 1. Uniformes: compra-venta (en curso, pedido de Lucho 7/12/2026)
-Hecho: **paso 1**, Administrar › Uniformes (catálogo de artículos: categoría, artículo, talles, precio de referencia),
-en `develop`; inicio con filas Libros / Uniformes y botones Compro / Vendo (los de uniformes, por ahora a una
-pantalla "Muy pronto"). Falta, en este orden:
-1. Pruebas en https://dev.otramano.com.ar (los 48 artículos reales de St John's ya están cargados con el SQL 016).
-   Producción, cuando Lucho lo pida: ahí se crean la tabla y los artículos solos.
-2. **Vendo uniformes:** la familia elige artículo + talle (y estado: nuevo / usado) de lo que cargó el admin.
-3. **Compro uniformes:** la familia marca artículo + talle que necesita.
-4. Coincidencias por artículo y talle en el inicio, y contacto por WhatsApp como con los libros (conversaciones).
-Para definir con Lucho: ¿se publica una prenda por talle o varias juntas?
+Hecho, en `develop`: Administrar › Uniformes (catálogo, 48 artículos reales de St John's con SQL 016/017),
+inicio con filas Libros / Uniformes, y **Vendo uniformes** (SQL 018). Falta, en este orden:
+1. **Compro uniformes:** la familia marca artículo + talle que necesita (hoy el botón lleva a "Muy pronto").
+2. Coincidencias de uniformes por artículo y talle en el inicio, y contacto por WhatsApp como con los libros (conversaciones).
+3. Pruebas en https://dev.otramano.com.ar. Producción, cuando Lucho lo pida: ahí se crean las tablas y los artículos solos.
 (Sedes: definido, no se distinguen; ver DECISIONES.)
 
 ## 2. Dominio otramano.com.ar (en curso)

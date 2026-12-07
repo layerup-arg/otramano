@@ -32,6 +32,10 @@ reescribe dejando el motivo.
   - Se ve lo que marcó la otra persona, como información.
   - Cerrar cierra solo mi lado; lo no marcado queda ignorado.
   - "Lo compré" saca el libro de Compro; "Lo vendí" pasa la publicación a vendida.
+- **Vendo uniformes (7/12/2026, definido por Lucho):** se elige en orden categoría → artículo → talle → estado
+  (Nuevo / Muy bien / Bien), todos obligatorios, más una nota libre de hasta 255 caracteres. **Una publicación =
+  una prenda de un talle.** Carga arriba y mis publicaciones abajo, agrupadas por categoría y colapsables.
+  Disponible / Reservado / Vendido y Quitar como en Vendo libros (un click, sin confirmar).
 - **Inicio con una fila por categoría (7/12/2026, diseño de Lucho):** el espacio de Compro/Vendo libros pasa a ser
   una fila por categoría (Libros, Uniformes) con sus botones Compro y Vendo. Sumar una categoría = sumar una fila.
 - **Inicio = coincidencias:** arriba las filas Compro/Vendo por categoría, después

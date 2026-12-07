@@ -66,3 +66,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Administrar › Uniformes: alta arriba y categorías colapsables.
 34. **Inicio por categorías (7/12/2026):** filas Libros y Uniformes con Compro / Vendo; los de uniformes llevan a
     una pantalla provisoria "Muy pronto". Primero en `develop`.
+35. **Vendo uniformes (7/12/2026):** pantalla `#/uniformes/vendo` y tabla `uniform_offers` con RLS y validación del
+    talle (`018_vendo_uniformes.sql`, probado en Postgres local). Primero en `develop`.
