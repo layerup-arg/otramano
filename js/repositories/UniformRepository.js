@@ -17,18 +17,29 @@ export class UniformRepository {
       school_id: `eq.${schoolId}`,
       order: 'category.asc,name.asc',
     });
-    return rows.map(UniformRepository.#fromRow);
+    return rows.map(UniformRepository.fromRow);
+  }
+
+  /** Solo los artículos visibles para las familias (para Vendo / Compro uniformes). */
+  async getActiveItems(schoolId) {
+    const rows = await this.api.select('uniform_items', {
+      select: 'id,category,name,sizes,reference_price,active',
+      school_id: `eq.${schoolId}`,
+      active: 'eq.true',
+      order: 'category.asc,name.asc',
+    });
+    return rows.map(UniformRepository.fromRow);
   }
 
   /** @param {{category: string, name: string, sizes: string[], referencePrice: number|null}} item */
   async addItem(schoolId, item) {
     const [row] = await this.api.insert('uniform_items', { school_id: schoolId, ...UniformRepository.#toRow(item) });
-    return UniformRepository.#fromRow(row);
+    return UniformRepository.fromRow(row);
   }
 
   async updateItem(id, changes) {
     const [row] = await this.api.update('uniform_items', { id: `eq.${id}` }, UniformRepository.#toRow(changes));
-    return row ? UniformRepository.#fromRow(row) : null;
+    return row ? UniformRepository.fromRow(row) : null;
   }
 
   deleteItem(id) {
@@ -36,7 +47,8 @@ export class UniformRepository {
   }
 
   // ---------- Traducción app ↔ base ----------
-  static #fromRow(r) {
+  /** Fila de la base → artículo de la app (lo usa también UniformOfferRepository). */
+  static fromRow(r) {
     return {
       id: r.id,
       category: r.category,

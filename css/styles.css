@@ -399,3 +399,14 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .shop-btn.buy{background:#FCF0D2}
 .shop-btn.sell{background:#FDE6DF}
 @media(max-width:380px){.shop-btn{padding:.6rem .75rem;font-size:.88rem}.shop-row{gap:.55rem}}
+
+/* VENDO UNIFORMES: pasos en orden (categoría → artículo → talle → estado) */
+.uniform-sell{display:grid;gap:.9rem}
+.sell-step{display:flex;gap:.7rem;align-items:flex-start}
+.sell-step-n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:800;font-size:.8rem;margin-top:.1rem}
+.step-body{flex:1;min-width:0;display:grid;gap:.4rem}
+.pick-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.sell-note{display:grid;gap:.3rem}
+.note-count{justify-self:end}
+.sell-note-text{font-style:italic}
+.uniform-sell .btn[type=submit]{justify-self:start}

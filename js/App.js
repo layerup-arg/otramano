@@ -12,6 +12,7 @@ import { OfferRepository } from './repositories/OfferRepository.js';
 import { WantRepository } from './repositories/WantRepository.js';
 import { MemberRepository } from './repositories/MemberRepository.js';
 import { UniformRepository } from './repositories/UniformRepository.js';
+import { UniformOfferRepository } from './repositories/UniformOfferRepository.js';
 
 import { AppStatusModel } from './models/AppStatusModel.js';
 import { SessionModel } from './models/SessionModel.js';
@@ -28,6 +29,7 @@ import { ConversationController } from './controllers/ConversationController.js'
 import { ConversationsListController } from './controllers/ConversationsListController.js';
 import { MembersAdminModel } from './models/MembersAdminModel.js';
 import { UniformsAdminModel } from './models/UniformsAdminModel.js';
+import { UniformsSellModel } from './models/UniformsSellModel.js';
 
 import { LayoutView } from './views/LayoutView.js';
 
@@ -37,6 +39,7 @@ import { AdminController } from './controllers/AdminController.js';
 import { AdminMembersController } from './controllers/AdminMembersController.js';
 import { AdminUniformsController } from './controllers/AdminUniformsController.js';
 import { UniformsSoonController } from './controllers/UniformsSoonController.js';
+import { UniformsSellController } from './controllers/UniformsSellController.js';
 import { SellController } from './controllers/SellController.js';
 import { SearchController } from './controllers/SearchController.js';
 import { MatchesController } from './controllers/MatchesController.js';
@@ -70,6 +73,7 @@ export class App {
       members: new MemberRepository(this.api),
       conversations: new ConversationRepository(this.api),
       uniforms: new UniformRepository(this.api),
+      uniformOffers: new UniformOfferRepository(this.api),
     };
 
     // Modelos compartidos
@@ -87,6 +91,7 @@ export class App {
       catalogAdmin: new CatalogAdminModel(this.repos.catalog),
       membersAdmin: new MembersAdminModel(this.repos.members),
       uniformsAdmin: new UniformsAdminModel(this.repos.uniforms),
+      uniformsSell: new UniformsSellModel({ uniformRepo: this.repos.uniforms, offerRepo: this.repos.uniformOffers }),
       sell: new SellModel({
         catalogRepo: this.repos.catalog,
         offerRepo: this.repos.offers,
@@ -141,7 +146,7 @@ export class App {
   }
 
   #registerRoutes() {
-    const { session, status, catalogAdmin, membersAdmin, uniformsAdmin, sell, search, matches, conversations } = this.models;
+    const { session, status, catalogAdmin, membersAdmin, uniformsAdmin, uniformsSell, sell, search, matches, conversations } = this.models;
     const { HAVE } = MatchesModel.MODE;
     // Coincidencias: 'tienen' o 'necesitan'; cualquier otra cosa (links viejos) → 'tienen'
     const matchesOf = mode => new MatchesController({ session, matches: matches[mode] ?? matches[HAVE] });
@@ -156,6 +161,7 @@ export class App {
     this.router.add('/admin/miembros', () => new AdminMembersController({ session, members: membersAdmin }));
     this.router.add('/vendo', () => new SellController({ session, sell }));
     this.router.add('/compro', () => new SearchController({ session, search }));
+    this.router.add('/uniformes/vendo', () => new UniformsSellController({ session, sell: uniformsSell }));
     this.router.add('/uniformes/:mode', ({ mode }) => new UniformsSoonController({ mode })); // provisorio
     this.router.add('/busco', () => new SearchController({ session, search })); // link viejo
     this.router.add('/coincidencias', () => matchesOf(HAVE));

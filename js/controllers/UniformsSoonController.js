@@ -2,8 +2,8 @@ import { Controller } from '../core/Controller.js';
 import { ComingSoonView } from '../views/ComingSoonView.js';
 
 /**
- * Compro / Vendo uniformes (#/uniformes/compro, #/uniformes/vendo).
- * Provisorio: muestra "Muy pronto" hasta que estén las pantallas de compra y venta.
+ * Compro uniformes (#/uniformes/compro). Vendo ya tiene su pantalla (UniformsSellController).
+ * Provisorio: muestra "Muy pronto" hasta que esté la pantalla de compra.
  */
 export class UniformsSoonController extends Controller {
   static TEXTS = Object.freeze({

@@ -20,3 +20,5 @@ psql -q -v ON_ERROR_STOP=1 -d $DB -f 001_base.sql 2>/dev/null
 psql -q -v ON_ERROR_STOP=1 -d $DB -f 002_modelo.sql
 psql -q -v ON_ERROR_STOP=1 -d $DB -f 015_uniformes.sql
 psql -q -d $DB -f tests/uniformes_test.sql
+psql -q -v ON_ERROR_STOP=1 -d $DB -f 018_vendo_uniformes.sql
+psql -q -d $DB -f tests/vendo_uniformes_test.sql
