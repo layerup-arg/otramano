@@ -62,3 +62,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Postgres local (`supabase/tests/uniformes_test.sql`). Primero en `develop`.
 33. **Uniformes de St John's (7/12/2026):** los 48 artículos de la lista de Lucho (13 categorías) cargados con
     `016_uniformes_st_johns.sql`, que se puede volver a correr sin duplicar. Primero en `develop`.
+    Correcciones de tipeo (Darwing → Darwin, Pantalon → Pantalón) en `017_uniformes_correcciones.sql`.
