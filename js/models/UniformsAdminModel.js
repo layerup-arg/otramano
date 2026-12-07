@@ -22,6 +22,8 @@ export class UniformsAdminModel extends Model {
       error: null,
     });
     this.repo = uniformRepo;
+    /** Categoría del último artículo agregado (para que la pantalla la abra). */
+    this.lastAddedCategory = null;
   }
 
   /** Nombres de categoría ya usados, en orden alfabético (para sugerir al escribir). */
@@ -61,6 +63,7 @@ export class UniformsAdminModel extends Model {
     if (!item) return false;
     try {
       await this.repo.addItem(this.state.schoolId, item);
+      this.lastAddedCategory = item.category;
       this.setState({ notice: `"${item.name}" agregado a ${item.category}`, error: null });
       await this.#reload();
       return true;

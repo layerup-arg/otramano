@@ -62,7 +62,10 @@ export class AdminUniformsController extends Controller {
 
     v.onAction('school', ({ value }) => u.load(value));
     v.onAction('add-item', async ({ category, name, sizes, price }) => {
-      if (await u.addItem({ category, name, sizes, price })) v.clearAddForm();
+      if (await u.addItem({ category, name, sizes, price })) {
+        v.clearAddForm();
+        v.openCategory(u.lastAddedCategory);   // mostrar dónde quedó
+      }
     });
     v.onAction('edit', ({ id }) => u.startEdit(id));
     v.onAction('cancel-edit', () => u.cancelEdit());
