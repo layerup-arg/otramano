@@ -1,15 +1,16 @@
 import { View } from '../core/View.js';
 import { esc } from '../utils/html.js';
 import { bookInfo } from './bookInfo.js';
-import { ROLE, formatDate } from './conversationCard.js';
+import { uniformInfo } from './uniformInfo.js';
+import { ROLE, formatDate, itemsTitle } from './conversationCard.js';
 
 /**
- * Detalle de una conversación (#/conversacion/:id).
- * Abierta: marcar libro por libro, "compré/vendí todo", cerrar, abrir WhatsApp.
+ * Detalle de una conversación (#/conversacion/:id). Puede tener libros y prendas de uniforme.
+ * Abierta: marcar uno por uno, "compré/vendí todo", cerrar, abrir WhatsApp.
  * Cerrada: solo historial (comprado / vendido / ignorado).
  *
  * Acciones que emite:
- *   'mark' {book, done}  ·  'mark-all'  ·  'close'  ·  'whatsapp'
+ *   'mark' {key, done}   (key del libro o la prenda, ver ConversationsModel)  ·  'mark-all'  ·  'close'  ·  'whatsapp'
  */
 export class ConversationView extends View {
   template({ conv, loading, error, notice, busy, gradeNames }) {
@@ -25,7 +26,7 @@ export class ConversationView extends View {
     const r = ROLE[conv.role];
     const first = conv.other.name.split(' ')[0];
     const closed = Boolean(conv.closedAt);
-    const pending = conv.books.filter(b => b.mine !== 'done').length;
+    const pending = conv.items.filter(i => i.mine !== 'done').length;
     const isBusy = key => busy === `${conv.id}:${key}`;
     const anyBusy = Boolean(busy);
 
@@ -52,17 +53,17 @@ export class ConversationView extends View {
 
       <section class="panel">
         <div class="panel-head">
-          <h2>Libros solicitados</h2>
+          <h2>${itemsTitle(conv.counts)}</h2>
           <span class="panel-head-right">
             <span class="muted">${closed
-              ? `${conv.doneCount} de ${conv.books.length} ${r.counted}`
-              : `${r.counted[0].toUpperCase() + r.counted.slice(1)}: ${conv.doneCount} de ${conv.books.length}`}</span>
+              ? `${conv.doneCount} de ${conv.items.length} ${r.counted}`
+              : `${r.counted[0].toUpperCase() + r.counted.slice(1)}: ${conv.doneCount} de ${conv.items.length}`}</span>
             ${!closed && pending ? `
               <button class="btn btn-light sm" data-action="mark-all" ${anyBusy ? 'disabled' : ''}>${isBusy('all') ? 'Guardando…' : r.all}</button>` : ''}
           </span>
         </div>
         <ul class="book-list">
-          ${conv.books.map(b => this.#row(b, conv, r, first, closed, isBusy(b.id), anyBusy, gradeNames)).join('')}
+          ${conv.items.map(i => this.#row(i, conv, r, first, closed, isBusy(i.key), anyBusy, gradeNames)).join('')}
         </ul>
       </section>
 
@@ -71,16 +72,13 @@ export class ConversationView extends View {
           <button class="btn btn-light block" data-action="close" ${anyBusy ? 'disabled' : ''}>
             ${isBusy('close') ? 'Cerrando…' : '✓ Cerrar conversación'}
           </button>
-          <small class="muted">La das por concluida: pasa a "Conversaciones finalizadas". Los libros que no marcaste quedan como ignorados. Solo cambia tu lado, no el de ${esc(first)}.</small>
+          <small class="muted">La das por concluida: pasa a "Conversaciones finalizadas". Lo que no marcaste queda como ignorado. Solo cambia tu lado, no el de ${esc(first)}.</small>
         </div>`}`;
   }
 
   #row(b, conv, r, first, closed, busy, anyBusy, gradeNames) {
     const done = b.mine === 'done';
-    const tags = [
-      gradeNames[b.grade_id] ? `<span class="tag">${esc(gradeNames[b.grade_id])}</span>` : '',
-      b.theirs === 'done' ? `<span class="tag ok">${esc(first)} ${r.otherDone}</span>` : '',
-    ].join('');
+    const theirs = b.theirs === 'done' ? `<span class="tag ok">${esc(first)} ${r.otherDone}</span>` : '';
     let action;
     if (closed) {
       action = done
@@ -89,14 +87,21 @@ export class ConversationView extends View {
     } else if (done) {
       action = `
         <span class="conv-status done">✓ ${r.done}</span>
-        <button class="link-btn inline small" data-action="mark" data-book="${b.id}" data-done="false" ${anyBusy ? 'disabled' : ''}>${busy ? '…' : 'Deshacer'}</button>`;
+        <button class="link-btn inline small" data-action="mark" data-key="${esc(b.key)}" data-done="false" ${anyBusy ? 'disabled' : ''}>${busy ? '…' : 'Deshacer'}</button>`;
     } else {
-      action = `<button class="btn btn-primary sm" data-action="mark" data-book="${b.id}" data-done="true" ${anyBusy ? 'disabled' : ''}>${busy ? '…' : r.doneBtn}</button>`;
+      action = `<button class="btn btn-primary sm" data-action="mark" data-key="${esc(b.key)}" data-done="true" ${anyBusy ? 'disabled' : ''}>${busy ? '…' : r.doneBtn}</button>`;
     }
     return `
       <li class="book-row sell-row ${done ? 'is-mine' : ''}">
-        <div class="book-main">${bookInfo(b, { tags })}</div>
+        <div class="book-main">${this.#info(b, theirs, gradeNames)}</div>
         <div class="sell-actions">${action}</div>
       </li>`;
+  }
+
+  /** Libro o prenda, con la marca de la otra persona como etiqueta. */
+  #info(item, theirs, gradeNames) {
+    if (item.kind === 'uniform') return uniformInfo(item, { tags: theirs });
+    const grade = gradeNames[item.grade_id] ? `<span class="tag">${esc(gradeNames[item.grade_id])}</span>` : '';
+    return bookInfo(item, { tags: grade + theirs });
   }
 }

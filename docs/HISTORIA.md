@@ -75,3 +75,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     (coinciden prenda y talle) y contacto por WhatsApp (`020_contacto_uniformes.sql`). Links "¿Quién tiene tus …?" en
     Compro y "¿Quién necesita tus …?" en Vendo, de libros y de uniformes. Las coincidencias pasan a una base común
     (`BaseMatchesModel`) con una hija por categoría. El inicio todavía no muestra uniformes. Primero en `develop`.
+38. **Conversaciones con uniformes (7/12/2026):** "Iniciar contacto" por uniformes crea o suma a la conversación
+    (tabla `conversation_uniforms`, `021_conversaciones_uniformes.sql`). Una conversación puede tener libros y
+    prendas; "Lo compré" / "Lo vendí" funcionan igual. Primero en `develop`.

@@ -1,6 +1,7 @@
 /**
- * Conversaciones entre comprador y vendedor (`conversations`, `conversation_books`).
- * Solo se leen directo; todo cambio pasa por las funciones de la base (SQL 012).
+ * Conversaciones entre comprador y vendedor (`conversations`, con sus libros en `conversation_books`
+ * y sus prendas de uniforme en `conversation_uniforms`).
+ * Solo se leen directo; todo cambio pasa por las funciones de la base (SQL 012 y 021).
  */
 export class ConversationRepository {
   /** @param {import('../core/ApiClient.js').ApiClient} api */
@@ -8,7 +9,7 @@ export class ConversationRepository {
     this.api = api;
   }
 
-  /** Mis conversaciones en la escuela, con los nombres de los dos y sus libros. */
+  /** Mis conversaciones en la escuela, con los nombres de los dos, sus libros y sus prendas. */
   getMine(schoolId) {
     return this.api.select('conversations', {
       select: [
@@ -16,6 +17,7 @@ export class ConversationRepository {
         'buyer:profiles!conversations_buyer_id_fkey(full_name)',
         'seller:profiles!conversations_seller_id_fkey(full_name)',
         'books:conversation_books(book_id,buyer_status,seller_status,added_at,book:books(id,title,author,publisher,estimated_price,language,grade_id))',
+        'uniforms:conversation_uniforms(item_id,size,buyer_status,seller_status,added_at,item:uniform_items(id,category,name,sizes,reference_price))',
       ].join(','),
       school_id: `eq.${schoolId}`,
       order: 'updated_at.desc',
@@ -27,7 +29,14 @@ export class ConversationRepository {
     return this.api.rpc('mark_conversation_book', { p_conv: Number(conversationId), p_book: Number(bookId), p_done: Boolean(done) });
   }
 
-  /** Marca (o desmarca) todos los libros de mi lado. */
+  /** Marca (o desmarca) una prenda (artículo + talle) de mi lado: "lo compré" / "lo vendí". */
+  markUniform(conversationId, itemId, size, done) {
+    return this.api.rpc('mark_conversation_uniform', {
+      p_conv: Number(conversationId), p_item: Number(itemId), p_size: String(size), p_done: Boolean(done),
+    });
+  }
+
+  /** Marca (o desmarca) todos los libros y prendas de mi lado. */
   markAll(conversationId, done) {
     return this.api.rpc('mark_conversation_all', { p_conv: Number(conversationId), p_done: Boolean(done) });
   }

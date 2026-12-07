@@ -26,3 +26,9 @@ psql -q -v ON_ERROR_STOP=1 -d $DB -f 019_compro_uniformes.sql
 psql -q -d $DB -f tests/compro_uniformes_test.sql
 psql -q -v ON_ERROR_STOP=1 -d $DB -f 020_contacto_uniformes.sql
 psql -q -d $DB -f tests/contacto_uniformes_test.sql
+for f in 003_datos_st_johns 005_autor_editorial 007_contactar_vendedor 008_idioma 009_sedes 010_contactar_comprador 012_conversaciones; do
+  psql -q -v ON_ERROR_STOP=1 -d $DB -f $f.sql >/dev/null 2>&1 || true
+done
+psql -q -v ON_ERROR_STOP=1 -d $DB -f 012_conversaciones.sql
+psql -q -v ON_ERROR_STOP=1 -d $DB -f 021_conversaciones_uniformes.sql
+psql -q -d $DB -f tests/conversaciones_uniformes_test.sql

@@ -6,8 +6,8 @@ En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 Hecho, en `develop`: Administrar › Uniformes (catálogo, 48 artículos reales de St John's con SQL 016/017),
 inicio con filas Libros / Uniformes, **Vendo uniformes** (SQL 018), **Compro uniformes** (SQL 019) y
 **Quién tiene / necesita tus uniformes** por prenda y talle, con contacto por WhatsApp (SQL 020), con links desde
-Compro y Vendo. Falta, en este orden:
-1. Inicio con varias categorías (Lucho lo va a definir) y conversaciones de uniformes (hoy el contacto no crea conversación).
+Compro y Vendo, y **conversaciones** con prendas (SQL 021). Falta, en este orden:
+1. Inicio con varias categorías (Lucho lo va a definir).
 2. Pruebas en https://dev.otramano.com.ar. Producción, cuando Lucho lo pida: ahí se crean las tablas y los artículos solos.
 (Sedes: definido, no se distinguen; ver DECISIONES.)
 

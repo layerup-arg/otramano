@@ -43,7 +43,10 @@ reescribe dejando el motivo.
 - **Coincidencias de uniformes (7/12/2026, Lucho):** cada pantalla de compra tiene el link "¿Quién tiene tus …?" y
   cada una de venta "¿Quién necesita tus …?", a las coincidencias de SU categoría (libros o uniformes). En uniformes
   coinciden la **misma prenda y el mismo talle**. El inicio por ahora no cambia: Lucho va a rediseñarlo para varias
-  categorías. El contacto de uniformes todavía no crea conversación.
+  categorías.
+- **Conversaciones con uniformes (7/12/2026, Lucho: "es la misma mecánica"):** iniciar contacto por uniformes crea o
+  suma a la conversación como con los libros. Se eligió **una sola conversación por comprador y vendedor**, con libros
+  y prendas juntos, en vez de conversaciones separadas por categoría: es la misma relación entre dos familias.
 - **Inicio con una fila por categoría (7/12/2026, diseño de Lucho):** el espacio de Compro/Vendo libros pasa a ser
   una fila por categoría (Libros, Uniformes) con sus botones Compro y Vendo. Sumar una categoría = sumar una fila.
 - **Inicio = coincidencias:** arriba las filas Compro/Vendo por categoría, después

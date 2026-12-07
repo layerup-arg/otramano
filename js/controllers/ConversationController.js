@@ -29,7 +29,7 @@ export class ConversationController extends Controller {
     this.view = new ConversationView(container);
     const m = this.conversations;
 
-    this.view.onAction('mark', ({ book, done }) => m.mark(this.id, book, done === 'true'));
+    this.view.onAction('mark', ({ key, done }) => m.mark(this.id, key, done === 'true'));
     this.view.onAction('mark-all', () => m.markAll(this.id));
     this.view.onAction('close', () => this.#close());
     this.view.onAction('whatsapp', () => this.#whatsapp());
@@ -53,10 +53,11 @@ export class ConversationController extends Controller {
     const conv = this.conversations.byId(this.id);
     if (!conv) return;
     const r = ROLE[conv.role];
-    const ignored = conv.books.length - conv.doneCount;
+    const n = conv.items.length;
+    const ignored = n - conv.doneCount;
     const ok = await modal.confirm({
       title: `¿Cerrar la conversación con ${conv.other.name.split(' ')[0]}?`,
-      message: `Marcaste ${conv.doneCount} de ${conv.books.length} libros como ${r.counted}.`
+      message: `Marcaste ${conv.doneCount} de ${n} como ${r.counted}.`
         + (ignored ? ` ${ignored === 1 ? 'El otro queda' : `Los otros ${ignored} quedan`} como ignorado${ignored === 1 ? '' : 's'}.` : '')
         + '\nVa a pasar a "Conversaciones finalizadas" y ya no se puede cambiar.',
       confirmLabel: 'Cerrar conversación',
