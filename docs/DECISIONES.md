@@ -38,6 +38,8 @@ reescribe dejando el motivo.
   Disponible / Reservado / Vendido y Quitar como en Vendo libros (un click, sin confirmar).
   Formulario compacto (Lucho): se abre con el botón "Publicar una prenda", talles y estado con botones, comentario
   detrás de "+ Agregar comentario", y al publicar se limpia y se cierra.
+- **Compro uniformes (7/12/2026, Lucho):** igual que Vendo pero sin estado ni comentario (categoría → artículo →
+  talle). No se puede buscar dos veces la misma prenda y talle. Código compartido por herencia (`UniformPicker*`).
 - **Inicio con una fila por categoría (7/12/2026, diseño de Lucho):** el espacio de Compro/Vendo libros pasa a ser
   una fila por categoría (Libros, Uniformes) con sus botones Compro y Vendo. Sumar una categoría = sumar una fila.
 - **Inicio = coincidencias:** arriba las filas Compro/Vendo por categoría, después
