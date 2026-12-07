@@ -83,10 +83,10 @@ a.btn{text-decoration:none}
 .hero .alert{margin-left:1rem}
 
 /* PANEL (logueada) */
-.hello{padding:.8rem 0 .2rem}
+.hello{padding:.6rem 0 .2rem;display:flex;align-items:baseline;flex-wrap:wrap;column-gap:.6rem}
 .hello-kicker{font-size:.8rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--tomato)}
-.hello h1{font-family:'Fraunces',serif;font-weight:800;font-size:2rem;letter-spacing:-.02em}
-.hello p{color:var(--ink2)}
+.hello h1{font-family:'Fraunces',serif;font-weight:800;font-size:1.5rem;letter-spacing:-.02em}
+.hello p{color:var(--ink2);font-size:.95rem}
 
 /* TARJETA / FORMULARIOS */
 .card{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:1.6rem 1.3rem;margin-top:1rem}
@@ -351,7 +351,7 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 /* Inicio en celular */
 @media(max-width:620px){
   .hello{margin-top:.2rem}
-  .hello h1{font-size:1.7rem}
+  .hello h1{font-size:1.35rem}
   .home-matches{margin-top:1.2rem}
 }
 
