@@ -52,3 +52,29 @@ Ejemplo de la notificación (datos inventados):
 - **Apagarlo:** `select cron.unschedule('reporte-diario-otramano');`
 - **Ver si corrió:** `select * from cron.job_run_details order by start_time desc limit 5;`
   y la respuesta de ntfy en `select * from net._http_response order by created desc limit 5;`
+
+## Segundo reporte: libros por sede (18 h)
+
+Todos los días a las **18 h (Argentina)** llega otra notificación, **📚 Libros por sede**, al mismo tema de ntfy.
+Lo hace el SQL `supabase/022_reporte_libros_sedes.sql` (tarea de cron `reporte-libros-sedes`, `0 21 * * *`).
+Por cada sede y cada grado dice cuántos libros se **buscan** (Compro) y cuántos hay **en venta** (Vendo, solo los
+disponibles). La sede de un libro es la que eligió la familia que lo busca o lo vende; si no eligió, va en
+"Sin sede". Solo cantidades, nunca nombres.
+
+Ejemplo (datos inventados):
+
+```
+📚 Libros por sede · 07/12
+📍 Pilar (🔎 12 · 📚 9)
+• Grade 1: 🔎 5 · 📚 3
+• Grade 2: 🔎 7 · 📚 6
+
+📍 Sin sede (🔎 2 · 📚 0)
+• Grade 1: 🔎 2 · 📚 0
+
+🔎 buscados (Compro) · 📚 en venta (Vendo)
+```
+
+- **Correr uno ya:** `select public.enviar_reporte_libros_sedes();` (ver el texto sin mandarlo:
+  `select public.reporte_libros_sedes_texto();`)
+- **Apagarlo:** `select cron.unschedule('reporte-libros-sedes');`
