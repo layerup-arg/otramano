@@ -78,3 +78,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 38. **Conversaciones con uniformes (7/12/2026):** "Iniciar contacto" por uniformes crea o suma a la conversación
     (tabla `conversation_uniforms`, `021_conversaciones_uniformes.sql`). Una conversación puede tener libros y
     prendas; "Lo compré" / "Lo vendí" funcionan igual. Primero en `develop`.
+39. **Inicio con coincidencias por categoría (7/12/2026):** bloques "Tienen lo que buscás" y "Buscan lo que vendés"
+    con pestañas Libros / Uniformes (`HomeMatchesModel`, categorías en `js/categories.js`). Primero en `develop`.

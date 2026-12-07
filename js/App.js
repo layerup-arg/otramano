@@ -25,6 +25,8 @@ import { SellModel } from './models/SellModel.js';
 import { SearchModel } from './models/SearchModel.js';
 import { MatchesModel } from './models/MatchesModel.js';
 import { UniformMatchesModel } from './models/UniformMatchesModel.js';
+import { HomeMatchesModel } from './models/HomeMatchesModel.js';
+import { CATEGORIES } from './categories.js';
 import { ConversationsModel } from './models/ConversationsModel.js';
 import { ConversationRepository } from './repositories/ConversationRepository.js';
 import { ConversationController } from './controllers/ConversationController.js';
@@ -135,6 +137,11 @@ export class App {
       [UniformMatchesModel.MODE.HAVE]: new UniformMatchesModel({ mode: UniformMatchesModel.MODE.HAVE, ...uniformMatchDeps }),
       [UniformMatchesModel.MODE.NEED]: new UniformMatchesModel({ mode: UniformMatchesModel.MODE.NEED, ...uniformMatchDeps }),
     };
+    // Inicio: las coincidencias de todas las categorías, con pestañas (la clave es el id de js/categories.js)
+    this.models.homeMatches = new HomeMatchesModel({
+      categories: CATEGORIES,
+      models: { libros: this.models.matches, uniformes: this.models.uniformMatches },
+    });
   }
 
   async start() {
@@ -163,7 +170,7 @@ export class App {
   }
 
   #registerRoutes() {
-    const { session, status, catalogAdmin, membersAdmin, uniformsAdmin, uniformsSell, uniformsBuy, sell, search, matches, uniformMatches, conversations } = this.models;
+    const { session, status, catalogAdmin, membersAdmin, uniformsAdmin, uniformsSell, uniformsBuy, sell, search, matches, uniformMatches, homeMatches, conversations } = this.models;
     const { HAVE } = MatchesModel.MODE;
     // Coincidencias: 'tienen' o 'necesitan'; cualquier otra cosa (links viejos) → 'tienen'
     const matchesOf = mode => new MatchesController({ session, matches: matches[mode] ?? matches[HAVE] });
@@ -171,7 +178,7 @@ export class App {
       session, matches: uniformMatches[mode] ?? uniformMatches[HAVE], ViewClass: UniformMatchesView,
     });
 
-    this.router.add('/', () => new HomeController({ session, status, matches, conversations }));
+    this.router.add('/', () => new HomeController({ session, status, homeMatches, conversations }));
     this.router.add('/conversacion/:id', ({ id }) => new ConversationController({ id, session, conversations }));
     this.router.add('/conversaciones/finalizadas', () => new ConversationsListController({ session, conversations }));
     this.router.add('/unirme', () => new JoinController({ session }));
