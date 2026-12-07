@@ -12,7 +12,7 @@ class FinishedListView extends View {
       <div class="page-head">
         <div>
           <h1 class="page-title">Conversaciones finalizadas</h1>
-          <p class="page-lead">Tu historial. Tocá una para ver qué libros compraste, vendiste o quedaron sin concretar.</p>
+          <p class="page-lead">Tu historial. Tocá una para ver qué compraste, vendiste o quedó sin concretar.</p>
         </div>
       </div>
       ${error ? `<div class="alert" role="alert">${esc(error)}</div>` : ''}

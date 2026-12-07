@@ -195,7 +195,7 @@ venta **¿Quién necesita tus …?**, a las coincidencias de su categoría (`vie
 **Uniformes** (`#/uniformes/coincidencias/tienen` y `…/necesitan`): misma pantalla, pero coinciden **prenda y talle**
 (mis `uniform_wants` contra las `uniform_offers` disponibles de los demás, y al revés). Cada renglón muestra la prenda,
 la categoría, el talle y cómo está. El contacto usa `contact_uniform_seller` / `contact_uniform_buyer` (SQL `020`),
-que registran en `uniform_contacts` y devuelven el WhatsApp. Por ahora no crean conversaciones ni aparecen en el inicio.
+que registran en `uniform_contacts`, crean o suman a la conversación (SQL `021`) y devuelven el WhatsApp. Por ahora no aparecen en el inicio.
 
 Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genérico) con dos hijas,
 `models/MatchesModel.js` (libros) y `models/UniformMatchesModel.js` (uniformes), un modelo por sentido → `views/MatchesView.js` (y su hija `UniformMatchesView.js`) y `views/HomeView.js`
@@ -205,6 +205,10 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
 
 - Se crean cuando cualquiera de los dos toca **Iniciar contacto** (`contact_seller` / `contact_buyer`).
   Si ya hay una conversación abierta entre ese comprador y ese vendedor, los libros nuevos se **suman** a esa.
+- **Uniformes** (SQL `021`): mismo funcionamiento. `contact_uniform_seller` / `contact_uniform_buyer` suman las prendas
+  (artículo + talle) a la conversación abierta entre los dos, así que una conversación puede tener libros y prendas.
+  "Lo compré" saca la prenda de Compro uniformes (`uniform_wants`); "Lo vendí" pasa a vendida la publicación por la
+  que se contactaron (o, si ya no está, otra igual del vendedor). Deshacer vuelve todo atrás.
 - En el inicio: **💬 Conversaciones iniciadas** (arriba de "Quién tiene tus libros") y
   **✅ Conversaciones finalizadas** (abajo de "Quién necesita tus libros", las 2 últimas + historial completo).
 - Detalle: cada uno marca **su** lado, libro por libro o todo junto, y puede desmarcar mientras esté abierta.
@@ -213,14 +217,17 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
   - Se ve, como información, lo que marcó la otra persona y si ya cerró su lado.
 - **Cerrar conversación** cierra solo mi lado; los libros sin marcar quedan como *ignorados*. No se reabre
   (salvo que alguien vuelva a contactar por libros nuevos: ahí se reabre para los dos).
-- Base: `conversations` + `conversation_books` (SQL `012`), solo lectura por RLS para las dos personas;
-  todo cambio pasa por `mark_conversation_book`, `mark_conversation_all`, `close_conversation`, `conversation_contact`.
+- Base: `conversations` + `conversation_books` (SQL `012`) + `conversation_uniforms` (SQL `021`), solo lectura por RLS
+  para las dos personas; todo cambio pasa por `mark_conversation_book`, `mark_conversation_uniform`,
+  `mark_conversation_all`, `close_conversation`, `conversation_contact`.
+- En el modelo cada conversación tiene `items` (libros y prendas, con `kind` y `key`) y `counts`; la vista dibuja cada
+  uno con `bookInfo` o `uniformInfo`.
 - Código: `ConversationRepository` → `ConversationsModel` → `ConversationView` / `conversationCard` →
   `ConversationController` / `ConversationsListController`.
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes), `019_compro_uniformes.sql` (uniformes que busca cada familia), `020_contacto_uniformes.sql` (contacto por WhatsApp en las coincidencias de uniformes).
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes), `019_compro_uniformes.sql` (uniformes que busca cada familia), `020_contacto_uniformes.sql` (contacto por WhatsApp en las coincidencias de uniformes), `021_conversaciones_uniformes.sql` (prendas en las conversaciones).
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
@@ -239,6 +246,7 @@ Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `00
 | `wants` | "Busco": libros que necesita una mamá | la propia usuaria |
 | `contacts` | Registro de cada contacto por publicación | vía `contact_seller()` / `contact_buyer()` |
 | `conversations` / `conversation_books` | Conversaciones comprador-vendedor y el estado de cada libro de cada lado | vía funciones (SQL 012) |
+| `conversation_uniforms` | Lo mismo para cada prenda (artículo + talle) de la conversación | vía funciones (SQL 021) |
 
 **Reglas (RLS):**
 - Grupo cerrado: todo se ve solo si sos miembro de esa escuela. Sin login no se ve nada.

@@ -1,7 +1,6 @@
-import { esc } from '../utils/html.js';
-import { formatPrice } from '../utils/format.js';
 import { MatchesView } from './MatchesView.js';
 import { UNIFORM_MATCH_TEXTS } from './matchTexts.js';
+import { uniformInfo } from './uniformInfo.js';
 
 /**
  * "Quién tiene tus uniformes" / "Quién necesita tus uniformes"
@@ -14,17 +13,6 @@ export class UniformMatchesView extends MatchesView {
   }
 
   itemInfo(e, s) {
-    const price = e.referencePrice != null
-      ? `<span class="book-price" title="Precio de referencia">${formatPrice(e.referencePrice)}</span>` : '';
-    return `
-      <span class="book-info">
-        <span class="book-title">👕 ${esc(e.name)}</span>
-        ${price}
-        <span class="book-byline">${esc(e.category)}</span>
-        <span class="book-tags">
-          <span class="size-tag">Talle ${esc(e.size)}</span>
-          ${e.condition ? `<span class="tag ok">${esc(s.conditionLabel(e.condition))}</span>` : ''}
-        </span>
-      </span>`;
+    return uniformInfo(e, { condition: e.condition ? s.conditionLabel(e.condition) : '' });
   }
 }
