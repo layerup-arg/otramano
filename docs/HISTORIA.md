@@ -80,3 +80,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     prendas; "Lo compré" / "Lo vendí" funcionan igual. Primero en `develop`.
 39. **Inicio con coincidencias por categoría (7/12/2026):** bloques "Tienen lo que buscás" y "Buscan lo que vendés"
     con pestañas Libros / Uniformes (`HomeMatchesModel`, categorías en `js/categories.js`). Primero en `develop`.
+40. **Diagrama del modelo de datos (7/12/2026):** `docs/MODELO_DATOS.md` con el diagrama entidad-relación (mermaid)
+    de todas las tablas hasta `022`, incluido uniformes, y una explicación corta por partes.
