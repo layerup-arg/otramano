@@ -9,6 +9,12 @@ import { SessionModel } from '../models/SessionModel.js';
  * si le falta la sede o el WhatsApp, a #/bienvenida.
  */
 export class HomeController extends Controller {
+  /** A dónde lleva cada botón Compro / Vendo del inicio. */
+  static SHOP_ROUTES = Object.freeze({
+    libros: { compro: '#/compro', vendo: '#/vendo' },
+    uniformes: { compro: '#/uniformes/compro', vendo: '#/uniformes/vendo' },
+  });
+
   /**
    * @param {object} deps
    * @param {SessionModel} deps.session
@@ -29,8 +35,9 @@ export class HomeController extends Controller {
     this.view = new HomeView(container);
 
     this.view.onAction('login', () => this.session.loginWithGoogle());
-    this.view.onAction('search', () => location.hash = '#/compro');
-    this.view.onAction('publish', () => location.hash = '#/vendo');
+    this.view.onAction('shop', ({ category, mode }) => {
+      location.hash = HomeController.SHOP_ROUTES[category]?.[mode] ?? '#/';
+    });
     this.view.onAction('open-match', ({ mode, id }) => {
       this.matches[mode].requestOpen(id);
       location.hash = `#/coincidencias/${mode}`;

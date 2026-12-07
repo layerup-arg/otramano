@@ -32,7 +32,9 @@ reescribe dejando el motivo.
   - Se ve lo que marcó la otra persona, como información.
   - Cerrar cierra solo mi lado; lo no marcado queda ignorado.
   - "Lo compré" saca el libro de Compro; "Lo vendí" pasa la publicación a vendida.
-- **Inicio = coincidencias:** arriba Compro y Vendo (tarjetas en la misma fila en celular), después
+- **Inicio con una fila por categoría (7/12/2026, diseño de Lucho):** el espacio de Compro/Vendo libros pasa a ser
+  una fila por categoría (Libros, Uniformes) con sus botones Compro y Vendo. Sumar una categoría = sumar una fila.
+- **Inicio = coincidencias:** arriba las filas Compro/Vendo por categoría, después
   "Conversaciones iniciadas", "Quién tiene tus libros", "Quién necesita tus libros" (2 primeros de mi sede, "Ver más")
   y "Conversaciones finalizadas". "Estado del sistema" solo lo ven los admins.
 - **Sedes:** cada escuela tiene sedes; cada familia elige la suya (preferencia, no restricción). Las coincidencias

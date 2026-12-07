@@ -146,7 +146,12 @@ Archivos: `repositories/WantRepository.js` → `models/SearchModel.js` → `view
 
 ## Coincidencias (inicio y #/coincidencias/…)
 
-En el inicio, debajo de Compro y Vendo, hay dos secciones con las **2 primeras personas de mi sede**
+En el inicio, arriba hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
+**Compro** y **Vendo** (`CATEGORIES` en `views/HomeView.js`; a dónde lleva cada botón, en `HomeController.SHOP_ROUTES`).
+Compro/Vendo uniformes (`#/uniformes/compro`, `#/uniformes/vendo`) por ahora muestran una pantalla provisoria
+"Muy pronto" (`UniformsSoonController` + `ComingSoonView`).
+
+Debajo de esas filas, hay dos secciones con las **2 primeras personas de mi sede**
 (si en mi sede no hay nadie, de todas las sedes) y un "Ver más" a la pantalla completa:
 
 | Sección | Ruta | Quiénes |
