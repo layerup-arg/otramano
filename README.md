@@ -105,6 +105,17 @@ título arriba, autor · editorial abajo, precio de referencia a la derecha.
 
 Archivos: `repositories/CatalogRepository.js` → `models/CatalogAdminModel.js` → `views/AdminView.js` → `controllers/AdminController.js`.
 
+### Administrar › Uniformes (#/admin/uniformes)
+Catálogo de artículos de uniforme de la escuela (primer paso del módulo de compra-venta de uniformes).
+Cada artículo tiene **categoría** (ej. Diario, Educación física), **artículo** (ej. Chomba), **talles disponibles**
+(se escriben separados por coma: `4, 6, 8, S, M`) y **precio de referencia** opcional.
+- Se ven agrupados por categoría; al escribir la categoría se sugieren las que ya existen (y si se escribe con otras
+  mayúsculas, se usa la existente para no partir el grupo).
+- No se repite el mismo artículo en la misma categoría (la app avisa y la base lo bloquea).
+- Editar, ocultar/mostrar a las familias y borrar, igual que los libros.
+
+Archivos: `repositories/UniformRepository.js` → `models/UniformsAdminModel.js` → `views/UniformsAdminView.js` → `controllers/AdminUniformsController.js`.
+
 ### Administrar › Miembros (#/admin/miembros)
 Lista de quienes entraron a la escuela (por nombre de Google), con buscador y botones **Hacer admin / Quitar admin**.
 - La escuela nunca queda sin admin: la app deshabilita el botón y la base lo bloquea (`004_un_admin_minimo.sql`).
@@ -171,7 +182,7 @@ Código: `models/MatchesModel.js` (un modelo por sentido) → `views/MatchesView
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h).
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes).
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|
@@ -182,6 +193,7 @@ Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `00
 | `school_members` | Quién pertenece a cada escuela, con qué rol (`admin`/`member`) y su sede (`campus_id`) | vía `join_school()` y `set_my_campus()` |
 | `grades` | Grados de cada escuela | admin |
 | `books` | Catálogo por grado: título, autor, editorial y precio estimado | admin |
+| `uniform_items` | Catálogo de uniformes por escuela: categoría, artículo, talles (`text[]`) y precio de referencia | admin |
 | `offers` | "Vendo": libro del catálogo que ofrece una mamá (`available`/`reserved`/`sold`) | la vendedora |
 | `wants` | "Busco": libros que necesita una mamá | la propia usuaria |
 | `contacts` | Registro de cada contacto por publicación | vía `contact_seller()` / `contact_buyer()` |
@@ -189,7 +201,7 @@ Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `00
 
 **Reglas (RLS):**
 - Grupo cerrado: todo se ve solo si sos miembro de esa escuela. Sin login no se ve nada.
-- Grados y libros: los ven los miembros, los editan solo admins.
+- Grados, libros y artículos de uniforme: los ven los miembros, los editan solo admins.
 - Cada mamá crea y borra solo sus propios "vendo" y "busco".
 - El WhatsApp nunca se lee directo: `contact_offer(id)` registra el contacto y recién ahí lo devuelve.
 

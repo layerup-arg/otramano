@@ -5,6 +5,15 @@ reescribe dejando el motivo.
 
 ## Producto
 
+- **Uniformes (7/12/2026, pedido de Lucho):** se suma la compra-venta de uniformes. Primer paso: en Administrar,
+  una sección **Uniformes** al lado de Libros donde el admin da de alta los artículos que las familias van a poder
+  elegir. Mismo criterio que los libros: **las familias no cargan artículos libres**, eligen del catálogo.
+  Cada artículo: categoría, artículo, talles disponibles y precio de referencia (opcional).
+  - Catálogo **por escuela** (no por grado ni por sede): el uniforme es el mismo para toda la escuela.
+  - La **categoría es un texto del artículo** (no una tabla aparte): se agrupan por ese texto y se sugieren las ya
+    usadas. Si más adelante hace falta ordenarlas a mano, se pasa a tabla.
+  - Los **talles son una lista por artículo** (`text[]`), en el orden en que los escribe el admin, porque mezclan
+    números y letras (4, 6, 8… S, M, L) y cada prenda tiene los suyos.
 - **Nombre: OtraMano** (dic 2026). "PasaLibro" ya existía. Lema: *"Los libros también pasan de grado."*
 - **Solo el comprador inicia desde "Quién tiene tus libros"**; el vendedor también puede escribir a quien necesita
   sus libros desde "Quién necesita tus libros" (`contact_buyer`). En Vendo se sacó "Ver quién los necesita":

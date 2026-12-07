@@ -388,3 +388,9 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .conv-status.ignored{background:var(--paper2);color:var(--muted)}
 .conv-close{display:grid;gap:.5rem;margin:1.2rem 0 1.5rem}
 .conv-close small{text-align:center;line-height:1.4}
+
+/* ADMINISTRAR › Uniformes */
+.uniform-summary{margin:0 0 .6rem}
+.size-tag{display:inline-grid;place-items:center;min-width:30px;padding:.1rem .45rem;border:1.5px solid var(--line);border-radius:8px;background:#fff;font-size:.78rem;font-weight:800;color:var(--ink2)}
+.book-row.is-hidden .size-tag{color:var(--muted)}
+.uniform-add{gap:.7rem}
