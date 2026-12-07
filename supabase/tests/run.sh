@@ -11,3 +11,12 @@ sed '/^create role/d' tests/mock_supabase.sql | psql -q -v ON_ERROR_STOP=1 -d $D
 psql -q -v ON_ERROR_STOP=1 -d $DB -f 001_base.sql 2>/dev/null
 psql -q -v ON_ERROR_STOP=1 -d $DB -f 002_modelo.sql
 psql -q -d $DB -f tests/rls_test.sql
+
+# Uniformes (015): base aparte, para no mezclar con el escenario de libros
+DB=otramano_test_uniformes
+psql -q -c "drop database if exists $DB" -c "create database $DB"
+sed '/^create role/d' tests/mock_supabase.sql | psql -q -v ON_ERROR_STOP=1 -d $DB
+psql -q -v ON_ERROR_STOP=1 -d $DB -f 001_base.sql 2>/dev/null
+psql -q -v ON_ERROR_STOP=1 -d $DB -f 002_modelo.sql
+psql -q -v ON_ERROR_STOP=1 -d $DB -f 015_uniformes.sql
+psql -q -d $DB -f tests/uniformes_test.sql

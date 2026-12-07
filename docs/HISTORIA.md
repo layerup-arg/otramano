@@ -57,3 +57,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     desarrollo), GitHub Actions `publicar.yml` y `nivelar.yml` y `docs/ENTORNOS.md`.
     Puesta en marcha el mismo día: Supabase `otramano-dev`, login de Google, Cloudflare Pages (`dev.otramano.com.ar`),
     secretos en GitHub, GitHub Pages por Actions, PR #6 mergeado y primera nivelación OK.
+32. **Uniformes, paso 1 (7/12/2026):** Administrar › Uniformes (alta, edición, ocultar y borrar artículos con
+    categoría, talles y precio de referencia). Tabla `uniform_items` con RLS (`015_uniformes.sql`), probada en
+    Postgres local (`supabase/tests/uniformes_test.sql`). Primero en `develop`.

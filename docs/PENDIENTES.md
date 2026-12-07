@@ -2,7 +2,17 @@
 
 En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
-## 1. Dominio otramano.com.ar (en curso)
+## 1. Uniformes: compra-venta (en curso, pedido de Lucho 7/12/2026)
+Hecho: **paso 1**, Administrar › Uniformes (catálogo de artículos: categoría, artículo, talles, precio de referencia),
+en `develop`. Falta, en este orden:
+1. Probarlo en https://dev.otramano.com.ar y cargar los artículos reales de St John's; con el "ok" de Lucho, a producción.
+2. **Vendo uniformes:** la familia elige artículo + talle (y estado: nuevo / usado) de lo que cargó el admin.
+3. **Compro uniformes:** la familia marca artículo + talle que necesita.
+4. Coincidencias por artículo y talle en el inicio, y contacto por WhatsApp como con los libros (conversaciones).
+Para definir con Lucho: ¿se publica una prenda por talle o varias juntas?
+(Sedes: definido, no se distinguen; ver DECISIONES.)
+
+## 2. Dominio otramano.com.ar (en curso)
 Hecho: registro en NIC.ar, registros DNS en Cloudflare, delegación en NIC.ar a Cloudflare (4/12/2026).
 Hecho el 4/12/2026: delegación publicada, dominio en GitHub Pages con **HTTPS forzado** (http y github.io redirigen
 a `https://otramano.com.ar/`), Supabase con Site URL `https://otramano.com.ar/` y Redirect URLs del dominio nuevo y de
@@ -23,7 +33,7 @@ Falta, en este orden:
    (Alternativa más cara: dominio propio en Supabase Auth, plan pago.)
 7. Actualizar README, CLAUDE.md, textos y el mensaje de WhatsApp con la URL nueva; probar el login de punta a punta.
 
-## 2. Mejoras opcionales
+## 3. Mejoras opcionales
 - **Reporte diario por ntfy:** SQL 013 corrido y tema cargado en el Vault (4/12/2026). Falta que Lucho y Laly
   se suscriban en la app ntfy (pasos en `docs/REPORTE_DIARIO.md`).
 - **Cache-busting:** que las familias no tengan que hacer Cmd+Shift+R después de cada publicación
@@ -32,7 +42,7 @@ Falta, en este orden:
 - Logo/ícono de la app (también sirve para redes y para la verificación de Google).
 - Voz del video: si se quiere más natural, grabar el guion con voz humana y reemplazar el audio.
 
-## 3. Crecimiento (ideas, sin decidir)
+## 4. Crecimiento (ideas, sin decidir)
 - Sumar otras escuelas (el modelo ya lo soporta: escuela + código + sedes + grados + catálogo).
 - Difusión en St John's: grupos de WhatsApp de cada grado, video "Cómo funciona", flyer.
 - Métricas simples para admins: familias activas, libros publicados, contactos, conversaciones cerradas.
