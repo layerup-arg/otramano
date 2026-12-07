@@ -69,3 +69,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 35. **Vendo uniformes (7/12/2026):** pantalla `#/uniformes/vendo` y tabla `uniform_offers` con RLS y validación del
     talle (`018_vendo_uniformes.sql`, probado en Postgres local). Primero en `develop`.
     Mismo día: formulario compacto (botón que lo abre, talles en grilla, se limpia y cierra al publicar).
+36. **Compro uniformes (7/12/2026):** pantalla `#/uniformes/compro` y tabla `uniform_wants` (`019_compro_uniformes.sql`).
+    Vendo y Compro uniformes pasan a compartir clases base (`UniformPickerModel/View/Controller`). Primero en `develop`.
