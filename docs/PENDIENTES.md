@@ -40,6 +40,9 @@ Falta, en este orden:
 - Voz del video: si se quiere más natural, grabar el guion con voz humana y reemplazar el audio.
 
 ## 4. Crecimiento (ideas, sin decidir)
-- Sumar otras escuelas (el modelo ya lo soporta: escuela + código + sedes + grados + catálogo).
+- Sumar otras escuelas (el modelo ya lo soporta: escuela + código + sedes + grados + catálogo). Antes de la segunda
+  escuela: en Uniformes, "Mis prendas" y "Uniformes que busco" muestran también las de otras escuelas si la familia
+  está en dos (los `getMine` de `uniform_offers`/`uniform_wants` no filtran por escuela; visto en el testing del
+  8/12/2026, Lucho decidió dejarlo para ese momento). También: reportes diarios por escuela.
 - Difusión en St John's: grupos de WhatsApp de cada grado, video "Cómo funciona", flyer.
 - Métricas simples para admins: familias activas, libros publicados, contactos, conversaciones cerradas.

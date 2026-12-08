@@ -92,3 +92,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 41. **Libros de secundaria (8/12/2026):** St John's suma 1° a 6° año (SQL 023, después de 6° grado). La grilla de
     Compro, Vendo y Administrar muestra 1°P..6°P y 1°S..6°S (en el celular, primaria arriba y secundaria abajo); el título
     dice "N° grado" o "N° año". Primero en `develop`. Los libros de cada año los carga un admin.
+42. **Testing completo antes de producción (8/12/2026):** base local con las 23 migraciones y la app de `develop`,
+    con familias inventadas en 2 escuelas: login, libros, uniformes, coincidencias, conversaciones, admin, sedes,
+    permisos (RLS) y celular/compu. Todo OK salvo la mezcla de escuelas en "Mis prendas" de Uniformes (anotada en
+    PENDIENTES, para la segunda escuela).
