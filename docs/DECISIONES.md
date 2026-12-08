@@ -44,6 +44,9 @@ reescribe dejando el motivo.
   cada una de venta "¿Quién necesita tus …?", a las coincidencias de SU categoría (libros o uniformes). En uniformes
   coinciden la **misma prenda y el mismo talle**. El inicio por ahora no cambia: Lucho va a rediseñarlo para varias
   categorías.
+- **Compro uniformes muestra lo publicado mientras elegís (8/12/2026, Lucho):** la lista se va filtrando por
+  categoría, artículo y talle, y se puede contactar directo desde ahí. "Publicar búsqueda" (con los 3 campos)
+  guarda la búsqueda para las coincidencias, como antes.
 - **Inicio con coincidencias por categoría (7/12/2026, diseño de Lucho):** dos bloques, "Tienen lo que buscás" y
   "Buscan lo que vendés", con una pestaña por categoría y su cantidad. "Buscan lo que vendés" muestra solo cuántas
   necesita (no "de tantas"). Se abre la primera categoría con coincidencias hasta que la persona elija.

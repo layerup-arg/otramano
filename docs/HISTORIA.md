@@ -87,3 +87,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Search Console (TXT en Cloudflare), Información de la marca completa en Google Cloud (dominios autorizados:
     otramano.com.ar y los dos de Supabase; se sacó github.io), verificación automática aprobada y marca publicada.
     Para entrar a Google Cloud hubo que activar la verificación en 2 pasos en la cuenta layerup.arg.
+40. **Compro uniformes con lo publicado (8/12/2026):** mientras se elige categoría, artículo y talle se listan las
+    prendas publicadas que coinciden, con "Contactar"; con los 3 campos, "Publicar búsqueda". Primero en `develop`.

@@ -8,6 +8,7 @@ import { Model } from '../core/Model.js';
  * Cada hija define:
  *   static STEPS            pasos obligatorios, en orden (elegir uno borra los que siguen)
  *   loadMine(userId)        mis prendas (cada una con .item y .size)
+ * y puede definir loadExtra({schoolId, userId, campusId}) → datos extra para el estado al cargar.
  */
 export class UniformPickerModel extends Model {
   static STEPS = Object.freeze(['category', 'itemId', 'size']);
@@ -74,15 +75,17 @@ export class UniformPickerModel extends Model {
    * @param {object} p
    * @param {string} p.schoolId
    * @param {string} p.userId
+   * @param {number|null} [p.campusId]  mi sede
    */
-  async load({ schoolId, userId }) {
+  async load({ schoolId, userId, campusId = null }) {
     this.setState({ schoolId, userId, loading: true, error: null, notice: null });
     try {
-      const [items, mine] = await Promise.all([
+      const [items, mine, extra] = await Promise.all([
         this.uniformRepo.getActiveItems(schoolId),
         this.loadMine(userId),
+        this.loadExtra({ schoolId, userId, campusId }),
       ]);
-      this.setState({ items, mine, loading: false });
+      this.setState({ ...extra, items, mine, loading: false });
     } catch (err) {
       this.fail(err);
     }
@@ -91,6 +94,11 @@ export class UniformPickerModel extends Model {
   /** @abstract */
   loadMine(_userId) {
     throw new Error(`${this.constructor.name}: falta loadMine()`);
+  }
+
+  /** Datos extra de cada pantalla al cargar (por defecto, ninguno). */
+  async loadExtra(_args) {
+    return {};
   }
 
   async reloadMine() {
