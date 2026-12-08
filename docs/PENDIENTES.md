@@ -26,9 +26,10 @@ Falta, en este orden:
 4. **Verificación de marca en Google** (en curso desde 8/12/2026). Hecho: `terminos.html`, links a Privacidad y
    Términos en todos los pies, portada con texto visible sin JavaScript (para el revisor de Google) y logo
    `img/logo-120.png` (120×120). Falta, lo hace Lucho:
-   a. Que esas páginas estén en producción (PR chico a `main`, con el ok de Lucho).
-   b. Google Search Console → agregar propiedad de **Dominio** `otramano.com.ar` → copiar el TXT → Cloudflare DNS
-      → registro TXT en `@` → Verificar. (Con la misma cuenta de Google dueña del proyecto de Google Cloud.)
+   a. ✅ Páginas en producción (PR #24, 8/12/2026).
+   b. ✅ Dominio verificado en Google Search Console (propiedad de Dominio, TXT `google-site-verification` en
+      Cloudflare, cuenta layerup.arg, 8/12/2026). No borrar ese registro TXT.
+   Bloqueo: Google Cloud pide activar la **verificación en 2 pasos** en la cuenta layerup.arg antes de entrar a la consola.
    c. Google Cloud (proyecto OtraMano) → Google Auth Platform → **Desarrollo de la marca**: nombre `OtraMano`,
       logo 120×120, página principal `https://otramano.com.ar/`, privacidad `https://otramano.com.ar/privacidad.html`,
       términos `https://otramano.com.ar/terminos.html`, dominio autorizado `otramano.com.ar` → Guardar.
