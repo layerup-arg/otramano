@@ -1,6 +1,7 @@
 import { View } from '../core/View.js';
 import { BULK } from '../models/SellModel.js';
 import { esc } from '../utils/html.js';
+import { gradeTabLabel } from '../utils/grades.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
 import { matchLink, MATCH_LINKS } from './matchLink.js';
@@ -49,7 +50,7 @@ export class SellView extends View {
       <nav class="tabs" aria-label="Grados">
         ${grades.map(g => `
           <button class="tab ${g.id === gradeId ? 'active' : ''} ${g.bookCount ? '' : 'no-books'}" data-action="grade" data-id="${g.id}">
-            ${esc(g.name.replace(/\s*grado$/i, ''))}
+            ${esc(gradeTabLabel(g.name))}
             ${g.myCount ? `<span class="badge">${g.myCount}</span>` : ''}
           </button>`).join('')}
       </nav>`;
@@ -76,7 +77,7 @@ export class SellView extends View {
           </span>
         </div>
         ${loading ? '<p class="muted pad">Cargando…</p>'
-          : !books.length ? '<p class="muted pad">La escuela todavía no cargó libros para este grado.</p>'
+          : !books.length ? `<p class="muted pad">La escuela todavía no cargó libros para ${esc(grade.name)}.</p>`
           : `<ul class="book-list">${books.map(b => this.#row(b, offerByBook[b.id], wantCounts[b.id], busyBookId === b.id || busyBookId === BULK)).join('')}</ul>`}
       </section>`;
   }

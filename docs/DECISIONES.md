@@ -112,3 +112,10 @@ reescribe dejando el motivo.
 - Se charló el costo de salir del "modo prueba" para más de 100 usuarios y cómo sumar más colegios.
   Hoy todo corre en planes gratis (GitHub Pages, Supabase free, Cloudflare free). El dominio .com.ar se paga
   anualmente en NIC.ar.
+
+## Secundaria (8/12/2026)
+
+- Los años de secundaria son "grados" más del mismo catálogo de la escuela (`grades`, nombres "1° año".."6° año",
+  orden 7–12). No hace falta otra tabla: coincidencias, conversaciones y reportes funcionan igual por libro.
+- En la grilla se ven como **1P..6P** (primaria) y **1S..6S** (secundaria); el título usa el nombre completo
+  ("6° grado", "2° año"). Pedido de Lucho.
