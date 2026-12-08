@@ -25,8 +25,16 @@ export class UniformsBuyView extends UniformPickerView {
     };
   }
 
-  /** Prendas publicadas que coinciden con lo elegido. */
-  beforeSubmit({ draft, available, contactingId, isComplete, conditionLabel }) {
+  /** Aclaración arriba de "Publicar búsqueda" (el botón queda debajo de los talles, pedido de Lucho). */
+  beforeSubmit({ draft, isComplete }) {
+    if (!draft.category) return '';
+    return `<p class="muted offers-hint">${isComplete
+      ? '¿No es lo que buscás? Publicá tu búsqueda: queda guardada y te mostramos quién la tiene.'
+      : 'Elegí artículo y talle para publicar tu búsqueda.'}</p>`;
+  }
+
+  /** Prendas publicadas que coinciden con lo elegido (debajo del botón, porque pueden ser muchas). */
+  afterSubmit({ draft, available, contactingId, conditionLabel }) {
     if (!draft.category) return '';
     const what = draft.size ? 'en ese talle' : draft.itemId ? 'de ese artículo' : 'en esa categoría';
     const list = available.length ? `
@@ -37,10 +45,7 @@ export class UniformsBuyView extends UniformPickerView {
       <section class="offers-found" aria-live="polite">
         <h3 class="offers-title">Publicadas ${what} <span>${available.length}</span></h3>
         ${list}
-      </section>
-      <p class="muted offers-hint">${isComplete
-        ? '¿No es lo que buscás? Publicá tu búsqueda: queda guardada y te mostramos quién la tiene.'
-        : 'Elegí artículo y talle para publicar tu búsqueda.'}</p>`;
+      </section>`;
   }
 
   #offer(o, contactingId, conditionLabel) {
