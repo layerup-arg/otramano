@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120">
+  <rect width="120" height="120" rx="26" fill="#FBF7EF"/>
+  <!-- pila de libros: cada uno "pasa" un poco corrido, como de mano en mano -->
+  <rect x="22" y="80" width="72" height="16" rx="4" fill="#2F8F6B"/>
+  <rect x="26" y="83.5" width="64" height="2.5" rx="1.2" fill="#FBF7EF" opacity=".55"/>
+  <rect x="30" y="61" width="68" height="16" rx="4" fill="#3D7DD8"/>
+  <rect x="34" y="64.5" width="60" height="2.5" rx="1.2" fill="#FBF7EF" opacity=".55"/>
+  <rect x="20" y="42" width="70" height="16" rx="4" fill="#F2B33D"/>
+  <rect x="24" y="45.5" width="62" height="2.5" rx="1.2" fill="#FBF7EF" opacity=".6"/>
+  <rect x="34" y="23" width="62" height="16" rx="4" fill="#E85D3F"/>
+  <rect x="38" y="26.5" width="54" height="2.5" rx="1.2" fill="#FBF7EF" opacity=".55"/>
+</svg>

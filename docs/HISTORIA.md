@@ -80,3 +80,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     prendas; "Lo compré" / "Lo vendí" funcionan igual. Primero en `develop`.
 39. **Inicio con coincidencias por categoría (7/12/2026):** bloques "Tienen lo que buscás" y "Buscan lo que vendés"
     con pestañas Libros / Uniformes (`HomeMatchesModel`, categorías en `js/categories.js`). Primero en `develop`.
+40. **Verificación de marca en Google, preparación (8/12/2026):** página `terminos.html`, links Privacidad · Términos
+    en los pies, portada con texto estático (visible sin JavaScript) y logo `img/logo.svg` / `logo-120.png` / `logo-512.png`.
+    Los pasos en Google Cloud y Search Console los hace Lucho (ver PENDIENTES).
