@@ -83,3 +83,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 40. **Verificación de marca en Google, preparación (8/12/2026):** página `terminos.html`, links Privacidad · Términos
     en los pies, portada con texto estático (visible sin JavaScript) y logo `img/logo.svg` / `logo-120.png` / `logo-512.png`.
     Los pasos en Google Cloud y Search Console los hace Lucho (ver PENDIENTES).
+41. **Marca verificada en Google (8/12/2026):** términos y logo en producción (PR #24), dominio verificado en
+    Search Console (TXT en Cloudflare), Información de la marca completa en Google Cloud (dominios autorizados:
+    otramano.com.ar y los dos de Supabase; se sacó github.io), verificación automática aprobada y marca publicada.
+    Para entrar a Google Cloud hubo que activar la verificación en 2 pasos en la cuenta layerup.arg.

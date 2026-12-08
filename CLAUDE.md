@@ -26,7 +26,7 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 | Hosting | GitHub Pages. Tarda ~1–10 min en publicar; el navegador cachea: pedir Cmd+Shift+R para ver cambios |
 | Base | Supabase, proyecto `otramano`, ref `ncodklvyclrcshlxeqqp` (no se puede cambiar), región São Paulo. Prueba: `otramano-dev`, ref `yeviyusanydiatlbisdy` |
 | Auth | Solo Google, vía Supabase Auth. Google Cloud: proyecto **OtraMano**, ID `pasalibro` (no se puede cambiar), cliente OAuth "OtraMano Web" |
-| Google | Pantalla de consentimiento **En producción**, permisos no sensibles, sin logo → no requiere verificación. Para que diga "OtraMano" en vez de `ncodklvyclrcshlxeqqp.supabase.co` hace falta dominio propio + verificación de marca (PENDIENTES) |
+| Google | Pantalla de consentimiento **En producción**, permisos no sensibles. **Marca verificada y publicada** (8/12/2026): nombre OtraMano, logo, home/privacidad/términos en otramano.com.ar, dominio verificado en Search Console (TXT en Cloudflare, no borrar) |
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
 | Contacto legal | layerup.arg@gmail.com (está en `privacidad.html` y `terminos.html`) |
 | Logo | `img/logo.svg` (pila de libros en los colores de la marca); PNG 120×120 y 512×512 en `img/` |
