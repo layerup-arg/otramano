@@ -16,7 +16,7 @@ import { matchLink } from './matchLink.js';
  *   ▾ Chomba (2)                     mis prendas, una sección colapsable por categoría
  *
  * Acciones que emite: 'open-form', 'close-form', 'pick' {field, value}, 'submit' {…campos del form}, 'remove' {id}.
- * Cada hija define `texts` y puede sumar campos con extraFields(s), contenido antes del botón con beforeSubmit(s)
+ * Cada hija define `texts` y puede sumar campos con extraFields(s), contenido antes y después del botón con beforeSubmit(s) / afterSubmit(s)
  * y armar cada fila con row(entry, s).
  */
 export class UniformPickerView extends View {
@@ -50,6 +50,11 @@ export class UniformPickerView extends View {
 
   /** HTML entre los campos y el botón de guardar (por defecto, nada). */
   beforeSubmit(_s) {
+    return '';
+  }
+
+  /** HTML debajo del botón de guardar (por defecto, nada). */
+  afterSubmit(_s) {
     return '';
   }
 
@@ -133,6 +138,7 @@ export class UniformPickerView extends View {
           <button class="btn btn-primary publish-btn" type="submit" ${isComplete && busyId !== 'new' ? '' : 'disabled'}>
             ${busyId === 'new' ? t.busy : t.submit}
           </button>
+          ${this.afterSubmit(s)}
         </form>
       </section>`;
   }
