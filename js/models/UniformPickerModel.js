@@ -115,12 +115,16 @@ export class UniformPickerModel extends Model {
     this.setState({ formOpen: false, draft: this.emptyDraft(), error: null });
   }
 
-  /** Elige un paso y borra los que vienen después. */
+  /**
+   * Elige un paso y borra los que vienen después.
+   * Tocar de nuevo la opción ya elegida (talle, estado) la desmarca (pedido de Lucho).
+   */
   pick(field, value) {
     const at = this.steps.indexOf(field);
     if (at < 0) return;
     const draft = { ...this.state.draft };
-    draft[field] = field === 'itemId' ? (value ? Number(value) : null) : (value || null);
+    const next = field === 'itemId' ? (value ? Number(value) : null) : (value || null);
+    draft[field] = next !== null && next === draft[field] ? null : next;
     this.steps.slice(at + 1).forEach(k => { draft[k] = null; });
     this.setState({ draft, error: null, notice: null });
   }
