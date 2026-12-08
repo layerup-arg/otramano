@@ -154,7 +154,7 @@ a.btn{text-decoration:none}
 .tab.no-books{opacity:.5}
 /* Grilla de grados: 1P..6P y 1S..6S. En el celular, 6 por fila (primaria arriba, secundaria abajo) para que se vean todos sin deslizar. */
 .tabs{flex-wrap:wrap;overflow:visible}
-@media (max-width:640px){.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}.tabs .tab{justify-content:center;padding:.55rem .2rem}}
+@media (max-width:640px){.tabs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));padding-top:.5rem}.tabs .tab{justify-content:center;padding:.55rem .2rem;position:relative}.tabs .badge{position:absolute;top:-8px;right:-6px}}
 .badge{background:var(--tomato);color:#fff;border-radius:99px;font-size:.72rem;min-width:20px;height:20px;padding:0 .35rem;display:inline-grid;place-items:center}
 .sell-row{flex-wrap:wrap}
 .sell-row.is-mine{background:#F3FAF6}

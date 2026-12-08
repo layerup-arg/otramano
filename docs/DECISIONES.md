@@ -117,5 +117,5 @@ reescribe dejando el motivo.
 
 - Los años de secundaria son "grados" más del mismo catálogo de la escuela (`grades`, nombres "1° año".."6° año",
   orden 7–12). No hace falta otra tabla: coincidencias, conversaciones y reportes funcionan igual por libro.
-- En la grilla se ven como **1P..6P** (primaria) y **1S..6S** (secundaria); el título usa el nombre completo
+- En la grilla se ven como **1°P..6°P** (primaria) y **1°S..6°S** (secundaria); el título usa el nombre completo
   ("6° grado", "2° año"). Pedido de Lucho.
