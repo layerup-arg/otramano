@@ -28,7 +28,8 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 | Auth | Solo Google, vía Supabase Auth. Google Cloud: proyecto **OtraMano**, ID `pasalibro` (no se puede cambiar), cliente OAuth "OtraMano Web" |
 | Google | Pantalla de consentimiento **En producción**, permisos no sensibles, sin logo → no requiere verificación. Para que diga "OtraMano" en vez de `ncodklvyclrcshlxeqqp.supabase.co` hace falta dominio propio + verificación de marca (PENDIENTES) |
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
-| Contacto legal | layerup.arg@gmail.com (está en `privacidad.html`) |
+| Contacto legal | layerup.arg@gmail.com (está en `privacidad.html` y `terminos.html`) |
+| Logo | `img/logo.svg` (pila de libros en los colores de la marca); PNG 120×120 y 512×512 en `img/` |
 
 Supabase: Site URL `https://otramano.com.ar/`, redirects `https://otramano.com.ar/**` y `https://layerup-arg.github.io/otramano/**`.
 La publishable key está en `js/config.js` y es pública por diseño: la seguridad la da RLS.
