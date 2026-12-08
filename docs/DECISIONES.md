@@ -119,3 +119,5 @@ reescribe dejando el motivo.
   orden 7–12). No hace falta otra tabla: coincidencias, conversaciones y reportes funcionan igual por libro.
 - En la grilla se ven como **1°P..6°P** (primaria) y **1°S..6°S** (secundaria); el título usa el nombre completo
   ("6° grado", "2° año"). Pedido de Lucho.
+
+- **Portada (8/12/2026):** el texto de la portada antes de entrar pasa a "Si está bueno, *pasalo.*" + "Dale una segunda oportunidad a las cosas que tus hijos ya no usan…", porque la app ya no es solo de libros (uniformes). Pedido de Lucho.

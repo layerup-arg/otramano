@@ -72,8 +72,8 @@ export class HomeView extends View {
     return `
       <section class="hero">
         <div class="hero-stack" aria-hidden="true">📚</div>
-        <h1>Los libros también <em>pasan de grado.</em></h1>
-        <p>Encontrá los libros que pide la escuela entre las familias del grado anterior, y pasale los tuyos a las del grado siguiente.</p>
+        <h1>Si está bueno, <em>pasalo.</em></h1>
+        <p>Dale una segunda oportunidad a las cosas que tus hijos ya no usan y encontrá lo que necesitan, entre familias de tu comunidad escolar.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" data-action="login" ${loading ? 'disabled' : ''}>
             <span class="g-dot" aria-hidden="true">G</span> Entrar con Google
