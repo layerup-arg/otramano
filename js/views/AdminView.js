@@ -1,5 +1,6 @@
 import { View } from '../core/View.js';
 import { esc } from '../utils/html.js';
+import { gradeTabLabel } from '../utils/grades.js';
 import { adminNav } from './adminNav.js';
 import { LANGUAGES, languageOf } from '../utils/language.js';
 import { bookInfo } from './bookInfo.js';
@@ -79,7 +80,7 @@ export class AdminView extends View {
       <nav class="tabs" aria-label="Grados">
         ${grades.map(g => `
           <button class="tab ${g.id === gradeId ? 'active' : ''}" data-action="grade" data-id="${g.id}">
-            ${esc(g.name.replace(/\s*grado$/i, ''))}
+            ${esc(gradeTabLabel(g.name))}
           </button>`).join('')}
       </nav>`;
   }

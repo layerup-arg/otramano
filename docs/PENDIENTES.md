@@ -10,6 +10,10 @@ Compro y Vendo, **conversaciones** con prendas (SQL 021) e **inicio con pestaña
 1. Pruebas en https://dev.otramano.com.ar. Producción, cuando Lucho lo pida: ahí se crean las tablas y los artículos solos.
 (Sedes: definido, no se distinguen; ver DECISIONES.)
 
+## 1b. Libros de secundaria (en `develop`, 8/12/2026)
+1° a 6° año ya están como grados en dev (SQL 023). Falta: cargar los libros de cada año desde Administrar
+(o pasar las listas para cargarlas por SQL) y probar en https://dev.otramano.com.ar.
+
 ## 2. Dominio otramano.com.ar (en curso)
 Hecho: registro en NIC.ar, registros DNS en Cloudflare, delegación en NIC.ar a Cloudflare (4/12/2026).
 Hecho el 4/12/2026: delegación publicada, dominio en GitHub Pages con **HTTPS forzado** (http y github.io redirigen

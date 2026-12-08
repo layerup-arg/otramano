@@ -89,3 +89,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Para entrar a Google Cloud hubo que activar la verificación en 2 pasos en la cuenta layerup.arg.
 40. **Compro uniformes con lo publicado (8/12/2026):** mientras se elige categoría, artículo y talle se listan las
     prendas publicadas que coinciden, con "Contactar"; con los 3 campos, "Publicar búsqueda". Primero en `develop`.
+41. **Libros de secundaria (8/12/2026):** St John's suma 1° a 6° año (SQL 023, después de 6° grado). La grilla de
+    Compro, Vendo y Administrar muestra 1P..6P y 1S..6S (en el celular, primaria arriba y secundaria abajo); el título
+    dice "N° grado" o "N° año". Primero en `develop`. Los libros de cada año los carga un admin.
