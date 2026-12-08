@@ -433,3 +433,12 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 /* Link de Compro / Vendo a sus coincidencias ("¿Quién tiene tus …?") */
 .match-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:.4rem .9rem;font-weight:800;font-size:.9rem;color:var(--tomato);text-decoration:none;transition:box-shadow .12s,border-color .12s}
 .match-link:hover{border-color:var(--ink);box-shadow:2px 2px 0 var(--mustard)}
+
+/* Compro uniformes: prendas publicadas que coinciden con lo elegido */
+.offers-found{margin:.4rem 0 .2rem;border-top:1.5px dashed var(--line);padding-top:.7rem}
+.offers-title{font-size:.85rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;color:var(--ink2);margin:0 0 .4rem;display:flex;align-items:center;gap:.4rem}
+.offers-title span{background:var(--paper2);border-radius:99px;padding:0 .5rem;font-size:.8rem}
+.offer-list{max-height:420px;overflow:auto;border:1.5px solid var(--line);border-radius:14px;background:#fff}
+.offer-who{display:block;font-size:.82rem;color:var(--ink2);margin-top:.3rem}
+.offer-none{background:var(--paper);border:1.5px dashed rgba(31,42,68,.15);border-radius:12px;padding:.7rem .9rem;color:var(--ink2);font-size:.9rem}
+.offers-hint{font-size:.85rem;margin:.2rem 0 0}

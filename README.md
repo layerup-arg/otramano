@@ -138,9 +138,13 @@ y Quitar (un solo click, sin confirmación, como en Vendo libros).
 Archivos: `repositories/UniformOfferRepository.js` → `models/UniformsSellModel.js` → `views/UniformsSellView.js` → `controllers/UniformsSellController.js`.
 
 ## Compro uniformes (#/uniformes/compro)
-Igual que Vendo uniformes pero **sin estado ni comentario**: botón **+ Buscar una prenda** → categoría → artículo →
-talle → **Lo busco** (no deja marcar dos veces la misma prenda y talle). Abajo, **Uniformes que busco** por categoría,
-con Quitar.
+Botón **+ Buscar una prenda** → categoría → artículo → talle (sin estado ni comentario). **A medida que se elige**, se
+listan las prendas que ya publicaron los demás y coinciden: con la categoría, todas las de esa categoría; con el
+artículo, las de ese artículo; con el talle, las de ese talle (primero las de mi sede). Si no hay nada: "No hay
+artículos disponibles para esta búsqueda". Cada prenda tiene **💬 Contactar** (`contact_uniform_seller`: registra el
+contacto, crea la conversación y abre WhatsApp). Con los tres pasos, **Publicar búsqueda** la guarda en
+`uniform_wants` (no deja repetir prenda y talle) y entra en las coincidencias. Abajo, **Uniformes que busco** por
+categoría, con Quitar.
 
 Vendo y Compro uniformes comparten clases base (herencia): `UniformPickerModel` (catálogo, pasos en orden, formulario
 que se abre y se cierra limpio, mis prendas por categoría), `UniformPickerView` (formulario y lista) y

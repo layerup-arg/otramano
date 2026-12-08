@@ -53,11 +53,11 @@ export class UniformPickerController extends Controller {
   }
 
   #start() {
-    const { status, user, school } = this.session.state;
+    const { status, user, school, campus } = this.session.state;
     if (status === SessionModel.STATUS.LOADING || this.started) return;
     if (status !== SessionModel.STATUS.READY) { location.hash = '#/'; return; }
     this.started = true;
-    this.model.load({ userId: user.id, schoolId: school.id });
+    this.model.load({ userId: user.id, schoolId: school.id, campusId: campus?.id ?? null });
   }
 
   #render() {

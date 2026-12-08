@@ -99,7 +99,12 @@ export class App {
       membersAdmin: new MembersAdminModel(this.repos.members),
       uniformsAdmin: new UniformsAdminModel(this.repos.uniforms),
       uniformsSell: new UniformsSellModel({ uniformRepo: this.repos.uniforms, offerRepo: this.repos.uniformOffers }),
-      uniformsBuy: new UniformsBuyModel({ uniformRepo: this.repos.uniforms, wantRepo: this.repos.uniformWants }),
+      uniformsBuy: new UniformsBuyModel({
+        uniformRepo: this.repos.uniforms,
+        wantRepo: this.repos.uniformWants,
+        offerRepo: this.repos.uniformOffers,
+        schoolRepo: this.repos.schools,
+      }),
       sell: new SellModel({
         catalogRepo: this.repos.catalog,
         offerRepo: this.repos.offers,
