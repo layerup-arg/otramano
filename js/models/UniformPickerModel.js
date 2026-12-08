@@ -78,7 +78,8 @@ export class UniformPickerModel extends Model {
    * @param {number|null} [p.campusId]  mi sede
    */
   async load({ schoolId, userId, campusId = null }) {
-    this.setState({ schoolId, userId, loading: true, error: null, notice: null });
+    // Cada vez que se entra a la pantalla, el formulario arranca cerrado y limpio (pedido de Lucho).
+    this.setState({ schoolId, userId, loading: true, error: null, notice: null, formOpen: false, draft: this.emptyDraft() });
     try {
       const [items, mine, extra] = await Promise.all([
         this.uniformRepo.getActiveItems(schoolId),
