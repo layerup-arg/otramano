@@ -23,9 +23,7 @@ Falta, en este orden:
    Ojo: no hacerlo antes de que el DNS funcione, porque la URL vieja pasa a redirigir al dominio nuevo.
 3. Supabase → Authentication → URL Configuration: Site URL `https://otramano.com.ar/` y redirect
    `https://otramano.com.ar/**` (dejar también la de github.io por un tiempo).
-4. ✅ **Marca verificada y publicada en Google** (8/12/2026). Falta probar el login en otramano.com.ar y confirmar
-   que la pantalla de Google diga "OtraMano". Si siguiera mostrando `ncodklvyclrcshlxeqqp.supabase.co`, la única
-   salida es el dominio propio en Supabase Auth (pago).
+4. ✅ **Marca verificada y publicada en Google** (8/12/2026). Probado por Lucho: el login dice "OtraMano".
 7. Actualizar README, CLAUDE.md, textos y el mensaje de WhatsApp con la URL nueva; probar el login de punta a punta.
 
 ## 3. Mejoras opcionales
