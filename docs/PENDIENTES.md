@@ -23,12 +23,18 @@ Falta, en este orden:
    Ojo: no hacerlo antes de que el DNS funcione, porque la URL vieja pasa a redirigir al dominio nuevo.
 3. Supabase → Authentication → URL Configuration: Site URL `https://otramano.com.ar/` y redirect
    `https://otramano.com.ar/**` (dejar también la de github.io por un tiempo).
-4. Google Cloud (proyecto OtraMano) → Información de la marca: página principal `https://otramano.com.ar/`,
-   privacidad `https://otramano.com.ar/privacidad.html`, dominio autorizado `otramano.com.ar`.
-5. Verificar el dominio en **Google Search Console** (registro TXT en Cloudflare).
-6. Pedir la **verificación de la marca** en Google (2–3 días hábiles), opcionalmente con logo. Objetivo: que la
-   pantalla de Google diga "OtraMano" en vez de `ncodklvyclrcshlxeqqp.supabase.co`.
-   (Alternativa más cara: dominio propio en Supabase Auth, plan pago.)
+4. **Verificación de marca en Google** (en curso desde 8/12/2026). Hecho: `terminos.html`, links a Privacidad y
+   Términos en todos los pies, portada con texto visible sin JavaScript (para el revisor de Google) y logo
+   `img/logo-120.png` (120×120). Falta, lo hace Lucho:
+   a. Que esas páginas estén en producción (PR chico a `main`, con el ok de Lucho).
+   b. Google Search Console → agregar propiedad de **Dominio** `otramano.com.ar` → copiar el TXT → Cloudflare DNS
+      → registro TXT en `@` → Verificar. (Con la misma cuenta de Google dueña del proyecto de Google Cloud.)
+   c. Google Cloud (proyecto OtraMano) → Google Auth Platform → **Desarrollo de la marca**: nombre `OtraMano`,
+      logo 120×120, página principal `https://otramano.com.ar/`, privacidad `https://otramano.com.ar/privacidad.html`,
+      términos `https://otramano.com.ar/terminos.html`, dominio autorizado `otramano.com.ar` → Guardar.
+   d. **Centro de verificación** → Verificar la marca. Tarda 2–3 días hábiles (con logo puede tardar más).
+      Objetivo: que la pantalla de Google diga "Ir a OtraMano" en vez de `ncodklvyclrcshlxeqqp.supabase.co`.
+   (Alternativa paga descartada: dominio propio en Supabase Auth.)
 7. Actualizar README, CLAUDE.md, textos y el mensaje de WhatsApp con la URL nueva; probar el login de punta a punta.
 
 ## 3. Mejoras opcionales
