@@ -49,7 +49,7 @@ export class MembersView extends View {
       </section>
 
       <p class="hint pad">
-        Los admins pueden cargar y editar grados y libros, y nombrar otros admins.
+        Los admins pueden cargar y editar grados, libros y uniformes, y nombrar otros admins.
         Para que alguien aparezca acá, tiene que entrar con Google y poner el código de invitación de la escuela.
       </p>`;
   }

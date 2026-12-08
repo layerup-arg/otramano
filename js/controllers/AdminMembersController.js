@@ -62,7 +62,7 @@ export class AdminMembersController extends Controller {
     this.view.onAction('make-admin', async ({ id, name }) => {
       const ok = await modal.confirm({
         title: `¿Hacer admin a ${name}?`,
-        message: 'Va a poder cargar y editar grados y libros, y nombrar otros admins.',
+        message: 'Va a poder cargar y editar grados, libros y uniformes, y nombrar otros admins.',
         confirmLabel: 'Hacer admin',
       });
       if (ok) this.members.setRole(id, ADMIN);
