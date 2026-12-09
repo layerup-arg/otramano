@@ -6,8 +6,8 @@
 
 > **Para trabajar con Claude:** empezar por [`CLAUDE.md`](CLAUDE.md). Decisiones, historia, pendientes y marca en [`docs/`](docs/).
 
-App web para que las familias de una escuela compren, vendan e intercambien los libros escolares:
-quien terminó un grado le pasa sus libros a quien empieza ese grado.
+App web para que las familias de una escuela compren, vendan e intercambien libros y uniformes escolares:
+quien terminó un grado le pasa sus libros a quien empieza ese grado, y las prendas se pasan por artículo y talle.
 
 - **Online:** https://layerup-arg.github.io/otramano/
 - **Front:** HTML + CSS + JavaScript con módulos ES (sin build, sin frameworks). Lo sirve GitHub Pages.

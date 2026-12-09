@@ -2,7 +2,10 @@
 
 ## Nombre y lema
 - **OtraMano** (una palabra, M mayúscula). En el logo: "Otra" en tinta y "Mano" en tomate.
-- Lema: **"Los libros también pasan de grado."**
+- Portada de la app (desde 8/12/2026): **"Si está bueno, *pasalo.*"** + "Dale una segunda oportunidad a las cosas
+  que tus hijos ya no usan y encontrá lo que necesitan, entre familias de tu comunidad escolar."
+  Se usa porque la app ya no es solo de libros (también uniformes).
+- Lema original, para piezas de libros: **"Los libros también pasan de grado."**
 - Idea: los libros del colegio pasan de una familia a otra, de un grado al siguiente. Se ahorra plata y se reusa.
 - Antes se llamó PasaLibro (no usar: ese nombre es de otro).
 
