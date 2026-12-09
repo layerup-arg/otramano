@@ -77,6 +77,11 @@ reescribe dejando el motivo.
 - **Se probó y se descartó** una columna "Buscados" y el título "Precio de Referencia" como columna en Vendo:
   a Lucho no le gustó, se revirtió.
 
+- **Escuelas aisladas (Lucho, 7/12/2026):** cada escuela es un mundo aparte; nada se mezcla entre escuelas. Una
+  familia en varias escuelas ve solo lo de la escuela elegida en el menú.
+- **Textos generales (8/12/2026):** portada, pasos, título, Privacidad y Términos hablan de "libros y uniformes",
+  no solo de libros.
+
 ## Técnicas
 
 - **Reporte diario por notificación con Supabase Cron + pg_net + ntfy** (dic 2026). Todo dentro de Supabase,
@@ -121,3 +126,7 @@ reescribe dejando el motivo.
   ("6° grado", "2° año"). Pedido de Lucho.
 
 - **Portada (8/12/2026):** el texto de la portada antes de entrar pasa a "Si está bueno, *pasalo.*" + "Dale una segunda oportunidad a las cosas que tus hijos ya no usan…", porque la app ya no es solo de libros (uniformes). Pedido de Lucho.
+
+## Forma de trabajo (8/12/2026)
+- PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude
+  nunca propone pasar a producción.

@@ -96,3 +96,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     con familias inventadas en 2 escuelas: login, libros, uniformes, coincidencias, conversaciones, admin, sedes,
     permisos (RLS) y celular/compu. Todo OK salvo la mezcla de escuelas en "Mis prendas" de Uniformes (anotada en
     PENDIENTES, para la segunda escuela).
+43. **Portada y textos para libros y uniformes (8/12/2026):** portada "Si está bueno, pasalo.", pasos, título,
+    descripción, Privacidad y Términos ya hablan de libros y uniformes (PR 34).
+44. **Herramienta de testing local (8/12/2026):** `herramientas/testing/` (base local + shim con RLS + Playwright).
+    Reglas de trabajo anotadas en CLAUDE.md: PRs a `develop` se mergean directo; escuelas totalmente aisladas.
