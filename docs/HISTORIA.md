@@ -102,4 +102,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Reglas de trabajo anotadas en CLAUDE.md: PRs a `develop` se mergean directo; escuelas totalmente aisladas.
 45. **Uniformes: botón de coincidencias junto a la lista (9/12/2026):** en Compro uniformes la lista pasa a
     "Prendas que busco" con el botón "¿Quién los tiene?" al lado; en Vendo, "Prendas que vendo" con "¿Quién las necesita?".
-    En celular el botón se achica para entrar en la misma línea.
+    En celular el botón se achica para entrar en la misma línea. "+ Buscar una prenda" y "+ Publicar una prenda" pasan
+    arriba del cartel de precios de referencia.
