@@ -78,13 +78,12 @@ export class UniformPickerView extends View {
           <p class="page-lead">${t.lead}</p>
         </div>
       </div>
-      ${priceNote()}
-
       ${s.error ? `<div class="alert" role="alert">${esc(s.error)}</div>` : ''}
       ${s.notice ? `<div class="notice" role="status">✓ ${esc(s.notice)}</div>` : ''}
 
-      ${s.loading ? '<p class="muted pad">Cargando…</p>' : `
+      ${s.loading ? `<p class="muted pad">Cargando…</p>${priceNote()}` : `
         ${this.#form(s)}
+        ${priceNote()}
         ${this.#mine(s)}`}`;
   }
 
