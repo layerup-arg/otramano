@@ -36,7 +36,7 @@ export class UniformsSellView extends UniformPickerView {
       formTitle: 'Publicar una prenda',
       submit: 'Publicar prenda',
       busy: 'Publicando…',
-      mineTitle: 'Mis uniformes publicados',
+      mineTitle: 'Prendas que vendo',
       mineEmpty: 'Todavía no publicaste uniformes.',
       unit: ['prenda', 'prendas'],
       matchLink: MATCH_LINKS.uniformes.vendo,

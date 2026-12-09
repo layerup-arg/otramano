@@ -18,7 +18,7 @@ export class UniformsBuyView extends UniformPickerView {
       formTitle: 'Buscar una prenda',
       submit: 'Publicar búsqueda',
       busy: 'Guardando…',
-      mineTitle: 'Uniformes que busco',
+      mineTitle: 'Prendas que busco',
       mineEmpty: 'Todavía no marcaste uniformes que necesites.',
       unit: ['prenda', 'prendas'],
       matchLink: MATCH_LINKS.uniformes.compro,

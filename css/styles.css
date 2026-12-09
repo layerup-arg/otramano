@@ -435,6 +435,14 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 
 /* Link de Compro / Vendo a sus coincidencias ("¿Quién tiene tus …?") */
 .match-link{display:inline-flex;align-items:center;gap:.4rem;margin-top:.6rem;background:#fff;border:1.5px solid var(--line);border-radius:99px;padding:.4rem .9rem;font-weight:800;font-size:.9rem;color:var(--tomato);text-decoration:none;transition:box-shadow .12s,border-color .12s}
+.mine-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.4rem .8rem;margin:2.2rem 0 .9rem}
+.mine-head .section-title{margin:0}
+.mine-head .match-link{margin-top:0}
+@media (max-width:480px){
+  .mine-head .section-title{font-size:1.15rem}
+  .mine-head .match-link{font-size:.8rem;padding:.3rem .65rem;gap:.25rem}
+  .mine-head .match-link span[aria-hidden]{display:none}
+}
 .match-link:hover{border-color:var(--ink);box-shadow:2px 2px 0 var(--mustard)}
 
 /* Compro uniformes: prendas publicadas que coinciden con lo elegido */

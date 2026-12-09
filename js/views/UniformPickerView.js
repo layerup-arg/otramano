@@ -37,7 +37,7 @@ export class UniformPickerView extends View {
    * Textos de cada pantalla.
    * @returns {{title: string, lead: string, open: string, formTitle: string, submit: string, busy: string,
    *            mineTitle: string, mineEmpty: string, unit: [string, string],
-   *            matchLink?: {href, icon, label}}}  matchLink: link a sus coincidencias (ver matchLink.js)
+   *            matchLink?: {href, icon, label}}}  matchLink: link a sus coincidencias, al lado del título de la lista (ver matchLink.js)
    */
   get texts() {
     throw new Error(`${this.constructor.name}: faltan los textos`);
@@ -76,7 +76,6 @@ export class UniformPickerView extends View {
         <div>
           <h1 class="page-title">${t.title}</h1>
           <p class="page-lead">${t.lead}</p>
-          ${t.matchLink ? matchLink(t.matchLink) : ''}
         </div>
       </div>
       ${priceNote()}
@@ -159,7 +158,10 @@ export class UniformPickerView extends View {
     if (!s.myGroups.length) return `<p class="muted pad">${t.mineEmpty}</p>`;
     const [one, many] = t.unit;
     return `
-      <h2 class="section-title">${t.mineTitle}</h2>
+      <div class="mine-head">
+        <h2 class="section-title">${t.mineTitle}</h2>
+        ${t.matchLink ? matchLink(t.matchLink) : ''}
+      </div>
       ${this.mineSummary(s)}
       ${s.myGroups.map(g => `
         <details class="panel fold" data-category="${esc(g.category)}" ${this.#closedCategories.has(g.category) ? '' : 'open'}>
