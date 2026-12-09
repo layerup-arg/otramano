@@ -81,9 +81,8 @@ export class UniformPickerView extends View {
       ${s.error ? `<div class="alert" role="alert">${esc(s.error)}</div>` : ''}
       ${s.notice ? `<div class="notice" role="status">✓ ${esc(s.notice)}</div>` : ''}
 
-      ${s.loading ? `<p class="muted pad">Cargando…</p>${priceNote()}` : `
+      ${s.loading ? '<p class="muted pad">Cargando…</p>' : `
         ${this.#form(s)}
-        ${priceNote()}
         ${this.#mine(s)}`}`;
   }
 
@@ -103,6 +102,7 @@ export class UniformPickerView extends View {
           <h2>${t.formTitle}</h2>
           <button class="icon-btn" type="button" data-action="close-form" title="Cerrar" aria-label="Cerrar el formulario">✕</button>
         </div>
+        ${priceNote()}
         <form class="uniform-sell" data-action="submit">
           <label class="label">Categoría
             <select class="input select" data-action="pick" data-field="category">
