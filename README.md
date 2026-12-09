@@ -132,7 +132,7 @@ cuando se completó el anterior y cambiar uno borra los siguientes. Todos son ob
 **+ Agregar comentario (opcional)** se suma una nota de hasta 255 caracteres. Cada publicación es **una prenda de
 un talle** (el talle tiene que ser uno de los que cargó el admin; la base lo valida).
 Al publicar, el formulario se limpia y se cierra.
-Abajo, **Mis uniformes publicados**, agrupados por categoría y colapsables, con Disponible / Reservado / Vendido
+Abajo, **Prendas que vendo** (con el botón "¿Quién las necesita?" al lado), agrupados por categoría y colapsables, con Disponible / Reservado / Vendido
 y Quitar (un solo click, sin confirmación, como en Vendo libros).
 
 Archivos: `repositories/UniformOfferRepository.js` → `models/UniformsSellModel.js` → `views/UniformsSellView.js` → `controllers/UniformsSellController.js`.
@@ -143,7 +143,7 @@ listan las prendas que ya publicaron los demás y coinciden: con la categoría, 
 artículo, las de ese artículo; con el talle, las de ese talle (primero las de mi sede). Si no hay nada: "No hay
 artículos disponibles para esta búsqueda". Cada prenda tiene **💬 Contactar** (`contact_uniform_seller`: registra el
 contacto, crea la conversación y abre WhatsApp). Con los tres pasos, **Publicar búsqueda** la guarda en
-`uniform_wants` (no deja repetir prenda y talle) y entra en las coincidencias. Abajo, **Uniformes que busco** por
+`uniform_wants` (no deja repetir prenda y talle) y entra en las coincidencias. Abajo, **Prendas que busco** (con el botón "¿Quién los tiene?" al lado) por
 categoría, con Quitar.
 
 Vendo y Compro uniformes comparten clases base (herencia): `UniformPickerModel` (catálogo, pasos en orden, formulario
