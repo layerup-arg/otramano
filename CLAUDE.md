@@ -33,7 +33,7 @@ Portada (desde 8/12/2026): *"Si está bueno, pasalo."* Lema original: *"Los libr
 | Google | Pantalla de consentimiento **En producción**, permisos no sensibles. **Marca verificada y publicada** (8/12/2026): nombre OtraMano, logo, home/privacidad/términos en otramano.com.ar, dominio verificado en Search Console (TXT en Cloudflare, no borrar) |
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
 | Contacto legal | layerup.arg@gmail.com (está en `privacidad.html` y `terminos.html`) |
-| Logo | `img/logo.svg` (pila de libros en los colores de la marca); PNG 120×120 y 512×512 en `img/` |
+| Logo | `img/logo.svg` (flechas en círculo con libros, remera y pelota; desde 11/12/2026); PNG 120, 180 y 512 y `favicon-64.png` en `img/`. Paleta en `docs/MARCA.md` |
 
 Supabase: Site URL `https://otramano.com.ar/`, redirects `https://otramano.com.ar/**` y `https://layerup-arg.github.io/otramano/**`.
 La publishable key está en `js/config.js` y es pública por diseño: la seguridad la da RLS.

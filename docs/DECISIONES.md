@@ -136,3 +136,10 @@ reescribe dejando el motivo.
 ## Forma de trabajo (8/12/2026)
 - PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude
   nunca propone pasar a producción.
+
+## Logo y colores nuevos (11/12/2026)
+- Logo nuevo que eligió Lucho: flechas en círculo (verdes y arena) con libros, remera y pelota. Dice mejor que
+  OtraMano ya no es solo libros y que las cosas "circulan" entre familias.
+- La paleta de la app pasa a las tonalidades del logo: verde hoja, salvia, arena y gris verdoso (antes azul tinta,
+  tomate y mostaza). El rojo queda solo para errores y borrar; el verde de WhatsApp no cambia (es el de la marca de WhatsApp).
+- Los verdes se oscurecieron un poco respecto del logo para que el texto blanco en botones se lea bien (contraste AA).

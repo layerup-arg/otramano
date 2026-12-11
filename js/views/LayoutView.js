@@ -13,7 +13,7 @@ export class LayoutView extends View {
       ${testBanner ? '<div class="test-banner" role="note">🧪 Entorno de PRUEBA · copia de la app real: lo que hagas acá no afecta a las familias</div>' : ''}
       <header class="top">
         <a class="brand" href="#/" aria-label="${esc(appName)} inicio">
-          <div class="brand-mark">📚</div>
+          <div class="brand-mark"><img src="img/logo.svg" alt=""></div>
           <div class="brand-name">Otra<span>Mano</span></div>
         </a>
         <div class="top-right">

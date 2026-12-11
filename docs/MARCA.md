@@ -1,7 +1,7 @@
 # Marca OtraMano — para marketing, redes y piezas
 
 ## Nombre y lema
-- **OtraMano** (una palabra, M mayúscula). En el logo: "Otra" en tinta y "Mano" en tomate.
+- **OtraMano** (una palabra, M mayúscula). Escrito: "Otra" en tinta y "Mano" en verde hoja.
 - Portada de la app (desde 8/12/2026): **"Si está bueno, *pasalo.*"** + "Dale una segunda oportunidad a las cosas
   que tus hijos ya no usan y encontrá lo que necesitan, entre familias de tu comunidad escolar."
   Se usa porque la app ya no es solo de libros (también uniformes).
@@ -9,17 +9,29 @@
 - Idea: los libros del colegio pasan de una familia a otra, de un grado al siguiente. Se ahorra plata y se reusa.
 - Antes se llamó PasaLibro (no usar: ese nombre es de otro).
 
-## Colores (de `css/styles.css`)
+## Logo (desde 11/12/2026)
+Tres flechas que giran en círculo (dos verdes y una arena) alrededor de una pila de libros, una remera en su
+percha y una pelota: las cosas del colegio que pasan de una familia a otra.
+- `img/logo.svg` (fondo transparente, para la web), `img/logo-512.png`, `logo-180.png` (ícono del celular),
+  `logo-120.png` (fondo blanco) y `img/favicon-64.png`.
+- Sobre fondo oscuro se ve bien tal cual; para piezas chicas (menos de 32 px) se pierden la percha y la pelota.
+
+## Colores (de `css/styles.css`, tomados del logo)
 | Nombre | Hex | Uso |
 |---|---|---|
-| Papel | `#FBF7EF` | fondo principal |
-| Papel 2 | `#F3ECDD` | fondos secundarios, fondo de videos |
-| Tinta | `#1F2A44` | textos, fondo oscuro de cierres |
-| Tinta 2 | `#4A5672` | textos secundarios |
-| Tomate | `#E85D3F` | acento principal ("Mano", botones) |
-| Mostaza | `#F2B33D` | acento cálido, sombras de tarjetas |
-| Verde | `#2F8F6B` | acciones positivas, WhatsApp |
-| Cielo | `#3D7DD8` | información |
+| Papel | `#F7F6EF` | fondo principal |
+| Papel 2 | `#ECEADF` | fondos secundarios, fondo de videos |
+| Tinta | `#2D3830` | gris verdoso oscuro: textos, portada, barra de abajo |
+| Tinta 2 | `#56625A` | textos secundarios |
+| Verde hoja | `#557F3A` | acento principal ("Mano", botones, avisos). Texto blanco encima: contraste 4,7 |
+| Verde hoja oscuro | `#3D5F28` | sombra de botones, texto verde sobre fondos claros |
+| Salvia | `#9CB573` | detalles; versión clara `#B9D094` para destacar sobre tinta ("pasalo.") |
+| Arena | `#CDBB9D` | acento cálido: sombras de tarjetas, "lo buscan / te faltan" |
+| Gris verdoso | `#7A847B` | color del logo (libros, pelota); en la app, textos apagados `#7C847E` |
+| Rojo ladrillo | `#B4442A` | solo errores y botones de borrar |
+
+Fondos suaves: verde `#E6EFDB` (texto `#3B5E27`), arena `#F1E8D6` (texto `#7A5A2E`), gris verdoso `#EBEFEA`.
+Los pares de texto y fondo pasan el contraste AA (4,5 o más), salvo los textos apagados de ayuda (`#7C847E`, como antes).
 
 ## Tipografías
 - **Fraunces** (títulos, serif con carácter, pesos 600–800).
@@ -30,7 +42,7 @@ Ambas de Google Fonts; para piezas offline están en npm (`@fontsource-variable/
 - Español rioplatense, cercano, con voseo ("tocás", "marcá", "entrás").
 - Simple y práctico: frases cortas, verbos de acción. Nada de tecnicismos.
 - Habla a **familias** (en la práctica, mayormente mamás de la escuela).
-- Ícono/emoji de la app: 📚. Secciones: 📗 Quién tiene tus libros · 📙 Quién necesita tus libros · 💬 Conversaciones.
+- Ícono de la app: el logo (antes era el emoji 📚, que sigue para la categoría Libros). Secciones: 📗 Quién tiene tus libros · 📙 Quién necesita tus libros · 💬 Conversaciones.
 
 ## Mensajes clave
 1. Comprá los libros del colegio a otras familias, y vendé los que ya usaron tus hijos.
