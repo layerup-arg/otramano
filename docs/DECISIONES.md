@@ -130,6 +130,8 @@ reescribe dejando el motivo.
   necesitás comprar o vender"), **Buscá** ("Buscá lo que necesitás y mirá quién lo tiene") y **Coordiná** ("Contactá y
   seguí tus transacciones"), cada una a su página. Son los mismos 3 pasos de la portada, para que la app se entienda
   igual antes y después de entrar. Pedido de Lucho porque el inicio había quedado demasiado complicado.
+- **Buscá sin resumen (11/12/2026):** en vez de las 2 primeras personas con pestañas, una fila por categoría con el
+  contador de coincidencias, que lleva al listado completo. Más simple y igual a Publicá. Pedido de Lucho.
 
 ## Forma de trabajo (8/12/2026)
 - PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude

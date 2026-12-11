@@ -2,9 +2,7 @@ import { View } from '../core/View.js';
 import { AppStatusModel } from '../models/AppStatusModel.js';
 import { SessionModel } from '../models/SessionModel.js';
 import { esc } from '../utils/html.js';
-import { MATCH_TEXTS_BY_CATEGORY, HOME_MATCH_TITLES } from './matchTexts.js';
-import { initial } from './MatchesView.js';
-import { ALL } from '../models/BaseMatchesModel.js';
+import { HOME_MATCH_TITLES } from './matchTexts.js';
 import { conversationCard } from './conversationCard.js';
 
 /**
@@ -36,11 +34,10 @@ const DB_LABELS = {
  * - Sin sesión: portada con "Entrar con Google" y los 3 pasos.
  * - Con sesión, `section` vacío (#/): saludo y 3 tarjetas grandes: Publicá, Buscá y Coordiná.
  * - #/publica: una fila Compro / Vendo por categoría (js/categories.js).
- * - #/busca: los dos bloques de coincidencias ("Tienen lo que buscás" / "Buscan lo que vendés"),
- *   con una pestaña por categoría y las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
+ * - #/busca: dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés"), cada uno con una fila por categoría
+ *   (Libros, Uniformes) con la cantidad de personas que coinciden; cada fila lleva al listado completo.
  * - #/coordina: conversaciones iniciadas y finalizadas.
- * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'},
- *   'match-tab' {mode, category}, 'open-match' {category, mode, id}.
+ * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'}.
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
 export class HomeView extends View {
@@ -55,7 +52,7 @@ export class HomeView extends View {
     }
     const body = {
       publica: () => this.#shopList(categories),
-      busca: () => (matches ? matches.map(m => this.#matchBlock(m, categories, session)).join('') : '<p class="muted hm-msg">Buscando…</p>'),
+      busca: () => (matches ? matches.map(m => this.#matchBlock(m, categories)).join('') : '<p class="muted hm-msg">Buscando…</p>'),
       coordina: () => this.#conversations(conversations),
     }[page.id]();
     return `
@@ -188,66 +185,31 @@ export class HomeView extends View {
 
   // ---------- Coincidencias ----------
   /**
-   * Un bloque ("Tienen lo que buscás" o "Buscan lo que vendés") con una pestaña por categoría.
+   * Un bloque ("Tienen lo que buscás" o "Buscan lo que vendés") con una fila por categoría y su contador.
+   * Cada fila lleva al listado completo de esa categoría.
    * @param {object} m  ver HomeMatchesModel.summary(mode)
    */
-  #matchBlock({ mode, selected, tabs, current }, categories, session) {
+  #matchBlock({ mode, rows }, categories) {
     const byId = Object.fromEntries(categories.map(c => [c.id, c]));
-    const cat = byId[selected];
-    if (!cat || !current) return '';
-    const t = MATCH_TEXTS_BY_CATEGORY[selected][mode];
-    let body;
-    if (current.loading) body = '<p class="muted hm-msg">Buscando…</p>';
-    else if (current.error) body = `<p class="muted hm-msg">${esc(current.error)}</p>`;
-    else if (!current.myCount) body = `<p class="muted hm-msg">${t.homeEmptyMine}</p>`;
-    else if (!current.preview.people.length) body = `<p class="muted hm-msg">${t.homeEmptyPeople}</p>`;
-    else body = `
-      <div class="hm-bar">
-        ${this.#scope(current.preview, session)}
-        <a class="hm-more" href="${cat.routes.matches}/${mode}">Ver todas (${current.peopleCount}) →</a>
-      </div>
-      <div class="hm-list">${current.preview.people.map(p => this.#matchCard(selected, mode, p, current.myCount, t)).join('')}</div>`;
-
     return `
       <section class="home-matches">
         <h2 class="section-title">${HOME_MATCH_TITLES[mode]}</h2>
-        <nav class="hm-tabs" role="tablist" aria-label="${HOME_MATCH_TITLES[mode]}: categorías">
-          ${tabs.map(tab => {
-            const c = byId[tab.id];
-            const on = tab.id === selected;
+        <div class="shop-list">
+          ${rows.map(r => {
+            const c = byId[r.id];
+            if (!c) return '';
+            const n = r.loading ? '…' : r.error ? '!' : r.count;
+            const people = r.loading ? 'Buscando…' : r.error ? 'No se pudo cargar' : r.count === 1 ? '1 persona' : `${r.count} personas`;
             return `
-              <button class="hm-tab ${on ? 'on' : ''}" role="tab" aria-selected="${on}"
-                      data-action="match-tab" data-mode="${mode}" data-category="${tab.id}">
-                <span aria-hidden="true">${c.icon}</span> ${esc(c.label)}
-                <span class="hm-tab-n">${tab.loading ? '…' : tab.count}</span>
-              </button>`;
+              <a class="shop-row match-row" href="${c.routes.matches}/${mode}">
+                <span class="step-ico ${c.css}" aria-hidden="true">${c.icon}</span>
+                <span class="shop-label"><strong>${esc(c.label)}</strong><small>${people}</small></span>
+                <span class="match-n ${!r.loading && r.count ? 'on' : ''}" aria-hidden="true">${n}</span>
+                <span class="hub-arrow" aria-hidden="true">→</span>
+              </a>`;
           }).join('')}
-        </nav>
-        ${body}
+        </div>
       </section>`;
-  }
-
-  /** "En tu sede (Pilar)" o "En todas las sedes" (con aclaración si en la mía no hay). */
-  #scope(preview, session) {
-    if (!session.school.campuses.length) return '';
-    if (preview.filter === ALL) {
-      return `<p class="hm-scope">${session.campus ? `No hay en ${esc(session.campus.name)}, mostramos todas las sedes` : 'Todas las sedes'}</p>`;
-    }
-    return `<p class="hm-scope">En tu sede · ${esc(session.campus?.name ?? '')}</p>`;
-  }
-
-  #matchCard(category, mode, p, total, t) {
-    const n = p.matches.length;
-    const withTotal = mode === 'tienen';   // "Tiene 3 de tus 5" → 3/5 · "Necesita 3 de tus libros" → 3
-    return `
-      <button class="hm-card" data-action="open-match" data-category="${category}" data-mode="${mode}" data-id="${esc(p.id)}">
-        <span class="member-avatar">${esc(initial(p.name))}</span>
-        <span class="match-who">
-          <strong>${esc(p.name)}${p.campus ? ` <span class="match-campus">📍 ${esc(p.campus)}</span>` : ''}</strong>
-          <small>${t.homeCount(n, total)}</small>
-        </span>
-        <span class="match-count">${n}${withTotal ? `<small>/${total}</small>` : ''}</span>
-      </button>`;
   }
 
   #step({ icon, css, title, landing }, n) {

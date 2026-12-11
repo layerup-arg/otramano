@@ -178,7 +178,7 @@ El inicio con sesión tiene solo el saludo y **3 tarjetas grandes** (las mismas 
 | Tarjeta | Ruta | Qué tiene |
 |---|---|---|
 | 📖 **Publicá** — "Publicá lo que necesitás comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
-| 🔎 **Buscá** — "Buscá lo que necesitás y mirá quién lo tiene." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés** |
+| 🔎 **Buscá** — "Buscá lo que necesitás y mirá quién lo tiene." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una fila por categoría y su contador |
 | 🤝 **Coordiná** — "Contactá y seguí tus transacciones." (con globito de conversaciones abiertas) | `#/coordina` | conversaciones **iniciadas** y **finalizadas** |
 
 Las secciones (ícono, título y textos) están en `SECTIONS` de `views/HomeView.js`; las 4 rutas usan el mismo
@@ -190,12 +190,10 @@ conversaciones → Coordiná. El estado del sistema (solo admins) queda abajo de
 En **Publicá** hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
 **Compro** y **Vendo**. Las categorías y sus rutas están en un solo lugar: `js/categories.js`.
 
-En **Buscá** hay dos bloques, **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una
-**pestaña por categoría** (📚 Libros, 👕 Uniformes) con su cantidad de personas. Muestran las **2 primeras personas
-de mi sede** (si en mi sede no hay nadie, de todas las sedes) y "Ver todas (n)" a la pantalla completa de esa
-categoría. Mientras no se toque una pestaña, se abre la primera categoría que tenga coincidencias
-(`models/HomeMatchesModel.js` junta los modelos de cada categoría y recuerda la pestaña elegida).
-Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
+En **Buscá** hay dos títulos, **Tienen lo que buscás** y **Buscan lo que vendés**, y dentro de cada uno una fila
+por categoría (📚 Libros, 👕 Uniformes) igual a las de Publicá, con la **cantidad de personas que coinciden**.
+Cada fila lleva directo al listado completo de esa categoría (`models/HomeMatchesModel.js` junta los modelos de cada
+categoría y da los contadores). Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
 y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 | Sección | Ruta | Quiénes |
@@ -205,7 +203,6 @@ y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 - Ordenadas por cantidad de libros que coinciden (a igualdad, por monto de referencia).
 - La pantalla completa tiene filtro por sede (cada sede + "Todas"). Entra con mi sede; si ahí no hay nadie, con "Todas".
-- Tocar a una persona en Buscá abre la pantalla completa con su panel abierto.
 - El panel muestra los libros que coinciden, los míos que no y sus otros libros, y el botón
   **Iniciar contacto por WhatsApp**: `contact_seller(ids)` (SQL `007`) cuando le escribo a quien vende,
   `contact_buyer(persona, ids)` (SQL `010`) cuando le escribo a quien busca. Ambas registran el contacto

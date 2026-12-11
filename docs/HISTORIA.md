@@ -109,3 +109,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     (`#/publica`, filas Compro/Vendo de libros y uniformes), **Buscá** (`#/busca`, "Tienen lo que buscás" y "Buscan lo que
     vendés") y **Coordiná** (`#/coordina`, conversaciones iniciadas y finalizadas). Los "← volver" llevan a la sección
     correspondiente. Pedido de Lucho.
+47. **Buscá con filas por categoría (11/12/2026):** en Buscá ya no está el resumen con pestañas y las 2 primeras personas.
+    Quedan los dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés") con una fila por categoría (Libros,
+    Uniformes) como las de Publicá, con el contador de personas que coinciden; cada fila lleva al listado completo.
+    Pedido de Lucho.
