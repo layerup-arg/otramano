@@ -22,7 +22,7 @@ Detalle en HISTORIA.
 - **Cache-busting:** que las familias no tengan que hacer Cmd+Shift+R después de cada publicación
   (versionar los imports o un `?v=` en `main.js`).
 - Borrar el esquema `backup_prelanzamiento` en Supabase cuando ya no haga falta.
-- Video "Cómo funciona" (`herramientas/video/gfx.py`): todavía usa los colores y el logo viejos; actualizar
+- Video "Cómo funciona" (`herramientas/video/gfx.py`): todavía usa los colores, la tipografía y el logo viejos; actualizar
   antes de generar uno nuevo.
 - Voz del video: si se quiere más natural, grabar el guion con voz humana y reemplazar el audio.
 
