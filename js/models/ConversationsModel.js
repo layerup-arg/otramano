@@ -15,6 +15,7 @@ import { UniformRepository } from '../repositories/UniformRepository.js';
  *              libro:  key 'book:<id>'              + los datos del libro
  *              prenda: key 'uniform:<itemId>:<talle>' + { itemId, category, name, size, referencePrice }
  *   counts     { book: n, uniform: n } cuántos de cada tipo
+ *   otherDone  { book: n, uniform: n } lo que la otra persona ya marcó como comprado / vendido
  *   closedAt   cuándo cerré MI lado (null = abierta para mí) · otherClosedAt: el lado del otro
  *
  * Abiertas → "Conversaciones iniciadas" · Cerradas (por mí) → "Conversaciones finalizadas".
@@ -197,6 +198,7 @@ export class ConversationsModel extends Model {
       items,
       counts: ConversationsModel.countKinds(items),
       doneCount: items.filter(i => i.mine === 'done').length,
+      otherDone: ConversationsModel.countKinds(items.filter(i => i.theirs === 'done')),   // lo que marcó la otra persona
       createdAt: r.created_at,
       updatedAt: r.updated_at,
       closedAt: iAmBuyer ? r.buyer_closed_at : r.seller_closed_at,

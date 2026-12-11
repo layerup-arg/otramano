@@ -179,7 +179,7 @@ El inicio con sesión tiene solo el saludo y **3 tarjetas grandes** (las mismas 
 |---|---|---|
 | 📖 **Publicá** — "Publicá lo que necesitás comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
 | 🔎 **Buscá** — "Buscá lo que necesitás y mirá quién lo tiene." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una fila por categoría y su contador |
-| 🤝 **Coordiná** — "Contactá y seguí tus transacciones." (con globito de conversaciones abiertas) | `#/coordina` | conversaciones **iniciadas** y **finalizadas** |
+| 🤝 **Coordiná** — "Contactá y seguí tus transacciones." (con globito de conversaciones abiertas) | `#/coordina` | todas las conversaciones **iniciadas** y el link a las **finalizadas** |
 
 Las secciones (ícono, título y textos) están en `SECTIONS` de `views/HomeView.js`; las 4 rutas usan el mismo
 `HomeController` con `section`. Los "← volver" llevan a la sección: Compro/Vendo → Publicá, coincidencias → Buscá,
@@ -228,8 +228,10 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
   (artículo + talle) a la conversación abierta entre los dos, así que una conversación puede tener libros y prendas.
   "Lo compré" saca la prenda de Compro uniformes (`uniform_wants`); "Lo vendí" pasa a vendida la publicación por la
   que se contactaron (o, si ya no está, otra igual del vendedor). Deshacer vuelve todo atrás.
-- En **Coordiná** (`#/coordina`): **💬 Conversaciones iniciadas** (todas las abiertas) y
-  **✅ Conversaciones finalizadas** (las 2 últimas + historial completo), con un aviso cuando no hay.
+- En **Coordiná** (`#/coordina`): **💬 Conversaciones iniciadas** (todas las abiertas) y debajo una fila
+  **✅ Conversaciones finalizadas** con la cantidad, que lleva al historial completo.
+- Cada tarjeta abierta dice **lo que hizo la otra persona**: "🔔 Caro cerró la conversación y marcó 2 libros como
+  vendidos" (o "todavía no marcó nada"). Sale de `theirs` de cada artículo y del cierre de su lado (`otherClosedAt`).
 - Detalle: cada uno marca **su** lado, libro por libro o todo junto, y puede desmarcar mientras esté abierta.
   - Comprador "Lo compré" → el libro sale de su lista de Compro (`wants`).
   - Vendedor "Lo vendí" → su publicación de ese libro pasa a vendida (`offers.status = 'sold'`).

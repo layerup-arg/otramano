@@ -36,7 +36,7 @@ const DB_LABELS = {
  * - #/publica: una fila Compro / Vendo por categoría (js/categories.js).
  * - #/busca: dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés"), cada uno con una fila por categoría
  *   (Libros, Uniformes) con la cantidad de personas que coinciden; cada fila lleva al listado completo.
- * - #/coordina: conversaciones iniciadas y finalizadas.
+ * - #/coordina: todas las conversaciones iniciadas (con lo que hizo la otra parte) y el link a las finalizadas.
  * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'}.
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
@@ -169,17 +169,18 @@ export class HomeView extends View {
       </section>`;
   }
 
-  /** "Conversaciones finalizadas": las 2 últimas + acceso al historial completo. */
+  /** "Conversaciones finalizadas": solo el acceso al historial completo. */
   #closedConversations({ closed }) {
+    const n = closed.length;
     return `
       <section class="home-matches">
-        <div class="hm-head">
-          <h2 class="section-title">✅ Conversaciones finalizadas</h2>
-          ${closed.length ? `<a class="hm-more" href="#/conversaciones/finalizadas">Ver todas${closed.length > 2 ? ` (${closed.length})` : ''} →</a>` : ''}
-        </div>
-        ${closed.length
-          ? `<div class="conv-list">${closed.slice(0, 2).map(conversationCard).join('')}</div>`
-          : '<p class="muted hm-msg">Cuando cierres una conversación, la vas a ver acá.</p>'}
+        <a class="shop-row match-row" href="#/conversaciones/finalizadas">
+          <span class="step-ico i3" aria-hidden="true">✅</span>
+          <span class="shop-label"><strong>Conversaciones finalizadas</strong>
+            <small>${n ? (n === 1 ? '1 conversación' : `${n} conversaciones`) : 'Todavía no cerraste ninguna'}</small></span>
+          <span class="match-n" aria-hidden="true">${n}</span>
+          <span class="hub-arrow" aria-hidden="true">→</span>
+        </a>
       </section>`;
   }
 
