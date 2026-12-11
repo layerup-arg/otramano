@@ -137,9 +137,10 @@ reescribe dejando el motivo.
 - PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude
   nunca propone pasar a producción.
 
-## Logo y colores nuevos (11/12/2026)
-- Logo nuevo que eligió Lucho: flechas en círculo (verdes y arena) con libros, remera y pelota. Dice mejor que
-  OtraMano ya no es solo libros y que las cosas "circulan" entre familias.
-- La paleta de la app pasa a las tonalidades del logo: verde hoja, salvia, arena y gris verdoso (antes azul tinta,
-  tomate y mostaza). El rojo queda solo para errores y borrar; el verde de WhatsApp no cambia (es el de la marca de WhatsApp).
-- Los verdes se oscurecieron un poco respecto del logo para que el texto blanco en botones se lea bien (contraste AA).
+## Logo, colores y tipografía nuevos (11/12/2026)
+- Logo nuevo que eligió Lucho: flechas en círculo con libros, remera y pelota. Dice mejor que OtraMano ya no es solo
+  libros y que las cosas "circulan" entre familias.
+- Paleta: primero se probó la del logo original (verdes y arena) y a Lucho no le gustó. Quedó la de la pieza
+  "marcalo en la app": petróleo, verde agua y azul pizarra; el logo se recoloreó a esos tonos.
+- Tipografía: Lexend en toda la app (antes Fraunces + Nunito), igual de estilo que esa pieza.
+- El rojo queda solo para errores y borrar; el verde de WhatsApp no cambia. Botones con contraste AA.
