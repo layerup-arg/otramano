@@ -29,7 +29,7 @@ export class MatchesView extends View {
 
   template(s) {
     const t = this.texts(s.mode);
-    const back = t.back ?? { href: '#/', label: 'Inicio' };
+    const back = t.back ?? { href: '#/busca', label: 'Buscá' };
     return `
       <a class="back" href="${back.href}">← ${back.label}</a>
       <div class="page-head">

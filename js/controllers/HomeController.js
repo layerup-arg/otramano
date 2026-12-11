@@ -5,21 +5,23 @@ import { CATEGORIES, categoryById } from '../categories.js';
 import { HomeMatchesModel } from '../models/HomeMatchesModel.js';
 
 /**
- * Pantalla de inicio: portada (sin sesión) o panel (con sesión y escuela).
- * El panel muestra, debajo de Compro / Vendo, los dos bloques de coincidencias (con una pestaña por categoría).
+ * Inicio y sus 3 secciones (#/, #/publica, #/busca, #/coordina; ver HomeView).
+ * Sin sesión muestra la portada. Con sesión y escuela: el inicio (3 tarjetas) o la sección pedida.
  * Si la usuaria está logueada pero sin escuela, la manda a #/unirme;
  * si le falta la sede o el WhatsApp, a #/bienvenida.
  */
 export class HomeController extends Controller {
   /**
    * @param {object} deps
+   * @param {string|null} [deps.section]  'publica' | 'busca' | 'coordina' (null = inicio)
    * @param {SessionModel} deps.session
    * @param {import('../models/AppStatusModel.js').AppStatusModel} deps.status
    * @param {import('../models/HomeMatchesModel.js').HomeMatchesModel} deps.homeMatches  coincidencias de todas las categorías
    * @param {import('../models/ConversationsModel.js').ConversationsModel} deps.conversations
    */
-  constructor({ session, status, homeMatches, conversations }) {
+  constructor({ section = null, session, status, homeMatches, conversations }) {
     super();
+    this.section = section;
     this.conversations = conversations;
     this.session = session;
     this.status = status;
@@ -57,6 +59,7 @@ export class HomeController extends Controller {
     if (session.status === STATUS.READY) this.#loadMatches(session);
     this.view.render({
       session,
+      section: this.section,
       status: this.status.state,
       categories: CATEGORIES,
       matches: session.status === STATUS.READY ? HomeMatchesModel.MODES.map(mode => this.homeMatches.summary(mode)) : null,

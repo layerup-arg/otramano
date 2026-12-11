@@ -62,7 +62,7 @@ export class ConversationController extends Controller {
         + '\nVa a pasar a "Conversaciones finalizadas" y ya no se puede cambiar.',
       confirmLabel: 'Cerrar conversación',
     });
-    if (ok && await this.conversations.close(this.id)) location.hash = '#/';
+    if (ok && await this.conversations.close(this.id)) location.hash = '#/coordina';
   }
 
   async #whatsapp() {

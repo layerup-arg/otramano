@@ -71,7 +71,7 @@ export class UniformPickerView extends View {
   template(s) {
     const t = this.texts;
     return `
-      <a class="back" href="#/">← Inicio</a>
+      <a class="back" href="#/publica">← Publicá</a>
       <div class="page-head">
         <div>
           <h1 class="page-title">${t.title}</h1>
