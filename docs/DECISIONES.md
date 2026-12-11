@@ -126,6 +126,10 @@ reescribe dejando el motivo.
   ("6° grado", "2° año"). Pedido de Lucho.
 
 - **Portada (8/12/2026):** el texto de la portada antes de entrar pasa a "Si está bueno, *pasalo.*" + "Dale una segunda oportunidad a las cosas que tus hijos ya no usan…", porque la app ya no es solo de libros (uniformes). Pedido de Lucho.
+- **Inicio en 3 secciones (11/12/2026):** el inicio con sesión muestra solo 3 tarjetas: **Publicá** ("Publicá lo que
+  necesitás comprar o vender"), **Buscá** ("Buscá lo que necesitás y mirá quién lo tiene") y **Coordiná** ("Contactá y
+  seguí tus transacciones"), cada una a su página. Son los mismos 3 pasos de la portada, para que la app se entienda
+  igual antes y después de entrar. Pedido de Lucho porque el inicio había quedado demasiado complicado.
 
 ## Forma de trabajo (8/12/2026)
 - PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude

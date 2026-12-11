@@ -25,7 +25,7 @@ const STATUS_OPTIONS = [
 export class SellView extends View {
   template(s) {
     return `
-      <a class="back" href="#/">← Inicio</a>
+      <a class="back" href="#/publica">← Publicá</a>
       <div class="page-head">
         <div>
           <h1 class="page-title">Vendo</h1>

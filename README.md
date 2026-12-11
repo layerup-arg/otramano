@@ -171,13 +171,26 @@ La mamá elige grado y toca **"Lo quiero"** en los libros que necesita (igual qu
 
 Archivos: `repositories/WantRepository.js` → `models/SearchModel.js` → `views/SearchView.js` → `controllers/SearchController.js`.
 
-## Coincidencias (inicio y #/coincidencias/…)
+## Inicio: Publicá, Buscá y Coordiná (#/, #/publica, #/busca, #/coordina)
 
-En el inicio, arriba hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
+El inicio con sesión tiene solo el saludo y **3 tarjetas grandes** (las mismas 3 de la portada), cada una a su página:
+
+| Tarjeta | Ruta | Qué tiene |
+|---|---|---|
+| 📖 **Publicá** — "Publicá lo que necesitás comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
+| 🔎 **Buscá** — "Buscá lo que necesitás y mirá quién lo tiene." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés** |
+| 🤝 **Coordiná** — "Contactá y seguí tus transacciones." (con globito de conversaciones abiertas) | `#/coordina` | conversaciones **iniciadas** y **finalizadas** |
+
+Las secciones (ícono, título y textos) están en `SECTIONS` de `views/HomeView.js`; las 4 rutas usan el mismo
+`HomeController` con `section`. Los "← volver" llevan a la sección: Compro/Vendo → Publicá, coincidencias → Buscá,
+conversaciones → Coordiná. El estado del sistema (solo admins) queda abajo del inicio.
+
+## Coincidencias (Buscá y #/coincidencias/…)
+
+En **Publicá** hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
 **Compro** y **Vendo**. Las categorías y sus rutas están en un solo lugar: `js/categories.js`.
 
-
-Debajo de esas filas hay dos bloques, **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una
+En **Buscá** hay dos bloques, **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una
 **pestaña por categoría** (📚 Libros, 👕 Uniformes) con su cantidad de personas. Muestran las **2 primeras personas
 de mi sede** (si en mi sede no hay nadie, de todas las sedes) y "Ver todas (n)" a la pantalla completa de esa
 categoría. Mientras no se toque una pestaña, se abre la primera categoría que tenga coincidencias
@@ -192,7 +205,7 @@ y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 - Ordenadas por cantidad de libros que coinciden (a igualdad, por monto de referencia).
 - La pantalla completa tiene filtro por sede (cada sede + "Todas"). Entra con mi sede; si ahí no hay nadie, con "Todas".
-- Tocar a una persona en el inicio abre la pantalla completa con su panel abierto.
+- Tocar a una persona en Buscá abre la pantalla completa con su panel abierto.
 - El panel muestra los libros que coinciden, los míos que no y sus otros libros, y el botón
   **Iniciar contacto por WhatsApp**: `contact_seller(ids)` (SQL `007`) cuando le escribo a quien vende,
   `contact_buyer(persona, ids)` (SQL `010`) cuando le escribo a quien busca. Ambas registran el contacto
@@ -210,7 +223,7 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
 `models/MatchesModel.js` (libros) y `models/UniformMatchesModel.js` (uniformes), un modelo por sentido → `views/MatchesView.js` (y su hija `UniformMatchesView.js`) y `views/HomeView.js`
 (textos en `views/matchTexts.js`) → `controllers/MatchesController.js` y `controllers/HomeController.js`.
 
-## Conversaciones (inicio, #/conversacion/:id, #/conversaciones/finalizadas)
+## Conversaciones (Coordiná, #/conversacion/:id, #/conversaciones/finalizadas)
 
 - Se crean cuando cualquiera de los dos toca **Iniciar contacto** (`contact_seller` / `contact_buyer`).
   Si ya hay una conversación abierta entre ese comprador y ese vendedor, los libros nuevos se **suman** a esa.
@@ -218,8 +231,8 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
   (artículo + talle) a la conversación abierta entre los dos, así que una conversación puede tener libros y prendas.
   "Lo compré" saca la prenda de Compro uniformes (`uniform_wants`); "Lo vendí" pasa a vendida la publicación por la
   que se contactaron (o, si ya no está, otra igual del vendedor). Deshacer vuelve todo atrás.
-- En el inicio: **💬 Conversaciones iniciadas** (arriba de "Quién tiene tus libros") y
-  **✅ Conversaciones finalizadas** (abajo de "Quién necesita tus libros", las 2 últimas + historial completo).
+- En **Coordiná** (`#/coordina`): **💬 Conversaciones iniciadas** (todas las abiertas) y
+  **✅ Conversaciones finalizadas** (las 2 últimas + historial completo), con un aviso cuando no hay.
 - Detalle: cada uno marca **su** lado, libro por libro o todo junto, y puede desmarcar mientras esté abierta.
   - Comprador "Lo compré" → el libro sale de su lista de Compro (`wants`).
   - Vendedor "Lo vendí" → su publicación de ese libro pasa a vendida (`offers.status = 'sold'`).

@@ -183,7 +183,11 @@ export class App {
       session, matches: uniformMatches[mode] ?? uniformMatches[HAVE], ViewClass: UniformMatchesView,
     });
 
-    this.router.add('/', () => new HomeController({ session, status, homeMatches, conversations }));
+    const home = section => new HomeController({ section, session, status, homeMatches, conversations });
+    this.router.add('/', () => home(null));
+    this.router.add('/publica', () => home('publica'));
+    this.router.add('/busca', () => home('busca'));
+    this.router.add('/coordina', () => home('coordina'));
     this.router.add('/conversacion/:id', ({ id }) => new ConversationController({ id, session, conversations }));
     this.router.add('/conversaciones/finalizadas', () => new ConversationsListController({ session, conversations }));
     this.router.add('/unirme', () => new JoinController({ session }));

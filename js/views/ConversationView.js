@@ -17,7 +17,7 @@ export class ConversationView extends View {
     if (loading && !conv) return '<p class="muted pad">Cargando conversación…</p>';
     if (!conv) {
       return `
-        <a class="back" href="#/">← Inicio</a>
+        <a class="back" href="#/coordina">← Coordiná</a>
         <section class="card narrow">
           <h1 class="card-title">No encontramos esa conversación</h1>
           <a class="btn btn-primary block" href="#/">Volver al inicio</a>
@@ -31,7 +31,7 @@ export class ConversationView extends View {
     const anyBusy = Boolean(busy);
 
     return `
-      <a class="back" href="${closed ? '#/conversaciones/finalizadas' : '#/'}">← ${closed ? 'Conversaciones finalizadas' : 'Inicio'}</a>
+      <a class="back" href="${closed ? '#/conversaciones/finalizadas' : '#/coordina'}">← ${closed ? 'Conversaciones finalizadas' : 'Coordiná'}</a>
       <div class="page-head">
         <div>
           <h1 class="page-title">${esc(conv.other.name)}</h1>

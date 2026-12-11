@@ -7,11 +7,22 @@ import { initial } from './MatchesView.js';
 import { ALL } from '../models/BaseMatchesModel.js';
 import { conversationCard } from './conversationCard.js';
 
-const STEPS = [
-  { icon: '📖', css: 'i1', title: 'Publicá', text: 'Elegí de la lista de la escuela los libros y uniformes que tus hijos ya no usan.' },
-  { icon: '🔎', css: 'i2', title: 'Buscá', text: 'Marcá lo que necesitás y mirá quién lo tiene.' },
-  { icon: '🤝', css: 'i3', title: 'Coordiná', text: 'Fijate quién tiene o busca lo tuyo e iniciá una conversación por WhatsApp.' },
-];
+/**
+ * Las 3 secciones de la app. Se usan en la portada ("¿Cómo funciona?", texto `landing`)
+ * y en el inicio con sesión (una tarjeta grande por sección que lleva a su página, texto `text`).
+ */
+export const SECTIONS = Object.freeze([
+  { id: 'publica', route: '#/publica', icon: '📖', css: 'i1', title: 'Publicá',
+    landing: 'Elegí de la lista de la escuela los libros y uniformes que tus hijos ya no usan.',
+    text: 'Publicá lo que necesitás comprar o vender.' },
+  { id: 'busca', route: '#/busca', icon: '🔎', css: 'i2', title: 'Buscá',
+    landing: 'Marcá lo que necesitás y mirá quién lo tiene.',
+    text: 'Buscá lo que necesitás y mirá quién lo tiene.' },
+  { id: 'coordina', route: '#/coordina', icon: '🤝', css: 'i3', title: 'Coordiná',
+    landing: 'Fijate quién tiene o busca lo tuyo e iniciá una conversación por WhatsApp.',
+    text: 'Contactá y seguí tus transacciones.' },
+]);
+export const sectionById = id => SECTIONS.find(s => s.id === id) ?? null;
 
 const DB_LABELS = {
   [AppStatusModel.DB.LOADING]: { css: 'wait', text: 'Conectando…' },
@@ -21,30 +32,42 @@ const DB_LABELS = {
 };
 
 /**
- * Pantalla de inicio.
- * - Sin sesión: portada con "Entrar con Google".
- * - Con sesión y escuela: una fila Compro / Vendo por categoría (js/categories.js) y debajo
- *   los dos bloques de coincidencias ("Tienen lo que buscás" / "Buscan lo que vendés"), con una pestaña
- *   por categoría y las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
+ * Inicio y sus 3 secciones.
+ * - Sin sesión: portada con "Entrar con Google" y los 3 pasos.
+ * - Con sesión, `section` vacío (#/): saludo y 3 tarjetas grandes: Publicá, Buscá y Coordiná.
+ * - #/publica: una fila Compro / Vendo por categoría (js/categories.js).
+ * - #/busca: los dos bloques de coincidencias ("Tienen lo que buscás" / "Buscan lo que vendés"),
+ *   con una pestaña por categoría y las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
+ * - #/coordina: conversaciones iniciadas y finalizadas.
  * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'},
  *   'match-tab' {mode, category}, 'open-match' {category, mode, id}.
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
 export class HomeView extends View {
-  template({ session, status, categories = [], matches = null, conversations = null }) {
-    const ready = session.status === SessionModel.STATUS.READY;
-    const body = ready
-      ? this.#dashboard(session, categories)
-        + (conversations ? this.#openConversations(conversations) : '')
-        + (matches ? matches.map(m => this.#matchBlock(m, categories, session)).join('') : '')
-        + (conversations ? this.#closedConversations(conversations) : '')
-      : this.#landing(session);
-
+  template({ session, status, section = null, categories = [], matches = null, conversations = null }) {
+    if (session.status !== SessionModel.STATUS.READY) return this.#landing(session);
+    const page = sectionById(section);
+    if (!page) {
+      return this.#hub(session, conversations)
+        + (session.isAdmin ? `
+          <h2 class="section-title">Estado del sistema</h2>
+          <div id="status-card">${this.statusCard(status)}</div>` : '');
+    }
+    const body = {
+      publica: () => this.#shopList(categories),
+      busca: () => (matches ? matches.map(m => this.#matchBlock(m, categories, session)).join('') : '<p class="muted hm-msg">Buscando…</p>'),
+      coordina: () => this.#conversations(conversations),
+    }[page.id]();
     return `
-      ${body}
-      ${ready && session.isAdmin ? `
-        <h2 class="section-title">Estado del sistema</h2>
-        <div id="status-card">${this.statusCard(status)}</div>` : ''}`;
+      <a class="back" href="#/">← Inicio</a>
+      <section class="section-head">
+        <span class="step-ico ${page.css}" aria-hidden="true">${page.icon}</span>
+        <div>
+          <h1 class="page-title">${page.title}</h1>
+          <p class="page-lead">${page.text}</p>
+        </div>
+      </section>
+      ${body}`;
   }
 
   /** Se expone aparte para poder refrescar solo la tarjeta de estado. */
@@ -84,17 +107,36 @@ export class HomeView extends View {
       </section>
 
       <h2 class="section-title">¿Cómo funciona?</h2>
-      <div class="steps">${STEPS.map((s, i) => this.#step(s, i + 1)).join('')}</div>`;
+      <div class="steps">${SECTIONS.map((s, i) => this.#step(s, i + 1)).join('')}</div>`;
   }
 
-  #dashboard({ fullName }, categories) {
+  /** Inicio con sesión: saludo y una tarjeta grande por sección. */
+  #hub({ fullName }, conversations) {
     const firstName = esc(String(fullName || '').split(' ')[0]);
+    const openCount = conversations?.open.length ?? 0;
+    const badge = { coordina: openCount ? `<span class="badge" title="Conversaciones iniciadas">${openCount}</span>` : '' };
     return `
       <section class="hello">
         <h1>¡Hola, ${firstName}!</h1>
         <p>¿Qué querés hacer hoy?</p>
       </section>
 
+      <nav class="hub" aria-label="Secciones">
+        ${SECTIONS.map(s => `
+          <a class="hub-card" href="${s.route}">
+            <span class="step-ico ${s.css}" aria-hidden="true">${s.icon}</span>
+            <span class="hub-text">
+              <strong>${s.title} ${badge[s.id] ?? ''}</strong>
+              <small>${s.text}</small>
+            </span>
+            <span class="hub-arrow" aria-hidden="true">→</span>
+          </a>`).join('')}
+      </nav>`;
+  }
+
+  /** Publicá: una fila Compro / Vendo por categoría. */
+  #shopList(categories) {
+    return `
       <div class="shop-list">
         ${categories.map(c => `
           <div class="shop-row">
@@ -109,26 +151,38 @@ export class HomeView extends View {
   }
 
   // ---------- Conversaciones ----------
-  /** "Conversaciones iniciadas": todas las abiertas (si no hay, no se muestra la sección). */
+  /** Coordiná: iniciadas + finalizadas (o un mensaje si todavía no hay ninguna). */
+  #conversations(conversations) {
+    if (!conversations) return '<p class="muted hm-msg">Cargando conversaciones…</p>';
+    if (!conversations.open.length && !conversations.closed.length) {
+      return `<p class="muted hm-msg">Todavía no tenés conversaciones. Cuando contactes a alguien desde
+        <a href="#/busca">Buscá</a> (o alguien te contacte), las vas a ver acá.</p>`;
+    }
+    return this.#openConversations(conversations) + this.#closedConversations(conversations);
+  }
+
+  /** "Conversaciones iniciadas": todas las abiertas. */
   #openConversations({ open }) {
-    if (!open.length) return '';
     return `
       <section class="home-matches">
         <div class="hm-head"><h2 class="section-title">💬 Conversaciones iniciadas</h2></div>
-        <div class="conv-list">${open.map(conversationCard).join('')}</div>
+        ${open.length
+          ? `<div class="conv-list">${open.map(conversationCard).join('')}</div>`
+          : '<p class="muted hm-msg">No tenés conversaciones abiertas.</p>'}
       </section>`;
   }
 
   /** "Conversaciones finalizadas": las 2 últimas + acceso al historial completo. */
   #closedConversations({ closed }) {
-    if (!closed.length) return '';
     return `
       <section class="home-matches">
         <div class="hm-head">
           <h2 class="section-title">✅ Conversaciones finalizadas</h2>
-          <a class="hm-more" href="#/conversaciones/finalizadas">Ver todas${closed.length > 2 ? ` (${closed.length})` : ''} →</a>
+          ${closed.length ? `<a class="hm-more" href="#/conversaciones/finalizadas">Ver todas${closed.length > 2 ? ` (${closed.length})` : ''} →</a>` : ''}
         </div>
-        <div class="conv-list">${closed.slice(0, 2).map(conversationCard).join('')}</div>
+        ${closed.length
+          ? `<div class="conv-list">${closed.slice(0, 2).map(conversationCard).join('')}</div>`
+          : '<p class="muted hm-msg">Cuando cierres una conversación, la vas a ver acá.</p>'}
       </section>`;
   }
 
@@ -196,12 +250,12 @@ export class HomeView extends View {
       </button>`;
   }
 
-  #step({ icon, css, title, text }, n) {
+  #step({ icon, css, title, landing }, n) {
     return `
       <div class="step"><span class="step-n">${n}</span>
         <div class="step-ico ${css}">${icon}</div>
         <h3>${title}</h3>
-        <p>${text}</p>
+        <p>${landing}</p>
       </div>`;
   }
 }
