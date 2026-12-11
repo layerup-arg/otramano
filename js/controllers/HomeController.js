@@ -37,11 +37,6 @@ export class HomeController extends Controller {
     this.view.onAction('shop', ({ category, mode }) => {
       location.hash = categoryById(category)?.routes[mode] ?? '#/';
     });
-    this.view.onAction('match-tab', ({ mode, category }) => this.homeMatches.select(mode, category));
-    this.view.onAction('open-match', ({ category, mode, id }) => {
-      this.homeMatches.requestOpen(category, mode, id);
-      location.hash = `${categoryById(category).routes.matches}/${mode}`;
-    });
 
     this.listen(this.session, 'change', () => this.#render());
     this.listen(this.status, 'change', s => this.view.updateStatus(s));
