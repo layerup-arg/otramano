@@ -91,7 +91,7 @@ export class HomeView extends View {
     const loading = session.status === SessionModel.STATUS.LOADING;
     return `
       <section class="hero">
-        <div class="hero-stack" aria-hidden="true">📚</div>
+        <img class="hero-stack" src="img/logo.svg" alt="" aria-hidden="true">
         <h1>Si está bueno, <em>pasalo.</em></h1>
         <p>Dale una segunda oportunidad a las cosas que tus hijos ya no usan y encontrá lo que necesitan, entre familias de tu comunidad escolar.</p>
         <div class="hero-actions">

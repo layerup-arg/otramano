@@ -116,3 +116,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 48. **Coordiná más simple (11/12/2026):** quedan todas las conversaciones iniciadas y, debajo, solo una fila que lleva
     a las finalizadas (con la cantidad). Cada tarjeta abierta muestra lo que hizo la otra persona ("cerró la
     conversación", "marcó 3 libros como vendidos" o "todavía no marcó nada"). Pedido de Lucho.
+49. **Logo y colores nuevos (11/12/2026):** el logo de flechas en círculo con libros, remera y pelota reemplaza a la
+    pila de libros en el encabezado, la portada, el ícono de la pestaña y el del celular. Toda la app pasa a la paleta
+    del logo (verdes, arena y gris verdoso); detalle en `docs/MARCA.md`. Pedido de Lucho.
