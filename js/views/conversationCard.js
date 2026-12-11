@@ -16,6 +16,23 @@ export function itemsTitle(counts) {
 export const formatDate = iso => (iso ? new Date(iso).toLocaleDateString('es-AR', { day: 'numeric', month: 'short' }) : '');
 
 /**
+ * Lo que hizo la otra persona (solo en las abiertas): "Fede cerró la conversación · marcó 3 libros como vendidos".
+ */
+export function otherActivity(c) {
+  const first = esc(c.other.name.split(' ')[0]);
+  const parts = [];
+  if (c.otherClosedAt) parts.push('cerró la conversación');
+  const n = c.otherDone.book + c.otherDone.uniform;
+  if (n) {
+    const how = c.role === 'buyer' ? (n === 1 ? 'vendido' : 'vendidos') : (n === 1 ? 'comprado' : 'comprados');
+    parts.push(`marcó ${ConversationsModel.describe(c.otherDone)} como ${how}`);
+  }
+  return parts.length
+    ? `<small class="conv-other on">🔔 ${first} ${parts.join(' y ')}</small>`
+    : `<small class="conv-other">${first} todavía no marcó nada</small>`;
+}
+
+/**
  * Tarjeta de una conversación (inicio y listado de finalizadas). Es un link al detalle.
  * Muestra: la otra persona, si compro o vendo, y cuántos libros y prendas se pidieron.
  */
@@ -34,7 +51,7 @@ export function conversationCard(c) {
       <span class="conv-who">
         <strong>${esc(c.other.name)} <span class="conv-badge ${c.role}">${r.badge}</span></strong>
         <small>${ConversationsModel.describe(c.counts)} · ${esc(detail)}</small>
-        ${c.closedAt ? `<small class="conv-when">Finalizada el ${formatDate(c.closedAt)}</small>` : ''}
+        ${c.closedAt ? `<small class="conv-when">Finalizada el ${formatDate(c.closedAt)}</small>` : otherActivity(c)}
       </span>
       <span class="conv-n">${n}<small>${unit[n === 1 ? 0 : 1]}</small></span>
     </a>`;

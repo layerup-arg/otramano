@@ -113,3 +113,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Quedan los dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés") con una fila por categoría (Libros,
     Uniformes) como las de Publicá, con el contador de personas que coinciden; cada fila lleva al listado completo.
     Pedido de Lucho.
+48. **Coordiná más simple (11/12/2026):** quedan todas las conversaciones iniciadas y, debajo, solo una fila que lleva
+    a las finalizadas (con la cantidad). Cada tarjeta abierta muestra lo que hizo la otra persona ("cerró la
+    conversación", "marcó 3 libros como vendidos" o "todavía no marcó nada"). Pedido de Lucho.

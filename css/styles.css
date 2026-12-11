@@ -479,3 +479,6 @@ button.school-chip:hover{border-color:rgba(31,42,68,.3);background:#fff}
 .match-n.on{background:var(--green);color:#fff}
 .section-head + .home-matches .section-title{margin-top:1.4rem}
 .home-matches .shop-list{margin-top:0}
+/* Coordiná: lo que hizo la otra persona en cada conversación abierta */
+.conv-other{display:block;margin-top:.15rem;font-size:.8rem;color:var(--muted)}
+.conv-other.on{color:#1E6B4F;font-weight:800}
