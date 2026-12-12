@@ -177,9 +177,9 @@ El inicio con sesión tiene solo el saludo y **3 tarjetas grandes** (las mismas 
 
 | Tarjeta | Ruta | Qué tiene |
 |---|---|---|
-| 📖 **Publicá** — "Publicá lo que necesitás comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
-| 🔎 **Buscá** — "Quién tiene lo que comprás y quién busca lo que vendés." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una fila por categoría y su contador |
-| 🤝 **Coordiná** — "Contactá y seguí tus transacciones." (con globito de conversaciones abiertas) | `#/coordina` | todas las conversaciones **iniciadas** y el link a las **finalizadas** |
+| 📖 **Publicá** — "Lo que querés comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
+| 🔎 **Buscá** — "Quién lo tiene o quién lo necesita." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una fila por categoría y su contador |
+| 🤝 **Coordiná** — "El intercambio directamente por WhatsApp." (con globito de conversaciones abiertas) | `#/coordina` | todas las conversaciones **iniciadas** y el link a las **finalizadas** |
 
 Las secciones (ícono, título y textos) están en `SECTIONS` de `views/HomeView.js`; las 4 rutas usan el mismo
 `HomeController` con `section`. Los "← volver" llevan a la sección: Compro/Vendo → Publicá, coincidencias → Buscá,
