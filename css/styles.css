@@ -410,8 +410,7 @@ button.school-chip:hover{border-color:rgba(15,59,65,.3);background:#fff}
 .shop-btn{flex:0 0 auto;font-family:inherit;font-weight:800;font-size:.92rem;color:var(--ink);border:0;border-radius:12px;padding:.65rem 1rem;cursor:pointer;transition:transform .12s,filter .12s}
 .shop-btn:hover{filter:brightness(.96)}
 .shop-btn:active{transform:translateY(2px)}
-.shop-btn.buy{background:#CCDADF}
-.shop-btn.sell{background:#B1CDD0}
+.shop-btn.buy,.shop-btn.sell{background:var(--teal);color:#fff;box-shadow:0 3px 0 var(--teal-dark)}
 @media(max-width:380px){.shop-btn{padding:.6rem .75rem;font-size:.88rem}.shop-row{gap:.55rem}}
 
 /* VENDO UNIFORMES: botón que abre un formulario compacto */
