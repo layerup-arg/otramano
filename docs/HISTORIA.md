@@ -129,3 +129,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 52. **Diagrama del modelo de datos (7/12/2026):** `docs/MODELO_DATOS.md` con el diagrama entidad-relación (mermaid)
     de todas las tablas hasta `024`, incluido uniformes, y una explicación corta por partes.
 53. **Textos de Publicá, Buscá y Coordiná (12/12/2026):** para no repetir palabras, las tarjetas del inicio y el encabezado de cada sección dicen "Lo que querés comprar o vender.", "Quién lo tiene o quién lo necesita." y "El intercambio directamente por WhatsApp." Pedido de Lucho.
+54. **Texto de Coordiná (12/12/2026):** queda "El intercambio por WhatsApp." (sin "directamente"). Pedido de Lucho.
