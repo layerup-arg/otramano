@@ -125,3 +125,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     que colgaba de él (publicaciones de Vendo y Compro, contactos, prendas en conversaciones y las conversaciones que
     eran solo de uniformes; las mixtas conservan sus libros) y carga la lista nueva ("Darwing" queda "Darwin", como en
     017). Primero en `develop`. Pedido de Lucho.
+51. **Texto de Buscá (12/12/2026):** la tarjeta y el encabezado de Buscá dicen "Quién tiene lo que comprás y quién busca lo que vendés." Pedido de Lucho.
