@@ -6,8 +6,8 @@
 
 > **Para trabajar con Claude:** empezar por [`CLAUDE.md`](CLAUDE.md). Decisiones, historia, pendientes y marca en [`docs/`](docs/).
 
-App web para que las familias de una escuela compren, vendan e intercambien los libros escolares:
-quien terminó un grado le pasa sus libros a quien empieza ese grado.
+App web para que las familias de una escuela compren, vendan e intercambien libros y uniformes escolares:
+quien terminó un grado le pasa sus libros a quien empieza ese grado, y las prendas se pasan por artículo y talle.
 
 - **Online:** https://layerup-arg.github.io/otramano/
 - **Front:** HTML + CSS + JavaScript con módulos ES (sin build, sin frameworks). Lo sirve GitHub Pages.
@@ -132,15 +132,19 @@ cuando se completó el anterior y cambiar uno borra los siguientes. Todos son ob
 **+ Agregar comentario (opcional)** se suma una nota de hasta 255 caracteres. Cada publicación es **una prenda de
 un talle** (el talle tiene que ser uno de los que cargó el admin; la base lo valida).
 Al publicar, el formulario se limpia y se cierra.
-Abajo, **Mis uniformes publicados**, agrupados por categoría y colapsables, con Disponible / Reservado / Vendido
+Abajo, **Prendas que vendo** (con el botón "¿Quién las necesita?" al lado), agrupados por categoría y colapsables, con Disponible / Reservado / Vendido
 y Quitar (un solo click, sin confirmación, como en Vendo libros).
 
 Archivos: `repositories/UniformOfferRepository.js` → `models/UniformsSellModel.js` → `views/UniformsSellView.js` → `controllers/UniformsSellController.js`.
 
 ## Compro uniformes (#/uniformes/compro)
-Igual que Vendo uniformes pero **sin estado ni comentario**: botón **+ Buscar una prenda** → categoría → artículo →
-talle → **Lo busco** (no deja marcar dos veces la misma prenda y talle). Abajo, **Uniformes que busco** por categoría,
-con Quitar.
+Botón **+ Buscar una prenda** → categoría → artículo → talle (sin estado ni comentario). **A medida que se elige**, se
+listan las prendas que ya publicaron los demás y coinciden: con la categoría, todas las de esa categoría; con el
+artículo, las de ese artículo; con el talle, las de ese talle (primero las de mi sede). Si no hay nada: "No hay
+artículos disponibles para esta búsqueda". Cada prenda tiene **💬 Contactar** (`contact_uniform_seller`: registra el
+contacto, crea la conversación y abre WhatsApp). Con los tres pasos, **Publicar búsqueda** la guarda en
+`uniform_wants` (no deja repetir prenda y talle) y entra en las coincidencias. Abajo, **Prendas que busco** (con el botón "¿Quién los tiene?" al lado) por
+categoría, con Quitar.
 
 Vendo y Compro uniformes comparten clases base (herencia): `UniformPickerModel` (catálogo, pasos en orden, formulario
 que se abre y se cierra limpio, mis prendas por categoría), `UniformPickerView` (formulario y lista) y
@@ -167,18 +171,29 @@ La mamá elige grado y toca **"Lo quiero"** en los libros que necesita (igual qu
 
 Archivos: `repositories/WantRepository.js` → `models/SearchModel.js` → `views/SearchView.js` → `controllers/SearchController.js`.
 
-## Coincidencias (inicio y #/coincidencias/…)
+## Inicio: Publicá, Buscá y Coordiná (#/, #/publica, #/busca, #/coordina)
 
-En el inicio, arriba hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
+El inicio con sesión tiene solo el saludo y **3 tarjetas grandes** (las mismas 3 de la portada), cada una a su página:
+
+| Tarjeta | Ruta | Qué tiene |
+|---|---|---|
+| 📖 **Publicá** — "Publicá lo que necesitás comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
+| 🔎 **Buscá** — "Quién tiene lo que comprás y quién busca lo que vendés." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una fila por categoría y su contador |
+| 🤝 **Coordiná** — "Contactá y seguí tus transacciones." (con globito de conversaciones abiertas) | `#/coordina` | todas las conversaciones **iniciadas** y el link a las **finalizadas** |
+
+Las secciones (ícono, título y textos) están en `SECTIONS` de `views/HomeView.js`; las 4 rutas usan el mismo
+`HomeController` con `section`. Los "← volver" llevan a la sección: Compro/Vendo → Publicá, coincidencias → Buscá,
+conversaciones → Coordiná. El estado del sistema (solo admins) queda abajo del inicio.
+
+## Coincidencias (Buscá y #/coincidencias/…)
+
+En **Publicá** hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
 **Compro** y **Vendo**. Las categorías y sus rutas están en un solo lugar: `js/categories.js`.
 
-
-Debajo de esas filas hay dos bloques, **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una
-**pestaña por categoría** (📚 Libros, 👕 Uniformes) con su cantidad de personas. Muestran las **2 primeras personas
-de mi sede** (si en mi sede no hay nadie, de todas las sedes) y "Ver todas (n)" a la pantalla completa de esa
-categoría. Mientras no se toque una pestaña, se abre la primera categoría que tenga coincidencias
-(`models/HomeMatchesModel.js` junta los modelos de cada categoría y recuerda la pestaña elegida).
-Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
+En **Buscá** hay dos títulos, **Tienen lo que buscás** y **Buscan lo que vendés**, y dentro de cada uno una fila
+por categoría (📚 Libros, 👕 Uniformes) igual a las de Publicá, con la **cantidad de personas que coinciden**.
+Cada fila lleva directo al listado completo de esa categoría (`models/HomeMatchesModel.js` junta los modelos de cada
+categoría y da los contadores). Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
 y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 | Sección | Ruta | Quiénes |
@@ -188,7 +203,6 @@ y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 - Ordenadas por cantidad de libros que coinciden (a igualdad, por monto de referencia).
 - La pantalla completa tiene filtro por sede (cada sede + "Todas"). Entra con mi sede; si ahí no hay nadie, con "Todas".
-- Tocar a una persona en el inicio abre la pantalla completa con su panel abierto.
 - El panel muestra los libros que coinciden, los míos que no y sus otros libros, y el botón
   **Iniciar contacto por WhatsApp**: `contact_seller(ids)` (SQL `007`) cuando le escribo a quien vende,
   `contact_buyer(persona, ids)` (SQL `010`) cuando le escribo a quien busca. Ambas registran el contacto
@@ -206,7 +220,7 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
 `models/MatchesModel.js` (libros) y `models/UniformMatchesModel.js` (uniformes), un modelo por sentido → `views/MatchesView.js` (y su hija `UniformMatchesView.js`) y `views/HomeView.js`
 (textos en `views/matchTexts.js`) → `controllers/MatchesController.js` y `controllers/HomeController.js`.
 
-## Conversaciones (inicio, #/conversacion/:id, #/conversaciones/finalizadas)
+## Conversaciones (Coordiná, #/conversacion/:id, #/conversaciones/finalizadas)
 
 - Se crean cuando cualquiera de los dos toca **Iniciar contacto** (`contact_seller` / `contact_buyer`).
   Si ya hay una conversación abierta entre ese comprador y ese vendedor, los libros nuevos se **suman** a esa.
@@ -214,8 +228,10 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
   (artículo + talle) a la conversación abierta entre los dos, así que una conversación puede tener libros y prendas.
   "Lo compré" saca la prenda de Compro uniformes (`uniform_wants`); "Lo vendí" pasa a vendida la publicación por la
   que se contactaron (o, si ya no está, otra igual del vendedor). Deshacer vuelve todo atrás.
-- En el inicio: **💬 Conversaciones iniciadas** (arriba de "Quién tiene tus libros") y
-  **✅ Conversaciones finalizadas** (abajo de "Quién necesita tus libros", las 2 últimas + historial completo).
+- En **Coordiná** (`#/coordina`): **💬 Conversaciones iniciadas** (todas las abiertas) y debajo una fila
+  **✅ Conversaciones finalizadas** con la cantidad, que lleva al historial completo.
+- Cada tarjeta abierta dice **lo que hizo la otra persona**: "🔔 Caro cerró la conversación y marcó 2 libros como
+  vendidos" (o "todavía no marcó nada"). Sale de `theirs` de cada artículo y del cierre de su lado (`otherClosedAt`).
 - Detalle: cada uno marca **su** lado, libro por libro o todo junto, y puede desmarcar mientras esté abierta.
   - Comprador "Lo compré" → el libro sale de su lista de Compro (`wants`).
   - Vendedor "Lo vendí" → su publicación de ese libro pasa a vendida (`offers.status = 'sold'`).
@@ -232,7 +248,7 @@ Código: `models/BaseMatchesModel.js` (filtro por sede, orden, contacto; genéri
 
 ## Modelo de datos (Supabase)
 
-Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes), `019_compro_uniformes.sql` (uniformes que busca cada familia), `020_contacto_uniformes.sql` (contacto por WhatsApp en las coincidencias de uniformes), `021_conversaciones_uniformes.sql` (prendas en las conversaciones).
+Scripts en `supabase/`, se corren en orden en el SQL Editor: `001_base.sql`, `002_modelo.sql`, `003_datos_st_johns.sql`, `004_un_admin_minimo.sql`, `005_autor_editorial.sql`, `006_listas_2027.sql`, `007_contactar_vendedor.sql`, `008_idioma.sql`, `009_sedes.sql`, `010_contactar_comprador.sql`, `011_nombre_otramano.sql`, `012_conversaciones.sql`, `013_reporte_diario.sql` (reporte por notificación ntfy, ver `docs/REPORTE_DIARIO.md`), `014_reporte_4_veces.sql` (el reporte a las 10, 14, 18 y 22 h), `015_uniformes.sql` (catálogo de uniformes), `016_uniformes_st_johns.sql` (los 48 artículos de uniforme de St John's), `017_uniformes_correcciones.sql` (Darwin y Pantalón), `018_vendo_uniformes.sql` (publicaciones de uniformes), `019_compro_uniformes.sql` (uniformes que busca cada familia), `020_contacto_uniformes.sql` (contacto por WhatsApp en las coincidencias de uniformes), `021_conversaciones_uniformes.sql` (prendas en las conversaciones), `022_reporte_libros_sedes.sql`, `023_secundaria_st_johns.sql` (1° a 6° año), `024_uniformes_lista_nueva.sql` (reemplaza el catálogo de uniformes por la lista nueva de 52 artículos y borra lo que dependía del anterior).
 
 | Tabla | Qué guarda | Quién escribe |
 |---|---|---|

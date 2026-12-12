@@ -1,33 +1,50 @@
 # Marca OtraMano — para marketing, redes y piezas
 
 ## Nombre y lema
-- **OtraMano** (una palabra, M mayúscula). En el logo: "Otra" en tinta y "Mano" en tomate.
-- Lema: **"Los libros también pasan de grado."**
+- **OtraMano** (una palabra, M mayúscula). Escrito: "Otra" en tinta y "Mano" en verde hoja.
+- Portada de la app (desde 8/12/2026): **"Si está bueno, *pasalo.*"** + "Dale una segunda oportunidad a las cosas
+  que tus hijos ya no usan y encontrá lo que necesitan, entre familias de tu comunidad escolar."
+  Se usa porque la app ya no es solo de libros (también uniformes).
+- Lema original, para piezas de libros: **"Los libros también pasan de grado."**
 - Idea: los libros del colegio pasan de una familia a otra, de un grado al siguiente. Se ahorra plata y se reusa.
 - Antes se llamó PasaLibro (no usar: ese nombre es de otro).
 
-## Colores (de `css/styles.css`)
+## Logo (desde 11/12/2026)
+Tres flechas que giran en círculo (en petróleo, verde agua y celeste grisáceo) alrededor de una pila de libros,
+una remera en su percha y una pelota: las cosas del colegio que pasan de una familia a otra.
+- `img/logo.svg` (fondo transparente, para la web), `img/logo-512.png`, `logo-180.png` (ícono del celular),
+  `logo-120.png` (fondo blanco) y `img/favicon-64.png`.
+- El primer dibujo vino en verdes y arena; se recoloreó a la paleta de abajo (Lucho prefirió estos tonos).
+- Para piezas chicas (menos de 32 px) se pierden la percha y la pelota.
+
+## Colores (de `css/styles.css`, desde 11/12/2026)
+Tomados de la pieza "marcalo en la app" que eligió Lucho: petróleo, verde agua y azul pizarra.
 | Nombre | Hex | Uso |
 |---|---|---|
-| Papel | `#FBF7EF` | fondo principal |
-| Papel 2 | `#F3ECDD` | fondos secundarios, fondo de videos |
-| Tinta | `#1F2A44` | textos, fondo oscuro de cierres |
-| Tinta 2 | `#4A5672` | textos secundarios |
-| Tomate | `#E85D3F` | acento principal ("Mano", botones) |
-| Mostaza | `#F2B33D` | acento cálido, sombras de tarjetas |
-| Verde | `#2F8F6B` | acciones positivas, WhatsApp |
-| Cielo | `#3D7DD8` | información |
+| Papel | `#F7F9F9` | fondo principal (blanco apenas frío) |
+| Papel 2 / Burbuja | `#E5EDF0` | fondos secundarios, globos de texto, fondo de videos |
+| Tinta (azul pizarra) | `#0F3B41` | textos, portada, barra de abajo |
+| Tinta 2 | `#4A666B` | textos secundarios |
+| Petróleo | `#2F7A87` | acento principal ("Mano", botones, números). Texto blanco encima: contraste 4,9 |
+| Petróleo oscuro | `#1F5F68` | sombra de botones, texto sobre fondos claros |
+| Verde agua | `#71AAB1` | manchas y detalles decorativos |
+| Bruma | `#B1CDD0` | sombras de tarjetas, bordes suaves; versión clara `#9FD0D4` para destacar sobre tinta ("pasalo.") |
+| Rojo ladrillo | `#B4442A` | solo errores y botones de borrar |
 
-## Tipografías
-- **Fraunces** (títulos, serif con carácter, pesos 600–800).
-- **Nunito** (textos y botones, redondeada, 400–800).
-Ambas de Google Fonts; para piezas offline están en npm (`@fontsource-variable/fraunces`, `@fontsource-variable/nunito`).
+Fondos suaves: petróleo `#E2F0F1` (texto `#1F5F68`), gris azulado `#EDF1F3` (texto `#4A5F66`).
+Los pares de texto y fondo pasan el contraste AA (4,5 o más), salvo los textos apagados de ayuda (`#71898D`).
+El verde de WhatsApp (`#25D366`) se mantiene en su botón.
+
+## Tipografía
+- **Lexend** (Google Fonts) para todo: títulos (700–800) y textos/botones (400–700). Sans redondeada y muy legible,
+  la más parecida a la de la pieza que eligió Lucho. Antes: Fraunces (títulos) y Nunito (textos).
+- Para piezas offline está en npm: `@fontsource-variable/lexend`.
 
 ## Tono
 - Español rioplatense, cercano, con voseo ("tocás", "marcá", "entrás").
 - Simple y práctico: frases cortas, verbos de acción. Nada de tecnicismos.
 - Habla a **familias** (en la práctica, mayormente mamás de la escuela).
-- Ícono/emoji de la app: 📚. Secciones: 📗 Quién tiene tus libros · 📙 Quién necesita tus libros · 💬 Conversaciones.
+- Ícono de la app: el logo (antes era el emoji 📚, que sigue para la categoría Libros). Secciones: 📗 Quién tiene tus libros · 📙 Quién necesita tus libros · 💬 Conversaciones.
 
 ## Mensajes clave
 1. Comprá los libros del colegio a otras familias, y vendé los que ya usaron tus hijos.

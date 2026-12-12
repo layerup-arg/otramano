@@ -99,7 +99,12 @@ export class App {
       membersAdmin: new MembersAdminModel(this.repos.members),
       uniformsAdmin: new UniformsAdminModel(this.repos.uniforms),
       uniformsSell: new UniformsSellModel({ uniformRepo: this.repos.uniforms, offerRepo: this.repos.uniformOffers }),
-      uniformsBuy: new UniformsBuyModel({ uniformRepo: this.repos.uniforms, wantRepo: this.repos.uniformWants }),
+      uniformsBuy: new UniformsBuyModel({
+        uniformRepo: this.repos.uniforms,
+        wantRepo: this.repos.uniformWants,
+        offerRepo: this.repos.uniformOffers,
+        schoolRepo: this.repos.schools,
+      }),
       sell: new SellModel({
         catalogRepo: this.repos.catalog,
         offerRepo: this.repos.offers,
@@ -178,7 +183,11 @@ export class App {
       session, matches: uniformMatches[mode] ?? uniformMatches[HAVE], ViewClass: UniformMatchesView,
     });
 
-    this.router.add('/', () => new HomeController({ session, status, homeMatches, conversations }));
+    const home = section => new HomeController({ section, session, status, homeMatches, conversations });
+    this.router.add('/', () => home(null));
+    this.router.add('/publica', () => home('publica'));
+    this.router.add('/busca', () => home('busca'));
+    this.router.add('/coordina', () => home('coordina'));
     this.router.add('/conversacion/:id', ({ id }) => new ConversationController({ id, session, conversations }));
     this.router.add('/conversaciones/finalizadas', () => new ConversationsListController({ session, conversations }));
     this.router.add('/unirme', () => new JoinController({ session }));

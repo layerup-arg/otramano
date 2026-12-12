@@ -1,6 +1,6 @@
 # Modelo de datos
 
-Diagrama entidad-relación de la base, sacado de las migraciones `supabase/001` a `022` (rama `develop`, 7/12/2026).
+Diagrama entidad-relación de la base, sacado de las migraciones `supabase/001` a `024` (rama `develop`, 7/12/2026).
 Sin datos. Si una migración nueva cambia tablas, actualizar este archivo.
 
 **Idea general:** todo cuelga de la escuela (la comunidad). Los catálogos (libros y uniformes) son iguales para toda

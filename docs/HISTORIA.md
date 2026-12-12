@@ -80,5 +80,51 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     prendas; "Lo compré" / "Lo vendí" funcionan igual. Primero en `develop`.
 39. **Inicio con coincidencias por categoría (7/12/2026):** bloques "Tienen lo que buscás" y "Buscan lo que vendés"
     con pestañas Libros / Uniformes (`HomeMatchesModel`, categorías en `js/categories.js`). Primero en `develop`.
-40. **Diagrama del modelo de datos (7/12/2026):** `docs/MODELO_DATOS.md` con el diagrama entidad-relación (mermaid)
-    de todas las tablas hasta `022`, incluido uniformes, y una explicación corta por partes.
+40. **Verificación de marca en Google, preparación (8/12/2026):** página `terminos.html`, links Privacidad · Términos
+    en los pies, portada con texto estático (visible sin JavaScript) y logo `img/logo.svg` / `logo-120.png` / `logo-512.png`.
+    Los pasos en Google Cloud y Search Console los hace Lucho (ver PENDIENTES).
+41. **Marca verificada en Google (8/12/2026):** términos y logo en producción (PR #24), dominio verificado en
+    Search Console (TXT en Cloudflare), Información de la marca completa en Google Cloud (dominios autorizados:
+    otramano.com.ar y los dos de Supabase; se sacó github.io), verificación automática aprobada y marca publicada.
+    Para entrar a Google Cloud hubo que activar la verificación en 2 pasos en la cuenta layerup.arg.
+40. **Compro uniformes con lo publicado (8/12/2026):** mientras se elige categoría, artículo y talle se listan las
+    prendas publicadas que coinciden, con "Contactar"; con los 3 campos, "Publicar búsqueda". Primero en `develop`.
+41. **Libros de secundaria (8/12/2026):** St John's suma 1° a 6° año (SQL 023, después de 6° grado). La grilla de
+    Compro, Vendo y Administrar muestra 1°P..6°P y 1°S..6°S (en el celular, primaria arriba y secundaria abajo); el título
+    dice "N° grado" o "N° año". Primero en `develop`. Los libros de cada año los carga un admin.
+42. **Testing completo antes de producción (8/12/2026):** base local con las 23 migraciones y la app de `develop`,
+    con familias inventadas en 2 escuelas: login, libros, uniformes, coincidencias, conversaciones, admin, sedes,
+    permisos (RLS) y celular/compu. Todo OK salvo la mezcla de escuelas en "Mis prendas" de Uniformes (anotada en
+    PENDIENTES, para la segunda escuela).
+43. **Portada y textos para libros y uniformes (8/12/2026):** portada "Si está bueno, pasalo.", pasos, título,
+    descripción, Privacidad y Términos ya hablan de libros y uniformes (PR 34).
+44. **Herramienta de testing local (8/12/2026):** `herramientas/testing/` (base local + shim con RLS + Playwright).
+    Reglas de trabajo anotadas en CLAUDE.md: PRs a `develop` se mergean directo; escuelas totalmente aisladas.
+45. **Uniformes: botón de coincidencias junto a la lista (9/12/2026):** en Compro uniformes la lista pasa a
+    "Prendas que busco" con el botón "¿Quién los tiene?" al lado; en Vendo, "Prendas que vendo" con "¿Quién las necesita?".
+    En celular el botón se achica para entrar en la misma línea. "+ Buscar una prenda" y "+ Publicar una prenda" pasan
+    arriba; el cartel de precios de referencia solo se ve con el formulario abierto, debajo de su título.
+46. **Rediseño del inicio: Publicá, Buscá y Coordiná (11/12/2026):** el inicio quedó demasiado cargado, así que pasa a
+    tener solo el saludo y 3 tarjetas grandes (las mismas 3 de la portada), cada una a su página: **Publicá**
+    (`#/publica`, filas Compro/Vendo de libros y uniformes), **Buscá** (`#/busca`, "Tienen lo que buscás" y "Buscan lo que
+    vendés") y **Coordiná** (`#/coordina`, conversaciones iniciadas y finalizadas). Los "← volver" llevan a la sección
+    correspondiente. Pedido de Lucho.
+47. **Buscá con filas por categoría (11/12/2026):** en Buscá ya no está el resumen con pestañas y las 2 primeras personas.
+    Quedan los dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés") con una fila por categoría (Libros,
+    Uniformes) como las de Publicá, con el contador de personas que coinciden; cada fila lleva al listado completo.
+    Pedido de Lucho.
+48. **Coordiná más simple (11/12/2026):** quedan todas las conversaciones iniciadas y, debajo, solo una fila que lleva
+    a las finalizadas (con la cantidad). Cada tarjeta abierta muestra lo que hizo la otra persona ("cerró la
+    conversación", "marcó 3 libros como vendidos" o "todavía no marcó nada"). Pedido de Lucho.
+49. **Logo, colores y tipografía nuevos (11/12/2026):** el logo de flechas en círculo con libros, remera y pelota
+    reemplaza a la pila de libros en el encabezado, la portada, el ícono de la pestaña y el del celular. Primero se
+    probó la paleta verde del logo; a Lucho no le gustó y quedó petróleo, verde agua y azul pizarra (logo recoloreado),
+    con Lexend como tipografía. Detalle en `docs/MARCA.md`. Pedido de Lucho.
+50. **Lista nueva de uniformes (11/12/2026):** Lucho pasó una lista nueva (52 artículos en 5 categorías: Campera,
+    Deporte, Formal, Houses y Kinder). `024_uniformes_lista_nueva.sql` borra el catálogo anterior de St John's y todo lo
+    que colgaba de él (publicaciones de Vendo y Compro, contactos, prendas en conversaciones y las conversaciones que
+    eran solo de uniformes; las mixtas conservan sus libros) y carga la lista nueva ("Darwing" queda "Darwin", como en
+    017). Primero en `develop`. Pedido de Lucho.
+51. **Texto de Buscá (12/12/2026):** la tarjeta y el encabezado de Buscá dicen "Quién tiene lo que comprás y quién busca lo que vendés." Pedido de Lucho.
+52. **Diagrama del modelo de datos (7/12/2026):** `docs/MODELO_DATOS.md` con el diagrama entidad-relación (mermaid)
+    de todas las tablas hasta `024`, incluido uniformes, y una explicación corta por partes.

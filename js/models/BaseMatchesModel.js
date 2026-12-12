@@ -1,4 +1,5 @@
 import { Model } from '../core/Model.js';
+import { contactMessage } from '../utils/contactMessage.js';
 
 /** Todas las sedes (valor del filtro). */
 export const ALL = 'all';
@@ -166,16 +167,12 @@ export class BaseMatchesModel extends Model {
 
   // ---------- interno ----------
   #message({ name, entries, myName, schoolName, campusName }) {
-    const first = s => (s || '').trim().split(/\s+/)[0];
-    const from = schoolName ? `, de ${schoolName}${campusName ? ` (sede ${campusName})` : ''}` : '';
-    return [
-      `¡Hola ${first(name)}! Soy ${first(myName)}${from}. 👋`,
-      this.isHave ? this.messageIntro.have : this.messageIntro.need,
-      '',
-      ...entries.map(e => `• ${this.itemLine(e)}`),
-      '',
-      this.isHave ? '¿Siguen disponibles? ¡Gracias!' : '¿Te interesan? ¡Avisame!',
-    ].join('\n');
+    return contactMessage({
+      name, myName, schoolName, campusName,
+      intro: this.isHave ? this.messageIntro.have : this.messageIntro.need,
+      lines: entries.map(e => this.itemLine(e)),
+      outro: this.isHave ? '¿Siguen disponibles? ¡Gracias!' : '¿Te interesan? ¡Avisame!',
+    });
   }
 
   #filterBy(filter) {

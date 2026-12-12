@@ -7,8 +7,12 @@ Este archivo lo lee Claude al empezar cada sesión. Es la memoria del proyecto: 
 
 ## Qué es
 
-OtraMano (antes **PasaLibro**) es una app web para que las familias de una escuela se compren y vendan los libros
-que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lema: *"Los libros también pasan de grado."*
+OtraMano (antes **PasaLibro**) es una app web para que las familias de una escuela se compren y vendan lo que pide
+el colegio: **libros** (quien terminó un grado se los pasa a quien lo empieza) y **uniformes** (por prenda y talle).
+Portada (desde 8/12/2026): *"Si está bueno, pasalo."* Lema original: *"Los libros también pasan de grado."*
+
+- **Modelo:** todo gira en torno a la **comunidad** (hoy, la escuela). Los artículos (libros, uniformes y los que
+  vengan) son los mismos para toda la comunidad; la **sede es solo un filtro**. Categorías nuevas: `js/categories.js`.
 
 - **Dueño:** Lucho, de LayerUp Argentina. Habla en español rioplatense: respondé siempre en español.
   Prefiere explicaciones simples y visuales, y que le pregunte antes si algo es ambiguo.
@@ -26,9 +30,10 @@ que pide el colegio: quien terminó un grado se los pasa a quien lo empieza. Lem
 | Hosting | GitHub Pages. Tarda ~1–10 min en publicar; el navegador cachea: pedir Cmd+Shift+R para ver cambios |
 | Base | Supabase, proyecto `otramano`, ref `ncodklvyclrcshlxeqqp` (no se puede cambiar), región São Paulo. Prueba: `otramano-dev`, ref `yeviyusanydiatlbisdy` |
 | Auth | Solo Google, vía Supabase Auth. Google Cloud: proyecto **OtraMano**, ID `pasalibro` (no se puede cambiar), cliente OAuth "OtraMano Web" |
-| Google | Pantalla de consentimiento **En producción**, permisos no sensibles, sin logo → no requiere verificación. Para que diga "OtraMano" en vez de `ncodklvyclrcshlxeqqp.supabase.co` hace falta dominio propio + verificación de marca (PENDIENTES) |
+| Google | Pantalla de consentimiento **En producción**, permisos no sensibles. **Marca verificada y publicada** (8/12/2026): nombre OtraMano, logo, home/privacidad/términos en otramano.com.ar, dominio verificado en Search Console (TXT en Cloudflare, no borrar) |
 | Dominio | `otramano.com.ar` (NIC.ar, a nombre de Lucho), DNS en Cloudflare (cuenta layerup.arg@gmail.com) |
-| Contacto legal | layerup.arg@gmail.com (está en `privacidad.html`) |
+| Contacto legal | layerup.arg@gmail.com (está en `privacidad.html` y `terminos.html`) |
+| Logo | `img/logo.svg` (flechas en círculo con libros, remera y pelota; desde 11/12/2026); PNG 120, 180 y 512 y `favicon-64.png` en `img/`. Paleta en `docs/MARCA.md` |
 
 Supabase: Site URL `https://otramano.com.ar/`, redirects `https://otramano.com.ar/**` y `https://layerup-arg.github.io/otramano/**`.
 La publishable key está en `js/config.js` y es pública por diseño: la seguridad la da RLS.
@@ -41,12 +46,14 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
 3. **Mínimos datos personales:** no se guarda en qué grado están los hijos. El WhatsApp es privado
    (`profile_contact`) y solo se entrega a través de una función que registra el contacto.
 4. **Grupo cerrado:** todo se ve solo siendo miembro de la escuela (RLS). Toda tabla nueva lleva RLS y políticas.
-5. **Las familias no publican libros libres:** solo eligen del catálogo que carga un admin.
+5. **Las familias no publican artículos libres:** libros y prendas salen del catálogo que carga un admin.
 6. **Capas:** los repositorios son la ÚNICA capa que conoce nombres de tablas/columnas. Los modelos no tocan el DOM;
    las vistas no tocan la base. Botones con `data-action`, delegados por la vista.
 7. **Textos de la UI en español rioplatense** (vos, tocás, marcá). Las familias son "usuarios"/"familias" en la UI.
 8. **Acciones de un solo click** en Compro/Vendo: sin confirmaciones (pedido explícito de Lucho).
 9. **No aceptar términos, no tipear contraseñas ni secretos** en paneles: eso lo hace Lucho.
+10. **Cada escuela está totalmente aislada:** nada se mezcla entre escuelas (artículos, publicaciones, búsquedas,
+    coincidencias, conversaciones). Con varias escuelas se ve solo lo de la escuela elegida en el menú.
 
 ## Cómo se trabaja
 
@@ -63,9 +70,11 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
   proceso Nivelar (copia producción → desarrollo y aplica las migraciones pendientes; ver `docs/ENTORNOS.md`). Cuando Lucho dice **"ok"**,
   Claude abre/mergea el PR `develop → main`: el proceso automático aplica las migraciones en producción y recién
   después publica la web. **Nunca** push directo a `main` ni merge sin el ok de Lucho.
+- **PRs a `develop`: Claude los mergea siempre directo, sin preguntar** (Lucho, 8/12/2026), así Lucho los ve en dev.
+- **Nunca proponer pasar a producción** ni preguntar "¿lo paso?": Lucho lo pide cuando terminó de probar.
 
 ### Cambios de base (Supabase)
-- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `021_conversaciones_uniformes.sql`).
+- Un script nuevo por cambio: `supabase/0NN_nombre.sql` (el último es `024_uniformes_lista_nueva.sql`).
   Sin `begin`/`commit` propios; nunca editar uno ya aplicado. Los aplica `supabase/migrar.sh` (lo corre el proceso
   automático; anota lo aplicado en `migraciones.aplicadas`). Ya no se corren a mano en el SQL Editor.
 - Probar las reglas en un Postgres 16 local: `supabase/tests/run.sh` (simula `auth.uid()` con `set request.uid`).
@@ -78,6 +87,9 @@ La publishable key está en `js/config.js` y es pública por diseño: la segurid
 
 ## Herramientas que ya existen en el repo
 
+- `herramientas/testing/` → prueba de punta a punta **sin tocar dev ni prod**: Postgres local con todas las
+  migraciones, un mini PostgREST (`shim.py`) que respeta RLS y Playwright con familias inventadas en 2 escuelas.
+  Ver su README. Se usó para el testing completo del 8/12/2026.
 - `herramientas/video/` → genera el video vertical "Cómo funciona" (pantallas reales con datos simulados,
   textos, voz sintética argentina offline). Ver su README.
 

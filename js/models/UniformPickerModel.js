@@ -8,6 +8,7 @@ import { Model } from '../core/Model.js';
  * Cada hija define:
  *   static STEPS            pasos obligatorios, en orden (elegir uno borra los que siguen)
  *   loadMine(userId)        mis prendas (cada una con .item y .size)
+ * y puede definir loadExtra({schoolId, userId, campusId}) → datos extra para el estado al cargar.
  */
 export class UniformPickerModel extends Model {
   static STEPS = Object.freeze(['category', 'itemId', 'size']);
@@ -74,15 +75,18 @@ export class UniformPickerModel extends Model {
    * @param {object} p
    * @param {string} p.schoolId
    * @param {string} p.userId
+   * @param {number|null} [p.campusId]  mi sede
    */
-  async load({ schoolId, userId }) {
-    this.setState({ schoolId, userId, loading: true, error: null, notice: null });
+  async load({ schoolId, userId, campusId = null }) {
+    // Cada vez que se entra a la pantalla, el formulario arranca cerrado y limpio (pedido de Lucho).
+    this.setState({ schoolId, userId, loading: true, error: null, notice: null, formOpen: false, draft: this.emptyDraft() });
     try {
-      const [items, mine] = await Promise.all([
+      const [items, mine, extra] = await Promise.all([
         this.uniformRepo.getActiveItems(schoolId),
         this.loadMine(userId),
+        this.loadExtra({ schoolId, userId, campusId }),
       ]);
-      this.setState({ items, mine, loading: false });
+      this.setState({ ...extra, items, mine, loading: false });
     } catch (err) {
       this.fail(err);
     }
@@ -91,6 +95,11 @@ export class UniformPickerModel extends Model {
   /** @abstract */
   loadMine(_userId) {
     throw new Error(`${this.constructor.name}: falta loadMine()`);
+  }
+
+  /** Datos extra de cada pantalla al cargar (por defecto, ninguno). */
+  async loadExtra(_args) {
+    return {};
   }
 
   async reloadMine() {
@@ -107,12 +116,16 @@ export class UniformPickerModel extends Model {
     this.setState({ formOpen: false, draft: this.emptyDraft(), error: null });
   }
 
-  /** Elige un paso y borra los que vienen después. */
+  /**
+   * Elige un paso y borra los que vienen después.
+   * Tocar de nuevo la opción ya elegida (talle, estado) la desmarca (pedido de Lucho).
+   */
   pick(field, value) {
     const at = this.steps.indexOf(field);
     if (at < 0) return;
     const draft = { ...this.state.draft };
-    draft[field] = field === 'itemId' ? (value ? Number(value) : null) : (value || null);
+    const next = field === 'itemId' ? (value ? Number(value) : null) : (value || null);
+    draft[field] = next !== null && next === draft[field] ? null : next;
     this.steps.slice(at + 1).forEach(k => { draft[k] = null; });
     this.setState({ draft, error: null, notice: null });
   }

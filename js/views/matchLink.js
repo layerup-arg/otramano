@@ -16,7 +16,7 @@ export const MATCH_LINKS = Object.freeze({
     vendo: { href: '#/coincidencias/necesitan', icon: '📙', label: '¿Quién necesita tus libros?' },
   },
   uniformes: {
-    compro: { href: '#/uniformes/coincidencias/tienen', icon: '👕', label: '¿Quién tiene tus uniformes?' },
-    vendo: { href: '#/uniformes/coincidencias/necesitan', icon: '👕', label: '¿Quién necesita tus uniformes?' },
+    compro: { href: '#/uniformes/coincidencias/tienen', icon: '👕', label: '¿Quién los tiene?' },
+    vendo: { href: '#/uniformes/coincidencias/necesitan', icon: '👕', label: '¿Quién las necesita?' },
   },
 });

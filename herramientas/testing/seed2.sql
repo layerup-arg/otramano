@@ -1,0 +1,8 @@
+insert into school_members(school_id,user_id,campus_id) select s.id,u,c from schools s, (values ('22222222-2222-2222-2222-222222222222'::uuid,1),('33333333-3333-3333-3333-333333333333'::uuid,3),('66666666-6666-6666-6666-666666666666'::uuid,1)) v(u,c) where s.name='St John''s';
+insert into campuses(school_id,name,sort_order) values ('bbbbbbbb-0000-0000-0000-000000000002','Sede Única',1);
+insert into school_members(school_id,user_id,role,campus_id) select 'bbbbbbbb-0000-0000-0000-000000000002',u,r,(select id from campuses where name='Sede Única') from (values ('55555555-5555-5555-5555-555555555555'::uuid,'admin'),('66666666-6666-6666-6666-666666666666'::uuid,'member')) v(u,r);
+insert into profile_contact(user_id,whatsapp) values ('11111111-1111-1111-1111-111111111111','5491155550010'),('22222222-2222-2222-2222-222222222222','5491155550020'),('33333333-3333-3333-3333-333333333333','5491155550030'),('55555555-5555-5555-5555-555555555555','5491155550050'),('66666666-6666-6666-6666-666666666666','5491155550060');
+update school_members set campus_id=1 where user_id='11111111-1111-1111-1111-111111111111';
+insert into grades(school_id,name,sort_order) values ('bbbbbbbb-0000-0000-0000-000000000002','3° grado',3);
+insert into books(grade_id,title,author,publisher,estimated_price,language) select id,'Libro del Colegio Ejemplo','Autor X','Editorial X',10000,'es' from grades where school_id='bbbbbbbb-0000-0000-0000-000000000002';
+insert into uniform_items(school_id,category,name,sizes,reference_price) values ('bbbbbbbb-0000-0000-0000-000000000002','Buzo','Buzo Colegio Ejemplo','{S,M,L}',20000);

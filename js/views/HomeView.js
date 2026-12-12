@@ -2,16 +2,25 @@ import { View } from '../core/View.js';
 import { AppStatusModel } from '../models/AppStatusModel.js';
 import { SessionModel } from '../models/SessionModel.js';
 import { esc } from '../utils/html.js';
-import { MATCH_TEXTS_BY_CATEGORY, HOME_MATCH_TITLES } from './matchTexts.js';
-import { initial } from './MatchesView.js';
-import { ALL } from '../models/BaseMatchesModel.js';
+import { HOME_MATCH_TITLES } from './matchTexts.js';
 import { conversationCard } from './conversationCard.js';
 
-const STEPS = [
-  { icon: '📖', css: 'i1', title: 'Publicá', text: 'Elegí de la lista del grado los libros que tu hijo ya usó.' },
-  { icon: '🔎', css: 'i2', title: 'Buscá', text: 'Marcá los libros que necesitás y mirá quién los tiene.' },
-  { icon: '🤝', css: 'i3', title: 'Coordiná', text: 'Fijate quién tiene o busca tus libros e iniciá una conversación por WhatsApp.' },
-];
+/**
+ * Las 3 secciones de la app. Se usan en la portada ("¿Cómo funciona?", texto `landing`)
+ * y en el inicio con sesión (una tarjeta grande por sección que lleva a su página, texto `text`).
+ */
+export const SECTIONS = Object.freeze([
+  { id: 'publica', route: '#/publica', icon: '📖', css: 'i1', title: 'Publicá',
+    landing: 'Elegí de la lista de la escuela los libros y uniformes que tus hijos ya no usan.',
+    text: 'Publicá lo que necesitás comprar o vender.' },
+  { id: 'busca', route: '#/busca', icon: '🔎', css: 'i2', title: 'Buscá',
+    landing: 'Marcá lo que necesitás y mirá quién lo tiene.',
+    text: 'Quién tiene lo que comprás y quién busca lo que vendés.' },
+  { id: 'coordina', route: '#/coordina', icon: '🤝', css: 'i3', title: 'Coordiná',
+    landing: 'Fijate quién tiene o busca lo tuyo e iniciá una conversación por WhatsApp.',
+    text: 'Contactá y seguí tus transacciones.' },
+]);
+export const sectionById = id => SECTIONS.find(s => s.id === id) ?? null;
 
 const DB_LABELS = {
   [AppStatusModel.DB.LOADING]: { css: 'wait', text: 'Conectando…' },
@@ -21,30 +30,41 @@ const DB_LABELS = {
 };
 
 /**
- * Pantalla de inicio.
- * - Sin sesión: portada con "Entrar con Google".
- * - Con sesión y escuela: una fila Compro / Vendo por categoría (js/categories.js) y debajo
- *   los dos bloques de coincidencias ("Tienen lo que buscás" / "Buscan lo que vendés"), con una pestaña
- *   por categoría y las 2 primeras personas de mi sede (o de todas si en mi sede no hay).
- * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'},
- *   'match-tab' {mode, category}, 'open-match' {category, mode, id}.
+ * Inicio y sus 3 secciones.
+ * - Sin sesión: portada con "Entrar con Google" y los 3 pasos.
+ * - Con sesión, `section` vacío (#/): saludo y 3 tarjetas grandes: Publicá, Buscá y Coordiná.
+ * - #/publica: una fila Compro / Vendo por categoría (js/categories.js).
+ * - #/busca: dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés"), cada uno con una fila por categoría
+ *   (Libros, Uniformes) con la cantidad de personas que coinciden; cada fila lleva al listado completo.
+ * - #/coordina: todas las conversaciones iniciadas (con lo que hizo la otra parte) y el link a las finalizadas.
+ * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'}.
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
  */
 export class HomeView extends View {
-  template({ session, status, categories = [], matches = null, conversations = null }) {
-    const ready = session.status === SessionModel.STATUS.READY;
-    const body = ready
-      ? this.#dashboard(session, categories)
-        + (conversations ? this.#openConversations(conversations) : '')
-        + (matches ? matches.map(m => this.#matchBlock(m, categories, session)).join('') : '')
-        + (conversations ? this.#closedConversations(conversations) : '')
-      : this.#landing(session);
-
+  template({ session, status, section = null, categories = [], matches = null, conversations = null }) {
+    if (session.status !== SessionModel.STATUS.READY) return this.#landing(session);
+    const page = sectionById(section);
+    if (!page) {
+      return this.#hub(session, conversations)
+        + (session.isAdmin ? `
+          <h2 class="section-title">Estado del sistema</h2>
+          <div id="status-card">${this.statusCard(status)}</div>` : '');
+    }
+    const body = {
+      publica: () => this.#shopList(categories),
+      busca: () => (matches ? matches.map(m => this.#matchBlock(m, categories)).join('') : '<p class="muted hm-msg">Buscando…</p>'),
+      coordina: () => this.#conversations(conversations),
+    }[page.id]();
     return `
-      ${body}
-      ${ready && session.isAdmin ? `
-        <h2 class="section-title">Estado del sistema</h2>
-        <div id="status-card">${this.statusCard(status)}</div>` : ''}`;
+      <a class="back" href="#/">← Inicio</a>
+      <section class="section-head">
+        <span class="step-ico ${page.css}" aria-hidden="true">${page.icon}</span>
+        <div>
+          <h1 class="page-title">${page.title}</h1>
+          <p class="page-lead">${page.text}</p>
+        </div>
+      </section>
+      ${body}`;
   }
 
   /** Se expone aparte para poder refrescar solo la tarjeta de estado. */
@@ -71,9 +91,9 @@ export class HomeView extends View {
     const loading = session.status === SessionModel.STATUS.LOADING;
     return `
       <section class="hero">
-        <div class="hero-stack" aria-hidden="true">📚</div>
-        <h1>Los libros también <em>pasan de grado.</em></h1>
-        <p>Encontrá los libros que pide la escuela entre las familias del grado anterior, y pasale los tuyos a las del grado siguiente.</p>
+        <img class="hero-stack" src="img/logo.svg" alt="" aria-hidden="true">
+        <h1>Si está bueno, <em>pasalo.</em></h1>
+        <p>Dale una segunda oportunidad a las cosas que tus hijos ya no usan y encontrá lo que necesitan, entre familias de tu comunidad escolar.</p>
         <div class="hero-actions">
           <button class="btn btn-primary" data-action="login" ${loading ? 'disabled' : ''}>
             <span class="g-dot" aria-hidden="true">G</span> Entrar con Google
@@ -84,17 +104,36 @@ export class HomeView extends View {
       </section>
 
       <h2 class="section-title">¿Cómo funciona?</h2>
-      <div class="steps">${STEPS.map((s, i) => this.#step(s, i + 1)).join('')}</div>`;
+      <div class="steps">${SECTIONS.map((s, i) => this.#step(s, i + 1)).join('')}</div>`;
   }
 
-  #dashboard({ fullName }, categories) {
+  /** Inicio con sesión: saludo y una tarjeta grande por sección. */
+  #hub({ fullName }, conversations) {
     const firstName = esc(String(fullName || '').split(' ')[0]);
+    const openCount = conversations?.open.length ?? 0;
+    const badge = { coordina: openCount ? `<span class="badge" title="Conversaciones iniciadas">${openCount}</span>` : '' };
     return `
       <section class="hello">
         <h1>¡Hola, ${firstName}!</h1>
         <p>¿Qué querés hacer hoy?</p>
       </section>
 
+      <nav class="hub" aria-label="Secciones">
+        ${SECTIONS.map(s => `
+          <a class="hub-card" href="${s.route}">
+            <span class="step-ico ${s.css}" aria-hidden="true">${s.icon}</span>
+            <span class="hub-text">
+              <strong>${s.title} ${badge[s.id] ?? ''}</strong>
+              <small>${s.text}</small>
+            </span>
+            <span class="hub-arrow" aria-hidden="true">→</span>
+          </a>`).join('')}
+      </nav>`;
+  }
+
+  /** Publicá: una fila Compro / Vendo por categoría. */
+  #shopList(categories) {
+    return `
       <div class="shop-list">
         ${categories.map(c => `
           <div class="shop-row">
@@ -109,99 +148,77 @@ export class HomeView extends View {
   }
 
   // ---------- Conversaciones ----------
-  /** "Conversaciones iniciadas": todas las abiertas (si no hay, no se muestra la sección). */
+  /** Coordiná: iniciadas + finalizadas (o un mensaje si todavía no hay ninguna). */
+  #conversations(conversations) {
+    if (!conversations) return '<p class="muted hm-msg">Cargando conversaciones…</p>';
+    if (!conversations.open.length && !conversations.closed.length) {
+      return `<p class="muted hm-msg">Todavía no tenés conversaciones. Cuando contactes a alguien desde
+        <a href="#/busca">Buscá</a> (o alguien te contacte), las vas a ver acá.</p>`;
+    }
+    return this.#openConversations(conversations) + this.#closedConversations(conversations);
+  }
+
+  /** "Conversaciones iniciadas": todas las abiertas. */
   #openConversations({ open }) {
-    if (!open.length) return '';
     return `
       <section class="home-matches">
         <div class="hm-head"><h2 class="section-title">💬 Conversaciones iniciadas</h2></div>
-        <div class="conv-list">${open.map(conversationCard).join('')}</div>
+        ${open.length
+          ? `<div class="conv-list">${open.map(conversationCard).join('')}</div>`
+          : '<p class="muted hm-msg">No tenés conversaciones abiertas.</p>'}
       </section>`;
   }
 
-  /** "Conversaciones finalizadas": las 2 últimas + acceso al historial completo. */
+  /** "Conversaciones finalizadas": solo el acceso al historial completo. */
   #closedConversations({ closed }) {
-    if (!closed.length) return '';
+    const n = closed.length;
     return `
       <section class="home-matches">
-        <div class="hm-head">
-          <h2 class="section-title">✅ Conversaciones finalizadas</h2>
-          <a class="hm-more" href="#/conversaciones/finalizadas">Ver todas${closed.length > 2 ? ` (${closed.length})` : ''} →</a>
-        </div>
-        <div class="conv-list">${closed.slice(0, 2).map(conversationCard).join('')}</div>
+        <a class="shop-row match-row" href="#/conversaciones/finalizadas">
+          <span class="step-ico i3" aria-hidden="true">✅</span>
+          <span class="shop-label"><strong>Conversaciones finalizadas</strong>
+            <small>${n ? (n === 1 ? '1 conversación' : `${n} conversaciones`) : 'Todavía no cerraste ninguna'}</small></span>
+          <span class="match-n" aria-hidden="true">${n}</span>
+          <span class="hub-arrow" aria-hidden="true">→</span>
+        </a>
       </section>`;
   }
 
   // ---------- Coincidencias ----------
   /**
-   * Un bloque ("Tienen lo que buscás" o "Buscan lo que vendés") con una pestaña por categoría.
+   * Un bloque ("Tienen lo que buscás" o "Buscan lo que vendés") con una fila por categoría y su contador.
+   * Cada fila lleva al listado completo de esa categoría.
    * @param {object} m  ver HomeMatchesModel.summary(mode)
    */
-  #matchBlock({ mode, selected, tabs, current }, categories, session) {
+  #matchBlock({ mode, rows }, categories) {
     const byId = Object.fromEntries(categories.map(c => [c.id, c]));
-    const cat = byId[selected];
-    if (!cat || !current) return '';
-    const t = MATCH_TEXTS_BY_CATEGORY[selected][mode];
-    let body;
-    if (current.loading) body = '<p class="muted hm-msg">Buscando…</p>';
-    else if (current.error) body = `<p class="muted hm-msg">${esc(current.error)}</p>`;
-    else if (!current.myCount) body = `<p class="muted hm-msg">${t.homeEmptyMine}</p>`;
-    else if (!current.preview.people.length) body = `<p class="muted hm-msg">${t.homeEmptyPeople}</p>`;
-    else body = `
-      <div class="hm-bar">
-        ${this.#scope(current.preview, session)}
-        <a class="hm-more" href="${cat.routes.matches}/${mode}">Ver todas (${current.peopleCount}) →</a>
-      </div>
-      <div class="hm-list">${current.preview.people.map(p => this.#matchCard(selected, mode, p, current.myCount, t)).join('')}</div>`;
-
     return `
       <section class="home-matches">
         <h2 class="section-title">${HOME_MATCH_TITLES[mode]}</h2>
-        <nav class="hm-tabs" role="tablist" aria-label="${HOME_MATCH_TITLES[mode]}: categorías">
-          ${tabs.map(tab => {
-            const c = byId[tab.id];
-            const on = tab.id === selected;
+        <div class="shop-list">
+          ${rows.map(r => {
+            const c = byId[r.id];
+            if (!c) return '';
+            const n = r.loading ? '…' : r.error ? '!' : r.count;
+            const people = r.loading ? 'Buscando…' : r.error ? 'No se pudo cargar' : r.count === 1 ? '1 persona' : `${r.count} personas`;
             return `
-              <button class="hm-tab ${on ? 'on' : ''}" role="tab" aria-selected="${on}"
-                      data-action="match-tab" data-mode="${mode}" data-category="${tab.id}">
-                <span aria-hidden="true">${c.icon}</span> ${esc(c.label)}
-                <span class="hm-tab-n">${tab.loading ? '…' : tab.count}</span>
-              </button>`;
+              <a class="shop-row match-row" href="${c.routes.matches}/${mode}">
+                <span class="step-ico ${c.css}" aria-hidden="true">${c.icon}</span>
+                <span class="shop-label"><strong>${esc(c.label)}</strong><small>${people}</small></span>
+                <span class="match-n ${!r.loading && r.count ? 'on' : ''}" aria-hidden="true">${n}</span>
+                <span class="hub-arrow" aria-hidden="true">→</span>
+              </a>`;
           }).join('')}
-        </nav>
-        ${body}
+        </div>
       </section>`;
   }
 
-  /** "En tu sede (Pilar)" o "En todas las sedes" (con aclaración si en la mía no hay). */
-  #scope(preview, session) {
-    if (!session.school.campuses.length) return '';
-    if (preview.filter === ALL) {
-      return `<p class="hm-scope">${session.campus ? `No hay en ${esc(session.campus.name)}, mostramos todas las sedes` : 'Todas las sedes'}</p>`;
-    }
-    return `<p class="hm-scope">En tu sede · ${esc(session.campus?.name ?? '')}</p>`;
-  }
-
-  #matchCard(category, mode, p, total, t) {
-    const n = p.matches.length;
-    const withTotal = mode === 'tienen';   // "Tiene 3 de tus 5" → 3/5 · "Necesita 3 de tus libros" → 3
-    return `
-      <button class="hm-card" data-action="open-match" data-category="${category}" data-mode="${mode}" data-id="${esc(p.id)}">
-        <span class="member-avatar">${esc(initial(p.name))}</span>
-        <span class="match-who">
-          <strong>${esc(p.name)}${p.campus ? ` <span class="match-campus">📍 ${esc(p.campus)}</span>` : ''}</strong>
-          <small>${t.homeCount(n, total)}</small>
-        </span>
-        <span class="match-count">${n}${withTotal ? `<small>/${total}</small>` : ''}</span>
-      </button>`;
-  }
-
-  #step({ icon, css, title, text }, n) {
+  #step({ icon, css, title, landing }, n) {
     return `
       <div class="step"><span class="step-n">${n}</span>
         <div class="step-ico ${css}">${icon}</div>
         <h3>${title}</h3>
-        <p>${text}</p>
+        <p>${landing}</p>
       </div>`;
   }
 }

@@ -24,5 +24,5 @@ export function phoneField(whatsapp, { id = 'phone' } = {}) {
     <label class="label" for="${id}">Tu WhatsApp</label>
     <input class="input" id="${id}" name="phone" type="tel" inputmode="tel" autocomplete="tel"
            placeholder="Ej: 11 2345 6789" value="${esc(whatsapp ? formatArPhone(whatsapp) : '')}" required>
-    <small class="hint">Solo lo ve quien te contacta por un libro. No se muestra en ningún listado.</small>`;
+    <small class="hint">Solo lo ve quien te contacta por un libro o una prenda. No se muestra en ningún listado.</small>`;
 }

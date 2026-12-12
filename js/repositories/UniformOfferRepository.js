@@ -42,6 +42,17 @@ export class UniformOfferRepository {
     return [...new Set(rows.filter(r => keys.has(`${r.item_id}|${r.size}`)).map(r => r.seller_id))];
   }
 
+  /** Todas las prendas disponibles de los demás (para "Compro uniformes"), con el nombre de quien vende y el artículo. */
+  async getAvailableFromOthers(userId) {
+    const rows = await this.api.select('uniform_offers', {
+      select: 'id,item_id,seller_id,size,condition,note,status,created_at,seller:profiles(full_name),item:uniform_items(id,category,name,sizes,reference_price,active)',
+      seller_id: `neq.${userId}`,
+      status: `eq.${UniformOfferRepository.STATUS.AVAILABLE}`,
+      order: 'created_at.desc',
+    });
+    return rows.map(r => ({ ...UniformOfferRepository.#fromRow(r), sellerName: r.seller?.full_name ?? null }));
+  }
+
   /** Todo lo que tienen disponible estos vendedores, con su nombre (sellerName) y el artículo. */
   async getAvailableBySellers(sellerIds) {
     if (!sellerIds.length) return [];

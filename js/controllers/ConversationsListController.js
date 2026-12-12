@@ -8,7 +8,7 @@ import { esc } from '../utils/html.js';
 class FinishedListView extends View {
   template({ loading, error, closed }) {
     return `
-      <a class="back" href="#/">← Inicio</a>
+      <a class="back" href="#/coordina">← Coordiná</a>
       <div class="page-head">
         <div>
           <h1 class="page-title">Conversaciones finalizadas</h1>

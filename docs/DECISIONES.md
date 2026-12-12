@@ -44,6 +44,9 @@ reescribe dejando el motivo.
   cada una de venta "¿Quién necesita tus …?", a las coincidencias de SU categoría (libros o uniformes). En uniformes
   coinciden la **misma prenda y el mismo talle**. El inicio por ahora no cambia: Lucho va a rediseñarlo para varias
   categorías.
+- **Compro uniformes muestra lo publicado mientras elegís (8/12/2026, Lucho):** la lista se va filtrando por
+  categoría, artículo y talle, y se puede contactar directo desde ahí. "Publicar búsqueda" (con los 3 campos)
+  guarda la búsqueda para las coincidencias, como antes.
 - **Inicio con coincidencias por categoría (7/12/2026, diseño de Lucho):** dos bloques, "Tienen lo que buscás" y
   "Buscan lo que vendés", con una pestaña por categoría y su cantidad. "Buscan lo que vendés" muestra solo cuántas
   necesita (no "de tantas"). Se abre la primera categoría con coincidencias hasta que la persona elija.
@@ -73,6 +76,11 @@ reescribe dejando el motivo.
 - **La escuela nunca queda sin admin** (lo bloquea la base, SQL 004).
 - **Se probó y se descartó** una columna "Buscados" y el título "Precio de Referencia" como columna en Vendo:
   a Lucho no le gustó, se revirtió.
+
+- **Escuelas aisladas (Lucho, 7/12/2026):** cada escuela es un mundo aparte; nada se mezcla entre escuelas. Una
+  familia en varias escuelas ve solo lo de la escuela elegida en el menú.
+- **Textos generales (8/12/2026):** portada, pasos, título, Privacidad y Términos hablan de "libros y uniformes",
+  no solo de libros.
 
 ## Técnicas
 
@@ -109,3 +117,30 @@ reescribe dejando el motivo.
 - Se charló el costo de salir del "modo prueba" para más de 100 usuarios y cómo sumar más colegios.
   Hoy todo corre en planes gratis (GitHub Pages, Supabase free, Cloudflare free). El dominio .com.ar se paga
   anualmente en NIC.ar.
+
+## Secundaria (8/12/2026)
+
+- Los años de secundaria son "grados" más del mismo catálogo de la escuela (`grades`, nombres "1° año".."6° año",
+  orden 7–12). No hace falta otra tabla: coincidencias, conversaciones y reportes funcionan igual por libro.
+- En la grilla se ven como **1°P..6°P** (primaria) y **1°S..6°S** (secundaria); el título usa el nombre completo
+  ("6° grado", "2° año"). Pedido de Lucho.
+
+- **Portada (8/12/2026):** el texto de la portada antes de entrar pasa a "Si está bueno, *pasalo.*" + "Dale una segunda oportunidad a las cosas que tus hijos ya no usan…", porque la app ya no es solo de libros (uniformes). Pedido de Lucho.
+- **Inicio en 3 secciones (11/12/2026):** el inicio con sesión muestra solo 3 tarjetas: **Publicá** ("Publicá lo que
+  necesitás comprar o vender"), **Buscá** ("Buscá lo que necesitás y mirá quién lo tiene") y **Coordiná** ("Contactá y
+  seguí tus transacciones"), cada una a su página. Son los mismos 3 pasos de la portada, para que la app se entienda
+  igual antes y después de entrar. Pedido de Lucho porque el inicio había quedado demasiado complicado.
+- **Buscá sin resumen (11/12/2026):** en vez de las 2 primeras personas con pestañas, una fila por categoría con el
+  contador de coincidencias, que lleva al listado completo. Más simple y igual a Publicá. Pedido de Lucho.
+
+## Forma de trabajo (8/12/2026)
+- PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude
+  nunca propone pasar a producción.
+
+## Logo, colores y tipografía nuevos (11/12/2026)
+- Logo nuevo que eligió Lucho: flechas en círculo con libros, remera y pelota. Dice mejor que OtraMano ya no es solo
+  libros y que las cosas "circulan" entre familias.
+- Paleta: primero se probó la del logo original (verdes y arena) y a Lucho no le gustó. Quedó la de la pieza
+  "marcalo en la app": petróleo, verde agua y azul pizarra; el logo se recoloreó a esos tonos.
+- Tipografía: Lexend en toda la app (antes Fraunces + Nunito), igual de estilo que esa pieza.
+- El rojo queda solo para errores y borrar; el verde de WhatsApp no cambia. Botones con contraste AA.

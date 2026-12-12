@@ -16,7 +16,8 @@ import { matchLink } from './matchLink.js';
  *   ▾ Chomba (2)                     mis prendas, una sección colapsable por categoría
  *
  * Acciones que emite: 'open-form', 'close-form', 'pick' {field, value}, 'submit' {…campos del form}, 'remove' {id}.
- * Cada hija define `texts` y puede sumar campos con extraFields(s) y armar cada fila con row(entry, s).
+ * Cada hija define `texts` y puede sumar campos con extraFields(s), contenido antes y después del botón con beforeSubmit(s) / afterSubmit(s)
+ * y armar cada fila con row(entry, s).
  */
 export class UniformPickerView extends View {
   /** Las categorías de "mis prendas" arrancan abiertas; se recuerda cuáles cerró la persona. */
@@ -36,7 +37,7 @@ export class UniformPickerView extends View {
    * Textos de cada pantalla.
    * @returns {{title: string, lead: string, open: string, formTitle: string, submit: string, busy: string,
    *            mineTitle: string, mineEmpty: string, unit: [string, string],
-   *            matchLink?: {href, icon, label}}}  matchLink: link a sus coincidencias (ver matchLink.js)
+   *            matchLink?: {href, icon, label}}}  matchLink: link a sus coincidencias, al lado del título de la lista (ver matchLink.js)
    */
   get texts() {
     throw new Error(`${this.constructor.name}: faltan los textos`);
@@ -44,6 +45,16 @@ export class UniformPickerView extends View {
 
   /** HTML de campos extra después del talle (por defecto, ninguno). */
   extraFields(_s) {
+    return '';
+  }
+
+  /** HTML entre los campos y el botón de guardar (por defecto, nada). */
+  beforeSubmit(_s) {
+    return '';
+  }
+
+  /** HTML debajo del botón de guardar (por defecto, nada). */
+  afterSubmit(_s) {
     return '';
   }
 
@@ -60,16 +71,13 @@ export class UniformPickerView extends View {
   template(s) {
     const t = this.texts;
     return `
-      <a class="back" href="#/">← Inicio</a>
+      <a class="back" href="#/publica">← Publicá</a>
       <div class="page-head">
         <div>
           <h1 class="page-title">${t.title}</h1>
           <p class="page-lead">${t.lead}</p>
-          ${t.matchLink ? matchLink(t.matchLink) : ''}
         </div>
       </div>
-      ${priceNote()}
-
       ${s.error ? `<div class="alert" role="alert">${esc(s.error)}</div>` : ''}
       ${s.notice ? `<div class="notice" role="status">✓ ${esc(s.notice)}</div>` : ''}
 
@@ -94,6 +102,7 @@ export class UniformPickerView extends View {
           <h2>${t.formTitle}</h2>
           <button class="icon-btn" type="button" data-action="close-form" title="Cerrar" aria-label="Cerrar el formulario">✕</button>
         </div>
+        ${priceNote()}
         <form class="uniform-sell" data-action="submit">
           <label class="label">Categoría
             <select class="input select" data-action="pick" data-field="category">
@@ -122,10 +131,12 @@ export class UniformPickerView extends View {
             </div>` : ''}
 
           ${this.extraFields(s)}
+          ${this.beforeSubmit(s)}
 
           <button class="btn btn-primary publish-btn" type="submit" ${isComplete && busyId !== 'new' ? '' : 'disabled'}>
             ${busyId === 'new' ? t.busy : t.submit}
           </button>
+          ${this.afterSubmit(s)}
         </form>
       </section>`;
   }
@@ -146,7 +157,10 @@ export class UniformPickerView extends View {
     if (!s.myGroups.length) return `<p class="muted pad">${t.mineEmpty}</p>`;
     const [one, many] = t.unit;
     return `
-      <h2 class="section-title">${t.mineTitle}</h2>
+      <div class="mine-head">
+        <h2 class="section-title">${t.mineTitle}</h2>
+        ${t.matchLink ? matchLink(t.matchLink) : ''}
+      </div>
       ${this.mineSummary(s)}
       ${s.myGroups.map(g => `
         <details class="panel fold" data-category="${esc(g.category)}" ${this.#closedCategories.has(g.category) ? '' : 'open'}>
