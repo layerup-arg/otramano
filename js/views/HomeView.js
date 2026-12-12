@@ -12,13 +12,13 @@ import { conversationCard } from './conversationCard.js';
 export const SECTIONS = Object.freeze([
   { id: 'publica', route: '#/publica', icon: '📖', css: 'i1', title: 'Publicá',
     landing: 'Elegí de la lista de la escuela los libros y uniformes que tus hijos ya no usan.',
-    text: 'Publicá lo que necesitás comprar o vender.' },
+    text: 'Lo que querés comprar o vender.' },
   { id: 'busca', route: '#/busca', icon: '🔎', css: 'i2', title: 'Buscá',
     landing: 'Marcá lo que necesitás y mirá quién lo tiene.',
-    text: 'Quién tiene lo que comprás y quién busca lo que vendés.' },
+    text: 'Quién lo tiene o quién lo necesita.' },
   { id: 'coordina', route: '#/coordina', icon: '🤝', css: 'i3', title: 'Coordiná',
     landing: 'Fijate quién tiene o busca lo tuyo e iniciá una conversación por WhatsApp.',
-    text: 'Contactá y seguí tus transacciones.' },
+    text: 'El intercambio directamente por WhatsApp.' },
 ]);
 export const sectionById = id => SECTIONS.find(s => s.id === id) ?? null;
 
