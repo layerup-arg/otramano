@@ -563,7 +563,7 @@ button.school-chip:hover{border-color:rgba(15,59,65,.3);background:#fff}
 .btn,.shop-btn,.tab,.opt,.match-link,.filter-chip,.hm-tab,.section-link,.school-chip{line-height:1.1375rem}
 /* Buscá: botones "Qué compro" / "Qué vendo" con el contador de personas */
 a.shop-btn{text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-.btn-n{font:var(--type-counter);min-width:1.5rem;height:1.5rem;display:inline-grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;padding:0 .35rem;line-height:1}
+.btn-n{font:var(--font-semibold) .85rem/1 var(--font-family);min-width:1.25rem;height:1.25rem;display:inline-grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;padding:0 .3rem;line-height:1}
 .btn-n.on{background:#fff;color:var(--teal-dark)}
 .busca-row{flex-wrap:wrap}
 .busca-btns{display:flex;gap:.5rem;flex:1 1 100%}
