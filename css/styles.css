@@ -37,7 +37,7 @@
   --type-greeting: var(--font-medium) var(--font-size-2xl)/1.25 var(--font-family);    /* «¡Hola, Ana!» */
   --type-person-title: var(--font-semibold) var(--font-size-2xl)/1.3 var(--font-family); /* nombre en la conversación */
   --type-headline: var(--font-semibold) var(--font-size-2xl)/1.25 var(--font-family);  /* modales, panel de publicar */
-  --type-nav-title: var(--font-medium) var(--font-size-lg)/1.35 var(--font-family);   /* Publicá / Buscá / Coordiná */
+  --type-nav-title: var(--font-bold) var(--font-size-lg)/1.35 var(--font-family);     /* Publicá / Buscá / Coordiná: 700 a propósito (excepción) */
   --type-section:  var(--font-semibold) var(--font-size-lg)/1.35 var(--font-family);   /* títulos de sección, grado */
   --type-subhead:  var(--font-semibold) var(--font-size-base)/1.4 var(--font-family);    /* subtítulos, grupos, categorías */
   --type-person:   var(--font-semibold) var(--font-size-base)/1.4 var(--font-family);  /* nombres de personas */
