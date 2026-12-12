@@ -4,7 +4,7 @@ En orden de prioridad. Al terminar algo, moverlo a `HISTORIA.md`.
 
 ## 1. Uniformes y secundaria: listos en `develop`, esperando que Lucho pida producción
 Uniformes completo (catálogo, Vendo, Compro con filtro progresivo, coincidencias, conversaciones mixtas, inicio
-por categoría; SQL 015–021) y grilla de secundaria (SQL 023). **Testing completo hecho el 8/12/2026** (ver HISTORIA):
+por categoría; SQL 015–021, catálogo reemplazado por la lista nueva de 52 artículos con SQL 024) y grilla de secundaria (SQL 023). **Testing completo hecho el 8/12/2026** (ver HISTORIA):
 todo OK. Al pasar a producción se crean solas las tablas, los artículos y los grados.
 
 ## 1b. Libros de secundaria (en `develop`, 8/12/2026)
