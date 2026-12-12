@@ -11,6 +11,12 @@ todo OK. Al pasar a producción se crean solas las tablas, los artículos y los 
 1° a 6° año ya están como grados en dev (SQL 023). Falta: cargar los libros de cada año desde Administrar
 (o pasar las listas para cargarlas por SQL) y probar en https://dev.otramano.com.ar.
 
+## 1c. Al pasar dev a producción (cuando Lucho lo pida, no antes)
+En ese mismo paso: migrar producción de GitHub Pages a Cloudflare Pages (como ya está dev) y poner privado el repo
+`otramano`. Motivo: GitHub Pages gratis no publica desde un repo privado. El JS que corre en el navegador igual es
+visible; lo que quedaría privado es el historial, los docs y las migraciones. La seguridad de los datos sigue
+estando en Supabase (RLS). Decidido por Lucho el 12/12/2026.
+
 ## 2. Dominio y marca en Google: listos
 `otramano.com.ar` con HTTPS, Supabase apuntando al dominio, marca verificada en Google (el login dice "OtraMano").
 Detalle en HISTORIA.
