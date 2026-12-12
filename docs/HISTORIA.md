@@ -146,3 +146,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     (`views/matchBox.js`, `<details>`). La conversación suma abajo, plegado, "Lo demás de …": lo de tu lista que la otra persona
     no tiene y lo otro que vende o busca. Lo abierto sigue abierto al redibujar (`View.render`). Pedido de Lucho.
 60. **Buscá con botones Qué compro / Qué vendo (12/12/2026):** una tarjeta por categoría (como Publicá) con dos botones, "Qué compro" (quién tiene lo que busco) y "Qué vendo" (quién busca lo que vendo), cada uno con el contador de personas. Se van los dos títulos y el texto "x personas". En celular los botones van debajo del nombre. Pedido de Lucho.
+61. **Buscá: contadores más chicos (12/12/2026):** los números de Qué compro / Qué vendo bajan de tamaño. Pedido de Lucho.
