@@ -145,3 +145,4 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     vendedor) se ve solo lo que coincide; "De tu lista no tiene" y "También vende/busca" quedan plegados y se abren con un toque
     (`views/matchBox.js`, `<details>`). La conversación suma abajo, plegado, "Lo demás de …": lo de tu lista que la otra persona
     no tiene y lo otro que vende o busca. Lo abierto sigue abierto al redibujar (`View.render`). Pedido de Lucho.
+60. **Buscá con botones Qué compro / Qué vendo (12/12/2026):** una tarjeta por categoría (como Publicá) con dos botones, "Qué compro" (quién tiene lo que busco) y "Qué vendo" (quién busca lo que vendo), cada uno con el contador de personas. Se van los dos títulos y el texto "x personas". En celular los botones van debajo del nombre. Pedido de Lucho.
