@@ -45,28 +45,30 @@ El verde de WhatsApp (`#25D366`) se mantiene en su botón.
   Nada de 800/900, ni mayúsculas sostenidas, ni espaciado extra entre letras, ni sombras en textos.
 - **Escala** (px en celular; en el CSS van en rem para respetar el tamaño de letra del teléfono).
   Está centralizada en `css/styles.css` (`:root`): cada componente usa un rol con `font: var(--type-…)`.
+  Achicada para celular el 12/12/2026 (antes título 28, texto 15, botones 14). Botones, filtros y selectores
+  conservan el alto de antes (su renglón queda en 1.1375rem) para no achicar la superficie táctil.
 
 | Rol (`--type-…`) | Tamaño / peso / interlineado | Dónde |
 |---|---|---|
-| `title` | 28 / 600 / 1.25 | título de cada pantalla |
-| `greeting` | 26 / 600 / 1.25 | «¡Hola, Ana!» |
-| `person-title` | 24 / 600 / 1.3 | nombre de la persona en una conversación |
-| `headline` | 22 / 600 / 1.25 | modales, panel «Publicar una prenda», tarjetas Publicá/Buscá/Coordiná |
-| `section` | 18 / 600 / 1.35 | títulos de sección, grado, «Libros solicitados» |
-| `subhead` | 16 / 600 / 1.4 | grupos, categorías (Libros, Uniformes, Campera…) |
+| `title` | 24 / 600 / 1.25 | título de cada pantalla |
+| `greeting` | 22 / 600 / 1.25 | «¡Hola, Ana!» |
+| `person-title` | 20 / 600 / 1.3 | nombre de la persona en una conversación |
+| `headline` | 20 / 600 / 1.25 | modales, panel «Publicar una prenda», tarjetas Publicá/Buscá/Coordiná |
+| `section` | 16 / 600 / 1.35 | títulos de sección, grado, «Libros solicitados» |
+| `subhead` | 15 / 600 / 1.4 | grupos, categorías (Libros, Uniformes, Campera…) |
 | `person` | 15 / 600 / 1.4 | nombres de personas |
-| `item` | 15 / 500 / 1.45 | libros y prendas |
-| `price` | 15 / 600 / 1.4 | precios (números tabulares) |
-| `body` | 15 / 400 / 1.5 | texto general |
-| `desc` | 14 / 400 / 1.5 | descripciones, instrucciones, sin resultados |
-| `action` / `action-secondary` | 14 / 600 y 500 / 1.3 | botones |
-| `chip` | 14 / 600 / 1.3 | filtros y selectores de categoría |
-| `option` | 14 / 500 / 1.3 | grado, talle, condición (600 al elegirlo) |
+| `item` | 14 / 500 / 1.45 | libros y prendas |
+| `price` | 14 / 600 / 1.4 | precios (números tabulares) |
+| `body` | 14 / 400 / 1.5 | texto general |
+| `desc` | 13 / 400 / 1.5 | descripciones, instrucciones, sin resultados |
+| `action` / `action-secondary` | 13 / 600 y 500 / 1.3 | botones |
+| `chip` | 13 / 600 / 1.3 | filtros y selectores de categoría |
+| `option` | 13 / 500 / 1.3 | grado, talle, condición (600 al elegirlo) |
 | `link` | 13 / 600 / 1.4 | enlaces y acciones de texto (Ver más, Quitar) |
 | `label` | 13 / 500 / 1.4 | etiquetas de campos, talle |
 | `meta` | 13 / 400 / 1.4 | información secundaria, editorial y autor |
 | `tag` | 12 / 500 / 1.4 | estados y etiquetas chicas, sede, Disponible/Reservado/Vendido |
-| `counter` | 22 / 600 / 1.15 | contadores destacados (números tabulares) |
+| `counter` | 18 / 600 / 1.15 | contadores destacados (números tabulares) |
 | `bubble` | 12 / 600 / 1.2 | contadores dentro de burbujas |
 | `legal` | 12 / 400 / 1.5 | footer, «Se guarda solo» |
 | `input` | 16 / 400 / 1.4 | campos y selectores (16 evita el zoom de Safari en iPhone) |
