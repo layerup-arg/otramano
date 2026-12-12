@@ -137,3 +137,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
 56. **Escala tipográfica más chica para celular (12/12/2026):** título 24, saludo 22, sección 16, artículos y texto 14,
     descripciones y botones 13, contadores 18 (detalle en `docs/MARCA.md`). Botones, filtros y selectores conservan su alto.
     Probado en iPhone 17, 360 px y con letra del sistema al 125 %: sin desbordes. Pedido de Lucho.
+57. **Inicio más liviano (12/12/2026):** Publicá, Buscá y Coordiná usan un rol propio `--type-nav-title` (16 px, peso 500)
+    y el saludo baja a 20 px, peso 500. Modales y demás roles sin cambios. Pedido de Lucho.

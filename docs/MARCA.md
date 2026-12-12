@@ -51,9 +51,10 @@ El verde de WhatsApp (`#25D366`) se mantiene en su botón.
 | Rol (`--type-…`) | Tamaño / peso / interlineado | Dónde |
 |---|---|---|
 | `title` | 24 / 600 / 1.25 | título de cada pantalla |
-| `greeting` | 22 / 600 / 1.25 | «¡Hola, Ana!» |
+| `greeting` | 20 / 500 / 1.25 | «¡Hola, Ana!» |
 | `person-title` | 20 / 600 / 1.3 | nombre de la persona en una conversación |
-| `headline` | 20 / 600 / 1.25 | modales, panel «Publicar una prenda», tarjetas Publicá/Buscá/Coordiná |
+| `headline` | 20 / 600 / 1.25 | modales, panel «Publicar una prenda» |
+| `nav-title` | 16 / 500 / 1.35 | tarjetas Publicá / Buscá / Coordiná del inicio (descripción: `desc`, 13 / 400) |
 | `section` | 16 / 600 / 1.35 | títulos de sección, grado, «Libros solicitados» |
 | `subhead` | 15 / 600 / 1.4 | grupos, categorías (Libros, Uniformes, Campera…) |
 | `person` | 15 / 600 / 1.4 | nombres de personas |
