@@ -34,7 +34,7 @@ export class ConversationView extends View {
       <a class="back" href="${closed ? '#/conversaciones/finalizadas' : '#/coordina'}">← ${closed ? 'Conversaciones finalizadas' : 'Coordiná'}</a>
       <div class="page-head">
         <div>
-          <h1 class="page-title">${esc(conv.other.name)}</h1>
+          <h1 class="page-title person-title">${esc(conv.other.name)}</h1>
           <p class="page-lead">
             <span class="conv-badge ${conv.role}">${r.badge}</span>
             ${r.verb} ${esc(first)} · iniciada el ${formatDate(conv.createdAt)}

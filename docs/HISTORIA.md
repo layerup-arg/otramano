@@ -130,3 +130,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     de todas las tablas hasta `024`, incluido uniformes, y una explicación corta por partes.
 53. **Textos de Publicá, Buscá y Coordiná (12/12/2026):** para no repetir palabras, las tarjetas del inicio y el encabezado de cada sección dicen "Lo que querés comprar o vender.", "Quién lo tiene o quién lo necesita." y "El intercambio directamente por WhatsApp." Pedido de Lucho.
 54. **Texto de Coordiná (12/12/2026):** queda "El intercambio por WhatsApp." (sin "directamente"). Pedido de Lucho.
+55. **Tipografía Plus Jakarta Sans (12/12/2026):** toda la interfaz pasa de Lexend a Plus Jakarta Sans (variable, alojada en `fonts/`),
+    con una escala tipográfica centralizada en `css/styles.css` (roles `--type-…`, detalle en `docs/MARCA.md`). Pesos 400–600
+    (700 solo el lema), sin mayúsculas sostenidas, números tabulares en precios y contadores. El logotipo sigue en Lexend.
+    Se sacó Google Fonts. Probado con datos inventados en iPhone 17 (402 px), 360 px y compu: sin desbordes ni textos cortados. Pedido de Lucho.
