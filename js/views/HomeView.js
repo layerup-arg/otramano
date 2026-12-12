@@ -15,7 +15,7 @@ export const SECTIONS = Object.freeze([
     text: 'Publicá lo que necesitás comprar o vender.' },
   { id: 'busca', route: '#/busca', icon: '🔎', css: 'i2', title: 'Buscá',
     landing: 'Marcá lo que necesitás y mirá quién lo tiene.',
-    text: 'Buscá lo que necesitás y mirá quién lo tiene.' },
+    text: 'Quién tiene lo que comprás y quién busca lo que vendés.' },
   { id: 'coordina', route: '#/coordina', icon: '🤝', css: 'i3', title: 'Coordiná',
     landing: 'Fijate quién tiene o busca lo tuyo e iniciá una conversación por WhatsApp.',
     text: 'Contactá y seguí tus transacciones.' },
