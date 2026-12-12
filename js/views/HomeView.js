@@ -18,7 +18,7 @@ export const SECTIONS = Object.freeze([
     text: 'Quién lo tiene o quién lo necesita.' },
   { id: 'coordina', route: '#/coordina', icon: '🤝', css: 'i3', title: 'Coordiná',
     landing: 'Fijate quién tiene o busca lo tuyo e iniciá una conversación por WhatsApp.',
-    text: 'El intercambio directamente por WhatsApp.' },
+    text: 'El intercambio por WhatsApp.' },
 ]);
 export const sectionById = id => SECTIONS.find(s => s.id === id) ?? null;
 
