@@ -134,3 +134,6 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     con una escala tipográfica centralizada en `css/styles.css` (roles `--type-…`, detalle en `docs/MARCA.md`). Pesos 400–600
     (700 solo el lema), sin mayúsculas sostenidas, números tabulares en precios y contadores. El logotipo sigue en Lexend.
     Se sacó Google Fonts. Probado con datos inventados en iPhone 17 (402 px), 360 px y compu: sin desbordes ni textos cortados. Pedido de Lucho.
+56. **Escala tipográfica más chica para celular (12/12/2026):** título 24, saludo 22, sección 16, artículos y texto 14,
+    descripciones y botones 13, contadores 18 (detalle en `docs/MARCA.md`). Botones, filtros y selectores conservan su alto.
+    Probado en iPhone 17, 360 px y con letra del sistema al 125 %: sin desbordes. Pedido de Lucho.

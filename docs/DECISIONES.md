@@ -143,6 +143,8 @@ reescribe dejando el motivo.
 - El logotipo "OtraMano" sigue en Lexend 800 (es parte de la identidad).
 - Fuente alojada en el repo (WOFF2 variable, ~27 KB) en vez de Google Fonts: carga más rápido y no depende de terceros.
 - Escala centralizada en roles (`--type-…`, ver `docs/MARCA.md`) en rem, para respetar el tamaño de letra del teléfono.
+- Ese mismo día Lucho la achicó para celular (título 24, texto 14, botones 13, contadores 18): la primera escala
+  resultaba demasiado grande en mobile. Pesos, interlineados, inputs (16) y logo no cambian; los botones mantienen su alto.
 - El aviso de confirmación (barra «✓ Publicaste…») queda en 14/500 como el resto de los avisos, en vez de 20/600:
   es el mismo componente en toda la app y a 20 px ocupaba dos o tres renglones.
 
