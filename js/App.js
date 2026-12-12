@@ -188,7 +188,9 @@ export class App {
     this.router.add('/publica', () => home('publica'));
     this.router.add('/busca', () => home('busca'));
     this.router.add('/coordina', () => home('coordina'));
-    this.router.add('/conversacion/:id', ({ id }) => new ConversationController({ id, session, conversations }));
+    this.router.add('/conversacion/:id', ({ id }) => new ConversationController({
+      id, session, conversations, matchModels: { libros: matches, uniformes: uniformMatches },
+    }));
     this.router.add('/conversaciones/finalizadas', () => new ConversationsListController({ session, conversations }));
     this.router.add('/unirme', () => new JoinController({ session }));
     this.router.add('/bienvenida', () => new WelcomeController({ session }));

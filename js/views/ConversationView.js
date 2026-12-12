@@ -3,17 +3,19 @@ import { esc } from '../utils/html.js';
 import { bookInfo } from './bookInfo.js';
 import { uniformInfo } from './uniformInfo.js';
 import { ROLE, formatDate, itemsTitle } from './conversationCard.js';
+import { matchBox } from './matchBox.js';
 
 /**
  * Detalle de una conversación (#/conversacion/:id). Puede tener libros y prendas de uniforme.
  * Abierta: marcar uno por uno, "compré/vendí todo", cerrar, abrir WhatsApp.
  * Cerrada: solo historial (comprado / vendido / ignorado).
+ * Abierta, abajo y plegado: lo de mi lista que la otra persona no tiene y lo otro que vende (o busca).
  *
  * Acciones que emite:
  *   'mark' {key, done}   (key del libro o la prenda, ver ConversationsModel)  ·  'mark-all'  ·  'close'  ·  'whatsapp'
  */
 export class ConversationView extends View {
-  template({ conv, loading, error, notice, busy, gradeNames }) {
+  template({ conv, loading, error, notice, busy, gradeNames, more = [] }) {
     if (loading && !conv) return '<p class="muted pad">Cargando conversación…</p>';
     if (!conv) {
       return `
@@ -67,6 +69,8 @@ export class ConversationView extends View {
         </ul>
       </section>
 
+      ${this.#more(more, first, gradeNames)}
+
       ${closed ? '' : `
         <div class="conv-close">
           <button class="btn btn-light block" data-action="close" ${anyBusy ? 'disabled' : ''}>
@@ -96,6 +100,21 @@ export class ConversationView extends View {
         <div class="book-main">${this.#info(b, theirs, gradeNames)}</div>
         <div class="sell-actions">${action}</div>
       </li>`;
+  }
+
+  /** El resto de lo de la otra persona (lo que no coincide), plegado. */
+  #more(more, first, gradeNames) {
+    if (!more.length) return '';
+    const row = (m, e) => (m.kind === 'uniform'
+      ? uniformInfo(e, { condition: e.condition ? m.conditionLabel(e.condition) : '' })
+      : bookInfo(e, { tags: gradeNames[e.grade_id] ? `<span class="tag">${esc(gradeNames[e.grade_id])}</span>` : '' }));
+    return `
+      <div class="conv-more">
+        <div class="match-divider"><span>Lo demás de ${esc(first)}</span></div>
+        ${more.map(m => `
+          ${m.missing.length ? matchBox({ cls: 'no', title: m.texts.secNo, rows: m.missing.map(e => row(m, e)), icon: '✗', id: `conv-${m.kind}-no` }) : ''}
+          ${m.others.length ? matchBox({ cls: 'other', title: m.texts.secOther, rows: m.others.map(e => row(m, e)), icon: '•', id: `conv-${m.kind}-other` }) : ''}`).join('')}
+      </div>`;
   }
 
   /** Libro o prenda, con la marca de la otra persona como etiqueta. */

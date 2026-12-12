@@ -141,3 +141,7 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     y el saludo baja a 20 px, peso 500. Modales y demás roles sin cambios. Pedido de Lucho.
 58. **Publicá, Buscá y Coordiná en Bold (12/12/2026):** `--type-nav-title` pasa a peso 700 (16 px, 1.35, tinta), como excepción
     documentada en `docs/MARCA.md` para destacar las tres acciones principales. Pedido de Lucho.
+59. **Lo que no coincide va plegado (12/12/2026):** en el detalle de cada persona de Buscá (libros y uniformes, comprador y
+    vendedor) se ve solo lo que coincide; "De tu lista no tiene" y "También vende/busca" quedan plegados y se abren con un toque
+    (`views/matchBox.js`, `<details>`). La conversación suma abajo, plegado, "Lo demás de …": lo de tu lista que la otra persona
+    no tiene y lo otro que vende o busca. Lo abierto sigue abierto al redibujar (`View.render`). Pedido de Lucho.
