@@ -137,6 +137,15 @@ reescribe dejando el motivo.
 - PRs a `develop`: Claude los mergea directo, sin preguntar. A `main` (producción): solo con el "ok" de Lucho, y Claude
   nunca propone pasar a producción.
 
+## Tipografía Plus Jakarta Sans (12/12/2026)
+- Cambio solo tipográfico pedido por Lucho para una estética más profesional, moderna y minimalista: Plus Jakarta Sans
+  en toda la interfaz; colores, logo, íconos, botones, márgenes y textos quedan igual.
+- El logotipo "OtraMano" sigue en Lexend 800 (es parte de la identidad).
+- Fuente alojada en el repo (WOFF2 variable, ~27 KB) en vez de Google Fonts: carga más rápido y no depende de terceros.
+- Escala centralizada en roles (`--type-…`, ver `docs/MARCA.md`) en rem, para respetar el tamaño de letra del teléfono.
+- El aviso de confirmación (barra «✓ Publicaste…») queda en 14/500 como el resto de los avisos, en vez de 20/600:
+  es el mismo componente en toda la app y a 20 px ocupaba dos o tres renglones.
+
 ## Logo, colores y tipografía nuevos (11/12/2026)
 - Logo nuevo que eligió Lucho: flechas en círculo con libros, remera y pelota. Dice mejor que OtraMano ya no es solo
   libros y que las cosas "circulan" entre familias.
