@@ -41,7 +41,7 @@ El verde de WhatsApp (`#25D366`) se mantiene en su botón.
   Familia: `'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif`.
 - **Logotipo "OtraMano":** sigue en **Lexend 800** (archivo mínimo `fonts/lexend-logo.woff2`, solo esas letras).
   Para piezas offline está en npm: `@fontsource-variable/lexend` y `@fontsource-variable/plus-jakarta-sans`.
-- **Pesos:** 400 lectura · 500 jerarquía intermedia · 600 títulos, nombres y acciones · 700 solo el lema de la portada.
+- **Pesos:** 400 lectura · 500 jerarquía intermedia · 600 títulos, nombres y acciones · 700 solo en el lema de la portada y en Publicá / Buscá / Coordiná (excepción, ver abajo).
   Nada de 800/900, ni mayúsculas sostenidas, ni espaciado extra entre letras, ni sombras en textos.
 - **Escala** (px en celular; en el CSS van en rem para respetar el tamaño de letra del teléfono).
   Está centralizada en `css/styles.css` (`:root`): cada componente usa un rol con `font: var(--type-…)`.
@@ -54,7 +54,7 @@ El verde de WhatsApp (`#25D366`) se mantiene en su botón.
 | `greeting` | 20 / 500 / 1.25 | «¡Hola, Ana!» |
 | `person-title` | 20 / 600 / 1.3 | nombre de la persona en una conversación |
 | `headline` | 20 / 600 / 1.25 | modales, panel «Publicar una prenda» |
-| `nav-title` | 16 / 500 / 1.35 | tarjetas Publicá / Buscá / Coordiná del inicio (descripción: `desc`, 13 / 400) |
+| `nav-title` | 16 / **700** / 1.35 | tarjetas Publicá / Buscá / Coordiná del inicio (descripción: `desc`, 13 / 400) |
 | `section` | 16 / 600 / 1.35 | títulos de sección, grado, «Libros solicitados» |
 | `subhead` | 15 / 600 / 1.4 | grupos, categorías (Libros, Uniformes, Campera…) |
 | `person` | 15 / 600 / 1.4 | nombres de personas |
@@ -74,6 +74,9 @@ El verde de WhatsApp (`#25D366`) se mantiene en su botón.
 | `legal` | 12 / 400 / 1.5 | footer, «Se guarda solo» |
 | `input` | 16 / 400 / 1.4 | campos y selectores (16 evita el zoom de Safari en iPhone) |
 
+- **Excepción intencional (12/12/2026):** los títulos Publicá, Buscá y Coordiná van en **Bold 700**, color tinta `#0F3B41`,
+  para destacar las tres acciones principales de OtraMano. Es el único texto de la interfaz (además del lema) en 700;
+  ningún otro título debe copiarlo.
 - Nombres largos (libros, prendas, personas) pasan de línea: nunca se achican ni se cortan con «…».
 
 ## Tono

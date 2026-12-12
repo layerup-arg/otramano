@@ -139,3 +139,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     Probado en iPhone 17, 360 px y con letra del sistema al 125 %: sin desbordes. Pedido de Lucho.
 57. **Inicio más liviano (12/12/2026):** Publicá, Buscá y Coordiná usan un rol propio `--type-nav-title` (16 px, peso 500)
     y el saludo baja a 20 px, peso 500. Modales y demás roles sin cambios. Pedido de Lucho.
+58. **Publicá, Buscá y Coordiná en Bold (12/12/2026):** `--type-nav-title` pasa a peso 700 (16 px, 1.35, tinta), como excepción
+    documentada en `docs/MARCA.md` para destacar las tres acciones principales. Pedido de Lucho.
