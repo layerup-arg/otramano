@@ -562,10 +562,7 @@ button.school-chip:hover{border-color:rgba(15,59,65,.3);background:#fff}
    El renglón de estos controles se fija en el de antes (14 px × 1.3 = 1.1375rem); en un botón de una sola línea no se nota. */
 .btn,.shop-btn,.tab,.opt,.match-link,.filter-chip,.hm-tab,.section-link,.school-chip{line-height:1.1375rem}
 /* Buscá: botones "Qué compro" / "Qué vendo" con el contador de personas */
-a.shop-btn{text-decoration:none;display:inline-flex;align-items:center;gap:.4rem}
-.btn-n{font:var(--font-semibold) .85rem/1 var(--font-family);min-width:1.25rem;height:1.25rem;display:inline-grid;place-items:center;border-radius:99px;background:rgba(255,255,255,.22);color:#fff;padding:0 .3rem;line-height:1}
-.btn-n.on{background:#fff;color:var(--teal-dark)}
-.busca-row{flex-wrap:wrap}
-.busca-btns{display:flex;gap:.5rem;flex:1 1 100%}
-.busca-btns .shop-btn{flex:1;justify-content:center}
-@media(min-width:560px){.busca-btns{flex:0 0 auto}.busca-btns .shop-btn{flex:0 0 auto}}
+a.shop-btn{text-decoration:none;display:inline-flex;align-items:center;justify-content:center;position:relative}
+.btn-n{position:absolute;top:-.45rem;right:-.45rem;font:var(--font-bold) .7rem/1 var(--font-family);min-width:1.15rem;height:1.15rem;display:grid;place-items:center;border-radius:99px;background:#fff;color:var(--ink2);border:1.5px solid var(--line);padding:0 .25rem;line-height:1}
+.btn-n.on{background:var(--ok);color:#fff;border-color:#fff}
+.busca-btns{display:contents}

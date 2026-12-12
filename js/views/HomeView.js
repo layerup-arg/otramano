@@ -33,7 +33,7 @@ const DB_LABELS = {
  * - Sin sesión: portada con "Entrar con Google" y los 3 pasos.
  * - Con sesión, `section` vacío (#/): saludo y 3 tarjetas grandes: Publicá, Buscá y Coordiná.
  * - #/publica: una fila Compro / Vendo por categoría (js/categories.js).
- * - #/busca: una tarjeta por categoría con "Qué compro" (quién tiene lo que busco) y "Qué vendo" (quién busca
+ * - #/busca: una tarjeta por categoría con "Compro" (quién tiene lo que busco) y "Vendo" (quién busca
  *   lo que vendo), cada botón con la cantidad de personas que coinciden y que lleva al listado completo.
  * - #/coordina: todas las conversaciones iniciadas (con lo que hizo la otra parte) y el link a las finalizadas.
  * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'}.
@@ -186,7 +186,7 @@ export class HomeView extends View {
   // ---------- Coincidencias ----------
   /**
    * Buscá: una tarjeta por categoría (igual que Publicá) con dos botones que llevan al listado completo:
-   * "Qué compro" (quién tiene lo que busco) y "Qué vendo" (quién busca lo que vendo), cada uno con su contador.
+   * "Compro" (quién tiene lo que busco) y "Vendo" (quién busca lo que vendo), con el contador como burbujita.
    * @param {object[]} matches  HomeMatchesModel.summary(mode) de cada sentido
    */
   #matchRows(matches, categories) {
@@ -208,8 +208,8 @@ export class HomeView extends View {
             <span class="step-ico ${c.css}" aria-hidden="true">${c.icon}</span>
             <strong class="shop-label">${c.label}</strong>
             <span class="busca-btns">
-              ${btn(c, 'tienen', 'buy', 'Qué compro')}
-              ${btn(c, 'necesitan', 'sell', 'Qué vendo')}
+              ${btn(c, 'tienen', 'buy', 'Compro')}
+              ${btn(c, 'necesitan', 'sell', 'Vendo')}
             </span>
           </div>`).join('')}
       </div>`;
