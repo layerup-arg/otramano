@@ -120,3 +120,8 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     reemplaza a la pila de libros en el encabezado, la portada, el ícono de la pestaña y el del celular. Primero se
     probó la paleta verde del logo; a Lucho no le gustó y quedó petróleo, verde agua y azul pizarra (logo recoloreado),
     con Lexend como tipografía. Detalle en `docs/MARCA.md`. Pedido de Lucho.
+50. **Lista nueva de uniformes (11/12/2026):** Lucho pasó una lista nueva (52 artículos en 5 categorías: Campera,
+    Deporte, Formal, Houses y Kinder). `024_uniformes_lista_nueva.sql` borra el catálogo anterior de St John's y todo lo
+    que colgaba de él (publicaciones de Vendo y Compro, contactos, prendas en conversaciones y las conversaciones que
+    eran solo de uniformes; las mixtas conservan sus libros) y carga la lista nueva ("Darwing" queda "Darwin", como en
+    017). Primero en `develop`. Pedido de Lucho.
