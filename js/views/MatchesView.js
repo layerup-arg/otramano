@@ -3,12 +3,14 @@ import { esc } from '../utils/html.js';
 import { formatPrice } from '../utils/format.js';
 import { bookInfo } from './bookInfo.js';
 import { priceNote } from './priceNote.js';
+import { matchBox } from './matchBox.js';
 import { MATCH_TEXTS } from './matchTexts.js';
 import { ALL } from '../models/BaseMatchesModel.js';
 
 /**
  * Pantalla completa de coincidencias de libros (#/coincidencias/tienen y #/coincidencias/necesitan).
  * Filtro por sede arriba; tocar una persona abre un panel con sus libros.
+ * Adentro, lo que coincide se ve; "no tiene" y "también vende" van plegados (ver matchBox.js).
  * Otras categorías (uniformes) heredan y cambian `texts()` y `itemInfo()`.
  *
  * Acciones que emite:
@@ -119,19 +121,8 @@ export class MatchesView extends View {
   }
 
   #detail(p, s, t) {
-    const list = (books, icon) => `
-      <ul class="match-books">
-        ${books.map(b => `
-          <li class="book-row">
-            <span class="mb-ico" aria-hidden="true">${icon}</span>
-            <div class="book-main">${this.itemInfo(b, s)}</div>
-          </li>`).join('')}
-      </ul>`;
-    const section = (cls, title, books, icon) => `
-      <section class="match-box ${cls}">
-        <h3 class="match-sec">${title} <span>${books.length}</span></h3>
-        ${list(books, icon)}
-      </section>`;
+    const rows = items => items.map(b => this.itemInfo(b, s));
+    const keep = cls => `fold-${p.id}-${cls}`;
     const contacting = s.contactingId === p.id;
     return `
       <div class="match-detail">
@@ -141,11 +132,13 @@ export class MatchesView extends View {
           </button>
           <small>${esc(t.contactHint(p.name.split(' ')[0], p.matches.length))}</small>
         </div>
-        ${section('yes', t.secYes, p.matches, '✓')}
-        ${p.missing.length ? section('no', t.secNo, p.missing, '✗') : `<p class="match-all">${t.allMatch}</p>`}
+        ${matchBox({ cls: 'yes', title: t.secYes, rows: rows(p.matches), icon: '✓' })}
+        ${p.missing.length
+          ? matchBox({ cls: 'no', title: t.secNo, rows: rows(p.missing), icon: '✗', id: keep('no') })
+          : `<p class="match-all">${t.allMatch}</p>`}
         ${p.others.length ? `
           <div class="match-divider"><span>${t.divider}</span></div>
-          ${section('other', t.secOther, p.others, '•')}` : ''}
+          ${matchBox({ cls: 'other', title: t.secOther, rows: rows(p.others), icon: '•', id: keep('other') })}` : ''}
       </div>`;
   }
 

@@ -23,7 +23,10 @@ export class View {
   }
 
   render(data = {}) {
+    // Los bloques plegables (<details id>) que el usuario abrió siguen abiertos al redibujar.
+    const opened = [...this.root.querySelectorAll('details[id][open]')].map(d => d.id);
     this.root.innerHTML = this.template(data);
+    for (const id of opened) this.root.querySelector(`details#${CSS.escape(id)}`)?.setAttribute('open', '');
     this.afterRender(data);
   }
 
