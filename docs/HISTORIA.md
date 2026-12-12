@@ -126,3 +126,5 @@ Cronología de lo hecho, para no perder el hilo entre sesiones. Lo más nuevo ab
     eran solo de uniformes; las mixtas conservan sus libros) y carga la lista nueva ("Darwing" queda "Darwin", como en
     017). Primero en `develop`. Pedido de Lucho.
 51. **Texto de Buscá (12/12/2026):** la tarjeta y el encabezado de Buscá dicen "Quién tiene lo que comprás y quién busca lo que vendés." Pedido de Lucho.
+52. **Diagrama del modelo de datos (7/12/2026):** `docs/MODELO_DATOS.md` con el diagrama entidad-relación (mermaid)
+    de todas las tablas hasta `024`, incluido uniformes, y una explicación corta por partes.
