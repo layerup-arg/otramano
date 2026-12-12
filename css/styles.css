@@ -34,9 +34,10 @@
 
   /* Roles: cada componente usa uno con  font: var(--type-…)  (peso tamaño/interlineado familia) */
   --type-title:    var(--font-semibold) var(--font-size-4xl)/1.25 var(--font-family);  /* título de pantalla */
-  --type-greeting: var(--font-semibold) var(--font-size-3xl)/1.25 var(--font-family);  /* «¡Hola, Ana!» */
+  --type-greeting: var(--font-medium) var(--font-size-2xl)/1.25 var(--font-family);    /* «¡Hola, Ana!» */
   --type-person-title: var(--font-semibold) var(--font-size-2xl)/1.3 var(--font-family); /* nombre en la conversación */
-  --type-headline: var(--font-semibold) var(--font-size-2xl)/1.25 var(--font-family);  /* modales, panel de publicar, Publicá/Buscá/Coordiná */
+  --type-headline: var(--font-semibold) var(--font-size-2xl)/1.25 var(--font-family);  /* modales, panel de publicar */
+  --type-nav-title: var(--font-medium) var(--font-size-lg)/1.35 var(--font-family);   /* Publicá / Buscá / Coordiná */
   --type-section:  var(--font-semibold) var(--font-size-lg)/1.35 var(--font-family);   /* títulos de sección, grado */
   --type-subhead:  var(--font-semibold) var(--font-size-base)/1.4 var(--font-family);    /* subtítulos, grupos, categorías */
   --type-person:   var(--font-semibold) var(--font-size-base)/1.4 var(--font-family);  /* nombres de personas */
@@ -518,7 +519,7 @@ button.school-chip:hover{border-color:rgba(15,59,65,.3);background:#fff}
 .hub-card:active{transform:translateY(1px)}
 .hub-card .step-ico{width:56px;height:56px;font-size:28px;margin:0;flex:0 0 auto}
 .hub-text{flex:1;min-width:0;display:grid;gap:.2rem}
-.hub-text strong{font:var(--type-headline);display:flex;align-items:center;gap:.45rem}
+.hub-text strong{font:var(--type-nav-title);display:flex;align-items:center;gap:.45rem}
 .hub-text small{font:var(--type-desc);color:var(--ink2)}
 .hub-arrow{font-size:1.3rem;color:var(--teal);font-weight:var(--font-semibold)}
 .section-head{display:flex;align-items:center;gap:.9rem;margin:.3rem 0 .4rem}
