@@ -178,7 +178,7 @@ El inicio con sesión tiene solo el saludo y **3 tarjetas grandes** (las mismas 
 | Tarjeta | Ruta | Qué tiene |
 |---|---|---|
 | 📖 **Publicá** — "Lo que querés comprar o vender." | `#/publica` | una fila por categoría con **Compro** / **Vendo** |
-| 🔎 **Buscá** — "Quién lo tiene o quién lo necesita." | `#/busca` | **Tienen lo que buscás** y **Buscan lo que vendés**, cada uno con una fila por categoría y su contador |
+| 🔎 **Buscá** — "Quién lo tiene o quién lo necesita." | `#/busca` | una tarjeta por categoría con **Qué compro** y **Qué vendo**, cada botón con su contador |
 | 🤝 **Coordiná** — "El intercambio por WhatsApp." (con globito de conversaciones abiertas) | `#/coordina` | todas las conversaciones **iniciadas** y el link a las **finalizadas** |
 
 Las secciones (ícono, título y textos) están en `SECTIONS` de `views/HomeView.js`; las 4 rutas usan el mismo
@@ -190,10 +190,10 @@ conversaciones → Coordiná. El estado del sistema (solo admins) queda abajo de
 En **Publicá** hay una fila por categoría (**📚 Libros** y **👕 Uniformes**), cada una con sus botones
 **Compro** y **Vendo**. Las categorías y sus rutas están en un solo lugar: `js/categories.js`.
 
-En **Buscá** hay dos títulos, **Tienen lo que buscás** y **Buscan lo que vendés**, y dentro de cada uno una fila
-por categoría (📚 Libros, 👕 Uniformes) igual a las de Publicá, con la **cantidad de personas que coinciden**.
-Cada fila lleva directo al listado completo de esa categoría (`models/HomeMatchesModel.js` junta los modelos de cada
-categoría y da los contadores). Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
+En **Buscá** hay una tarjeta por categoría (📚 Libros, 👕 Uniformes), igual a las de Publicá, con dos botones:
+**Qué compro** (quién tiene lo que busco → `…/tienen`) y **Qué vendo** (quién busca lo que vendo → `…/necesitan`),
+cada uno con la **cantidad de personas que coinciden**, que llevan al listado completo (`models/HomeMatchesModel.js`
+junta los modelos de cada categoría y da los contadores). Sumar una categoría: agregarla en `js/categories.js`, crear su modelo (hijo de `BaseMatchesModel`) en `App.js`
 y sus textos en `views/matchTexts.js`. Pantallas completas:
 
 | Sección | Ruta | Quiénes |

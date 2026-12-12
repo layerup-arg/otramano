@@ -2,7 +2,6 @@ import { View } from '../core/View.js';
 import { AppStatusModel } from '../models/AppStatusModel.js';
 import { SessionModel } from '../models/SessionModel.js';
 import { esc } from '../utils/html.js';
-import { HOME_MATCH_TITLES } from './matchTexts.js';
 import { conversationCard } from './conversationCard.js';
 
 /**
@@ -34,8 +33,8 @@ const DB_LABELS = {
  * - Sin sesión: portada con "Entrar con Google" y los 3 pasos.
  * - Con sesión, `section` vacío (#/): saludo y 3 tarjetas grandes: Publicá, Buscá y Coordiná.
  * - #/publica: una fila Compro / Vendo por categoría (js/categories.js).
- * - #/busca: dos títulos ("Tienen lo que buscás" / "Buscan lo que vendés"), cada uno con una fila por categoría
- *   (Libros, Uniformes) con la cantidad de personas que coinciden; cada fila lleva al listado completo.
+ * - #/busca: una tarjeta por categoría con "Qué compro" (quién tiene lo que busco) y "Qué vendo" (quién busca
+ *   lo que vendo), cada botón con la cantidad de personas que coinciden y que lleva al listado completo.
  * - #/coordina: todas las conversaciones iniciadas (con lo que hizo la otra parte) y el link a las finalizadas.
  * Acciones que emite: 'login', 'shop' {category, mode: 'compro'|'vendo'}.
  * (Administrar está en el ícono 🛠️ del encabezado, al lado del nombre de la escuela.)
@@ -52,7 +51,7 @@ export class HomeView extends View {
     }
     const body = {
       publica: () => this.#shopList(categories),
-      busca: () => (matches ? matches.map(m => this.#matchBlock(m, categories)).join('') : '<p class="muted hm-msg">Buscando…</p>'),
+      busca: () => (matches ? this.#matchRows(matches, categories) : '<p class="muted hm-msg">Buscando…</p>'),
       coordina: () => this.#conversations(conversations),
     }[page.id]();
     return `
@@ -186,32 +185,36 @@ export class HomeView extends View {
 
   // ---------- Coincidencias ----------
   /**
-   * Un bloque ("Tienen lo que buscás" o "Buscan lo que vendés") con una fila por categoría y su contador.
-   * Cada fila lleva al listado completo de esa categoría.
-   * @param {object} m  ver HomeMatchesModel.summary(mode)
+   * Buscá: una tarjeta por categoría (igual que Publicá) con dos botones que llevan al listado completo:
+   * "Qué compro" (quién tiene lo que busco) y "Qué vendo" (quién busca lo que vendo), cada uno con su contador.
+   * @param {object[]} matches  HomeMatchesModel.summary(mode) de cada sentido
    */
-  #matchBlock({ mode, rows }, categories) {
-    const byId = Object.fromEntries(categories.map(c => [c.id, c]));
+  #matchRows(matches, categories) {
+    const byMode = Object.fromEntries(matches.map(m => [m.mode, Object.fromEntries(m.rows.map(r => [r.id, r]))]));
+    const btn = (c, mode, css, label) => {
+      const r = byMode[mode]?.[c.id];
+      if (!r) return '';
+      const n = r.loading ? '…' : r.error ? '!' : r.count;
+      const people = r.loading ? 'buscando' : r.error ? 'no se pudo cargar' : r.count === 1 ? '1 persona' : `${r.count} personas`;
+      return `
+        <a class="shop-btn ${css}" href="${c.routes.matches}/${mode}" aria-label="${label} ${c.label.toLowerCase()}: ${people}">
+          ${label} <span class="btn-n ${!r.loading && r.count ? 'on' : ''}" aria-hidden="true">${n}</span>
+        </a>`;
+    };
     return `
-      <section class="home-matches">
-        <h2 class="section-title">${HOME_MATCH_TITLES[mode]}</h2>
-        <div class="shop-list">
-          ${rows.map(r => {
-            const c = byId[r.id];
-            if (!c) return '';
-            const n = r.loading ? '…' : r.error ? '!' : r.count;
-            const people = r.loading ? 'Buscando…' : r.error ? 'No se pudo cargar' : r.count === 1 ? '1 persona' : `${r.count} personas`;
-            return `
-              <a class="shop-row match-row" href="${c.routes.matches}/${mode}">
-                <span class="step-ico ${c.css}" aria-hidden="true">${c.icon}</span>
-                <span class="shop-label"><strong>${esc(c.label)}</strong><small>${people}</small></span>
-                <span class="match-n ${!r.loading && r.count ? 'on' : ''}" aria-hidden="true">${n}</span>
-                <span class="hub-arrow" aria-hidden="true">→</span>
-              </a>`;
-          }).join('')}
-        </div>
-      </section>`;
+      <div class="shop-list">
+        ${categories.map(c => `
+          <div class="shop-row busca-row">
+            <span class="step-ico ${c.css}" aria-hidden="true">${c.icon}</span>
+            <strong class="shop-label">${c.label}</strong>
+            <span class="busca-btns">
+              ${btn(c, 'tienen', 'buy', 'Qué compro')}
+              ${btn(c, 'necesitan', 'sell', 'Qué vendo')}
+            </span>
+          </div>`).join('')}
+      </div>`;
   }
+
 
   #step({ icon, css, title, landing }, n) {
     return `
